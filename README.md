@@ -430,3 +430,9 @@ Sincronizados con la carta gráfica del negocio en Google Maps: clásicas (con/s
 - `ProductSheet.tsx`: hoja nativa `<dialog>` con foto, radio de tamaño/precio, stepper de unidades, nota de línea y botón «Añadir al pedido · importe». En `CartaBento` (listado estilo Jijonenca) cada fila tiene miniatura, descripción, precio «Desde» y botón `+`.
 - `CartDrawer.tsx`: cesta con steppers, quitar, vaciar con doble confirmación de 3 s, modalidad fija de recogida en local, formulario validado (nombre ≥2 caracteres, teléfono ≥9 dígitos), honeypot anti-bot, bloqueo de doble envío y espera inicial de 900 ms tras abrir. Vista `sent` con reabrir/copiar/nuevo pedido y burbuja de vista previa de WhatsApp.
 - `OrderDock.tsx`: menú inferior fijo (Carta, Llamar, Cómo llegar + botón Pedido con contador e importe); barra completa en móvil (<700px) y píldora centrada en escritorio (≥700px). La pila de flecha/WhatsApp y el microbanner de cookies se elevan por encima del dock y el `body` tiene `padding-bottom` para que el footer no quede tapado.
+
+## Mapa personalizado (MapLibre GL + OpenFreeMap)
+
+- La sección de local y horario usa `components/ui/CustomMap.tsx` con `maplibre-gl` (v6) y teselas vectoriales públicas de **OpenFreeMap** (sin API key ni cookies de Google Maps embebido).
+- Estilo vectorial propio en `lib/maplibre-style.json` (derivado de OpenMapTiles `liberty` con paleta madera espresso, bronce y champán), marcador con el logo de Montes (`/logo-montes.webp`) dentro de un pin circular dorado y controles propios de zoom/centrar (rueda sin secuestrar el scroll de página).
+- **Importante al actualizar `maplibre-gl`**: MapLibre v6 necesita worker externo y Next no resuelve su URL automáticamente. Se sirve desde `public/maplibre/maplibre-gl-worker.mjs` vía `maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs')`. Si se sube la versión del paquete, volver a copiar `node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs` a `public/maplibre/`.

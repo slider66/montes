@@ -23,6 +23,7 @@ npm run build
 - **Dirección y Maps**: cualquier mención clic de `C/ Postas, 2` enlaza a `GOOGLE_MAPS_URL` en `lib/contacto.ts` (`target="_blank"`).
 - **Horario real**: **mar–dom 07:00–14:00, lunes cerrado** (`esDiaLaboral` en `lib/horario.ts`), verificado en la bio oficial de Instagram (`@cafeytortillamontes`) y en `openingHours` de Restaurant Guru.
 - **Pedidos con carrito propio (estilo Jijonenca)**: `components/order/` (`CartProvider`, `ProductSheet`, `CartDrawer`, `OrderDock`) y `CartaBento` como listado con buscador/categorías. No se crean pedidos desde enlaces sueltos de WhatsApp: solo se abre un único WhatsApp al final con la solicitud completa y referencia `MT-XXXX` (pago en local al recoger). Botón cabecera «Pedido» con radio 12px como `.menu-toggle`. Dock inferior con Carta/Llamar/Cómo llegar/Pedido; flecha+WhatsApp flotantes y microbanner de cookies van por encima del dock.
+- **`CustomMap.tsx`** — Mapa vectorial MapLibre GL v6 + OpenFreeMap (estilo `lib/maplibre-style.json`). Usa worker local en `public/maplibre/` con `setWorkerUrl` (re-copiar al actualizar versión de `maplibre-gl`). Pin con logo Montes.
 - **`lib/features.ts`** — Feature flags. Lee de Edge Config en prod, de `.env.local` en dev. NO añadir lógica de negocio aquí.
 - **`lib/temporada.ts`** — Calcula Pascua (algoritmo Gregoriano Anónimo). No tocar el algoritmo.
 - **`lib/types.ts`** — Tipos TypeScript. `esTemporada?: boolean` = no reservable. `Encargo`, `LineaEncargo`, `EstadoEncargo` ya implementados.

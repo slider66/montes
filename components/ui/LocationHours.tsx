@@ -1,8 +1,8 @@
 import { CtaLink } from './CtaLink'
+import { CustomMap } from './CustomMap'
 import { ClockIcon, InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
 import { GOOGLE_MAPS_URL, INSTAGRAM_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
 
-const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200!2d-3.616233!3d40.6779209!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd43d197e8f5f68f%3A0x48b5f64482687d4b!2sCAF%C3%89%20Y%20TORTILLA%20MONTES!5e0!3m2!1ses!2ses&maptype=roadmap'
 
 const DAYS = [
   { label: 'Lunes', key: 'monday', closed: true },
@@ -87,14 +87,7 @@ export function LocationHours({ estado }: { estado: { abierto: boolean; mensaje:
           </div>
 
           <div className="location-map-panel">
-            <iframe
-              src={MAP_EMBED}
-              title="Mapa interactivo de Café & Tortilla Montes en C/ Postas, 2, San Agustín del Guadalix"
-              className="location-map"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <CustomMap />
             <div className="map-overlay-card">
               <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="map-card-address-link">
                 <p className="map-card-title">Café &amp; Tortilla Montes</p>
@@ -106,7 +99,7 @@ export function LocationHours({ estado }: { estado: { abierto: boolean; mensaje:
             </div>
             <a href={WHATSAPP_GENERAL_URL} target="_blank" rel="noopener noreferrer" className="map-whatsapp-link">
               <WhatsAppIcon width={20} height={20} />
-              <span>Escribir por WhatsApp</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
