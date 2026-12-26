@@ -1434,3 +1434,28 @@ a.review-card:hover .review-arrow { transform: translate(2px, -2px); }
 .sponsor-link:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: translateY(-1px); }
 .sponsor-link:active { transform: scale(0.96); }
 .sponsor-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ─── Filter bar 2x2 on small screens (no orphan button) ──────────────── */
+@media (max-width: 767px) {
+  .filter-bar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+  }
+  .filter-button {
+    width: 100%;
+    padding: 8px 12px;
+    min-height: 48px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .filter-result-count {
+    grid-column: 1 / -1;
+    width: auto;
+    margin-left: 0;
+    padding: 6px 4px 2px;
+    text-align: center;
+  }
+}
