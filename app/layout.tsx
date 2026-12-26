@@ -4,7 +4,6 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { JsonLd } from '@/components/JsonLd'
-import { FloatingWhatsApp } from '@/components/ui/FloatingWhatsApp'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import './globals.css'
 
@@ -12,8 +11,8 @@ const fraunces = localFont({
   variable: '--font-fraunces',
   display: 'swap',
   src: [
-    { path: './fonts/fraunces-normal.woff2', weight: '400 700', style: 'normal' },
-    { path: './fonts/fraunces-italic.woff2', weight: '400 700', style: 'italic' },
+    { path: './fonts/fraunces-normal.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/fraunces-italic.woff2', weight: '100 900', style: 'italic' },
   ],
 })
 
@@ -33,11 +32,12 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_NAME}`,
   },
   description:
-    'Cafetería especializada en tortillas artesanales desde 2011. Tortillas de 6 y 12 huevos, croquetas caseras, café y desayunos en C/ Postas, 2, San Agustín del Guadalix.',
+    'Cafetería, tortillería, panadería y catering desde 2011. Desayunos en el local, tortillas artesanales de 6 y 12 huevos y croquetas en C/ Postas, 2, San Agustín del Guadalix.',
   keywords: [
     'tortilla de patata San Agustín del Guadalix',
     'Café & Tortilla Montes',
-    'tortilla artesanal Madrid norte',
+    'desayunos San Agustín del Guadalix',
+    'panadería San Agustín del Guadalix',
     'encargar tortilla',
     'croquetas caseras jamón',
     'cafetería San Agustín del Guadalix',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Café & Tortilla Montes — Sabor tradicional desde 2011',
-    description: 'Tortillas artesanales hechas cada día, croquetas, café y catering en San Agustín del Guadalix.',
+    description: 'Desayunos en barra, tortillas artesanales, panadería y catering desde 2011 en San Agustín del Guadalix.',
     locale: 'es_ES',
     type: 'website',
     siteName: BRAND_NAME,
@@ -106,7 +106,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
         {children}
-        <FloatingWhatsApp />
         <ScrollToTop />
         <Analytics />
         <SpeedInsights />

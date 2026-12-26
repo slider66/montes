@@ -1,11 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type UIEvent } from 'react'
 import { CtaLink } from './CtaLink'
-import { ArrowUpRightIcon, StarRating } from './Icons'
+import { ArrowRightIcon, ArrowUpRightIcon, PauseIcon, PlayIcon, StarRating } from './Icons'
 
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m8!3m7!1s0xd43d197e8f5f68f:0x48b5f64482687d4b!8m2!3d40.6779209!4d-3.616233!9m1!1b1!16s%2Fg%2F11gr63kts5'
 const RESTAURANT_GURU_URL = 'https://es.restaurantguru.com/Cafeteria-Panaderia-Montes-San-Agustin-del-Guadalix'
+
+const AUTO_SPEED_PX_PER_SECOND = 32
+const RESUME_DELAY_MS = 4500
 
 interface ReviewItem {
   quote: string
@@ -84,7 +87,188 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 }
 
 export function ReviewsMarquee() {
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const groupRef = useRef<HTMLDivElement>(null)
   const [paused, setPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const pausedRef = useRef(false)
+  const reducedMotionRef = useRef(false)
+  const holdUntilRef = useRef(0)
+  const focusInsideRef = useRef(false)
+  const keyboardNavRef = useRef(false)
+  const animFrameRef = useRef<number | null>(null)
+  const dragRef = useRef({ active: false, dragging: false, lastX: 0, startX: 0, pointerId: -1 })
+  const suppressClickRef = useRef(false)
+
+  pausedRef.current = paused
+  reducedMotionRef.current = reducedMotion
+
+  const holdAutoScroll = (ms = RESUME_DELAY_MS) => {
+    holdUntilRef.current = performance.now() + ms
+  }
+
+  const normalizeScroll = (el: HTMLDivElement) => {
+    const groupWidth = groupRef.current?.offsetWidth ?? 0
+    if (!groupWidth) return
+    const min = groupWidth
+    const max = groupWidth * 2
+    if (el.scrollLeft >= max) {
+      el.scrollLeft -= groupWidth
+    } else if (el.scrollLeft < min) {
+      el.scrollLeft += groupWidth
+    }
+  }
+
+  useEffect(() => {
+    const el = scrollerRef.current
+    if (!el) return
+
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => setReducedMotion(media.matches)
+    syncMotion()
+    media.addEventListener('change', syncMotion)
+
+    const setupRaf = requestAnimationFrame(() => {
+      const groupWidth = groupRef.current?.offsetWidth ?? 0
+      if (groupWidth) el.scrollLeft = groupWidth
+      holdUntilRef.current = performance.now() + 800
+    })
+
+    const resizeObserver = new ResizeObserver(() => {
+      normalizeScroll(el)
+    })
+    resizeObserver.observe(el)
+    if (groupRef.current) resizeObserver.observe(groupRef.current)
+
+    let lastTime = performance.now()
+    let rafId = 0
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+
+      if (
+        !pausedRef.current &&
+        !reducedMotionRef.current &&
+        !dragRef.current.active &&
+        !focusInsideRef.current &&
+        !document.hidden &&
+        now >= holdUntilRef.current &&
+        animFrameRef.current === null
+      ) {
+        el.scrollLeft += AUTO_SPEED_PX_PER_SECOND * dt
+      }
+
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+
+    return () => {
+      media.removeEventListener('change', syncMotion)
+      cancelAnimationFrame(setupRaf)
+      cancelAnimationFrame(rafId)
+      resizeObserver.disconnect()
+      if (animFrameRef.current !== null) cancelAnimationFrame(animFrameRef.current)
+    }
+  }, [])
+
+  const handleScroll = (event: UIEvent<HTMLDivElement>) => {
+    if (animFrameRef.current !== null) return
+    normalizeScroll(event.currentTarget)
+  }
+
+  const scrollByCards = (direction: -1 | 1) => {
+    const el = scrollerRef.current
+    const group = groupRef.current
+    if (!el || !group) return
+
+    if (animFrameRef.current !== null) cancelAnimationFrame(animFrameRef.current)
+
+    const card = group.querySelector('.review-card')
+    const cardWidth = card ? card.getBoundingClientRect().width + 24 : 504
+    const start = el.scrollLeft
+    const target = start + direction * cardWidth
+    const duration = reducedMotionRef.current ? 0 : 550
+    holdUntilRef.current = performance.now() + RESUME_DELAY_MS
+
+    if (duration === 0) {
+      el.scrollLeft = target
+      normalizeScroll(el)
+      return
+    }
+
+    const t0 = performance.now()
+    const step = (now: number) => {
+      const progress = Math.min((now - t0) / duration, 1)
+      const eased = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2
+      el.scrollLeft = start + (target - start) * eased
+      if (progress < 1) {
+        animFrameRef.current = requestAnimationFrame(step)
+      } else {
+        animFrameRef.current = null
+        normalizeScroll(el)
+        holdUntilRef.current = performance.now() + RESUME_DELAY_MS
+      }
+    }
+    animFrameRef.current = requestAnimationFrame(step)
+  }
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return
+    holdAutoScroll()
+
+    if (event.pointerType !== 'mouse') return
+    const el = scrollerRef.current
+    if (!el) return
+
+    if (animFrameRef.current !== null) {
+      cancelAnimationFrame(animFrameRef.current)
+      animFrameRef.current = null
+    }
+
+    dragRef.current = { active: true, dragging: false, lastX: event.clientX, startX: event.clientX, pointerId: event.pointerId }
+  }
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag.active) return
+    const el = scrollerRef.current
+    if (!el) return
+
+    if (!drag.dragging && Math.abs(event.clientX - drag.startX) > 6) {
+      drag.dragging = true
+      suppressClickRef.current = true
+      el.setPointerCapture(event.pointerId)
+      el.classList.add('is-dragging')
+    }
+
+    if (drag.dragging) {
+      holdAutoScroll()
+      el.scrollLeft += drag.lastX - event.clientX
+      drag.lastX = event.clientX
+    }
+  }
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const el = scrollerRef.current
+    const drag = dragRef.current
+    if (!drag.active) return
+    if (drag.dragging && el) {
+      if (el.hasPointerCapture(drag.pointerId)) el.releasePointerCapture(drag.pointerId)
+      el.classList.remove('is-dragging')
+    }
+    dragRef.current = { active: false, dragging: false, lastX: 0, startX: 0, pointerId: -1 }
+    holdAutoScroll()
+  }
+
+  const handleClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+    if (suppressClickRef.current) {
+      event.preventDefault()
+      event.stopPropagation()
+      suppressClickRef.current = false
+    }
+  }
 
   return (
     <section id="opiniones" className="reviews-section" aria-labelledby="reviews-heading">
@@ -105,30 +289,90 @@ export function ReviewsMarquee() {
               <CtaLink href={GOOGLE_REVIEWS_URL} external variant="secondary" size="small" arrow="up">
                 Ver reseñas en Google
               </CtaLink>
-              <button type="button" className="btn btn-secondary btn-small" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
-                <span>{paused ? 'Reanudar reseñas' : 'Pausar reseñas'}</span>
-              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="reviews-marquee" aria-label="Carrusel continuo de opiniones reales de clientes. Pausa al pasar el cursor o enfocar una tarjeta.">
-        <div className={`reviews-track ${paused ? 'is-paused' : ''}`}>
-          <div className="reviews-group">
-            {REVIEWS.map((review, index) => (
-              <a key={`${review.author}-${index}`} href={review.href} target="_blank" rel="noopener noreferrer" className="review-card">
-                <ReviewCard review={review} />
-              </a>
-            ))}
-          </div>
-          <div className="reviews-group" aria-hidden="true">
-            {REVIEWS.map((review, index) => (
-              <div key={`duplicate-${review.author}-${index}`} className="review-card review-card-static">
-                <ReviewCard review={review} />
+      <div className="site-canvas reviews-controls-bar">
+        <p className="reviews-interaction-hint">Avanzan despacio: arrastra, desliza o usa las flechas para elegir la que quieras.</p>
+        <div className="reviews-controls">
+          <button type="button" className="btn btn-secondary btn-small review-nav-btn" onClick={() => scrollByCards(-1)}>
+            <ArrowRightIcon width={16} height={16} style={{ transform: 'rotate(180deg)' }} aria-hidden="true" />
+            <span className="review-nav-label">Anteriores</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-small"
+            aria-pressed={paused}
+            onClick={() => {
+              holdAutoScroll(150)
+              setPaused((value) => !value)
+            }}
+          >
+            {paused ? <PlayIcon width={15} height={15} aria-hidden="true" /> : <PauseIcon width={15} height={15} aria-hidden="true" />}
+            <span>{paused ? 'Reanudar reseñas' : 'Pausar reseñas'}</span>
+          </button>
+          <button type="button" className="btn btn-secondary btn-small review-nav-btn" onClick={() => scrollByCards(1)}>
+            <span className="review-nav-label">Siguientes</span>
+            <ArrowRightIcon width={16} height={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={scrollerRef}
+        className="reviews-marquee"
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label="Opiniones de clientes. Desliza horizontalmente o usa las flechas para explorarlas."
+        tabIndex={0}
+        onScroll={handleScroll}
+        onPointerDown={(event) => {
+          keyboardNavRef.current = false
+          focusInsideRef.current = false
+          handlePointerDown(event)
+        }}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onWheel={() => holdAutoScroll()}
+        onTouchStart={() => holdAutoScroll(8000)}
+        onTouchMove={() => holdAutoScroll(8000)}
+        onTouchEnd={() => holdAutoScroll()}
+        onClickCapture={handleClickCapture}
+        onFocus={() => { focusInsideRef.current = keyboardNavRef.current }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            focusInsideRef.current = false
+            holdAutoScroll()
+          }
+        }}
+        onKeyDown={(event) => {
+          keyboardNavRef.current = true
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') holdAutoScroll()
+        }}
+      >
+        <div className="reviews-track">
+          {[0, 1, 2].map((groupIndex) =>
+            groupIndex === 1 ? (
+              <div key={groupIndex} ref={groupRef} className="reviews-group">
+                {REVIEWS.map((review, index) => (
+                  <a key={`${review.author}-${index}`} href={review.href} target="_blank" rel="noopener noreferrer" className="review-card" draggable={false}>
+                    <ReviewCard review={review} />
+                  </a>
+                ))}
               </div>
-            ))}
-          </div>
+            ) : (
+              <div key={groupIndex} className="reviews-group" aria-hidden="true">
+                {REVIEWS.map((review, index) => (
+                  <div key={`clone-${groupIndex}-${index}`} className="review-card review-card-static">
+                    <ReviewCard review={review} />
+                  </div>
+                ))}
+              </div>
+            )
+          )}
         </div>
       </div>
       <p className="site-canvas reviews-source-note">Opiniones literales recogidas de perfiles públicos de Café &amp; Tortilla Montes; en algunos fragmentos se ha recortado el texto sin alterar su sentido.</p>

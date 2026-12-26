@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function LegalPage() {
   return (
     <>
-      <SiteHeader encargosActivo={false} />
+      <SiteHeader />
       <main id="contenido-principal" className="legal-page site-canvas">
         <Link href="/" className="hero-text-link legal-back-link">Volver a la página principal</Link>
         <h1>Información <em>legal</em></h1>
@@ -20,7 +20,7 @@ export default function LegalPage() {
           <section id="aviso-legal" aria-labelledby="aviso-heading">
             <h2 id="aviso-heading">Aviso legal</h2>
             <p><strong>Titular del establecimiento:</strong> Café &amp; Tortilla Montes.</p>
-            <p><strong>Domicilio del local:</strong> C/ Postas, 2, 28750 San Agustín del Guadalix, Comunidad de Madrid, España.</p>
+            <p><strong>Domicilio del local:</strong> <a href="https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m6!3m5!1s0xd43d197e8f5f68f:0x48b5f64482687d4b!8m2!3d40.6779209!4d-3.616233!16s%2Fg%2F11gr63kts5" target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2, 28750 San Agustín del Guadalix (Google Maps ↗)</a>, Comunidad de Madrid, España.</p>
             <p><strong>Contacto:</strong> teléfono y WhatsApp +34 633 77 11 63.</p>
             <p>Este sitio presenta la carta, los horarios, la ubicación y los canales de contacto y encargo del establecimiento. Los precios y productos de temporada pueden cambiar; los pedidos se confirman al recogerlos en el local o a través de los canales de contacto indicados.</p>
             <p>Las imágenes ilustrativas de origen o proceso están identificadas como referencia en su pie de foto. Las opiniones mostradas proceden de perfiles públicos de clientes y se enlazan con su fuente.</p>

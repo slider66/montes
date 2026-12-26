@@ -2,7 +2,7 @@
 
 ## Proyecto
 
-Web de **Café & Tortilla Montes**, cafetería especializada en tortillas (C/ Postas, 2, San Agustín del Guadalix). Next.js 15 + Vercel stack. Landing editorial oscura con vídeo de espresso, carta bento y encargos grandes online por feature flag. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
+Web de **Café & Tortilla Montes**, cafetería especializada en tortillas (C/ Postas, 2, San Agustín del Guadalix). Next.js 15 + Vercel stack. Landing editorial oscura con vídeo de espresso, carta bento, desayunos en el local, catering y encargos directos por WhatsApp. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
 
 ## Comandos esenciales
 
@@ -19,11 +19,14 @@ npm run build
 
 ## Arquitectura clave
 
-- **`app/page.tsx`** — Landing editorial de Café & Tortilla Montes. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS`, lee `isEncargosEnabled()` y compone `SiteHeader`, `HeroVideo`, `CartaBento`, `OriginStory`, `ReviewsMarquee`, `LocationHours`, `FinalCTA` y `SiteFooter`. Los tokens y estilos viven en `app/globals.css`; las fuentes Fraunces y Manrope están autoalojadas en `app/fonts/` y se cargan con `next/font/local`.
+- **`app/page.tsx`** — Landing editorial de Café & Tortilla Montes. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS` y compone `SiteHeader` (con scroll progress bar y enlace activo por sección), `HeroVideo`, `CartaBento`, `BreakfastSpotlight` (`#desayunos`), `OriginStory` (historia adaptada de la bio de Instagram: cafetería, tortillería, panadería + banda de catering), `ReviewsMarquee`, `LocationHours`, `FinalCTA` y `SiteFooter`. Tokens en `app/globals.css`; Fraunces (`wght` 100–900, titulares en 780 con `opsz` 72 para acercarse al serif grueso del logo) y Manrope autoalojadas en `app/fonts/`.
+- **Dirección y Maps**: cualquier mención clic de `C/ Postas, 2` enlaza a `GOOGLE_MAPS_URL` en `lib/contacto.ts` (`target="_blank"`).
+- **Horario real**: **mar–dom 07:00–14:00, lunes cerrado** (`esDiaLaboral` en `lib/horario.ts`), verificado en la bio oficial de Instagram (`@cafeytortillamontes`) y en `openingHours` de Restaurant Guru.
+- **`lib/whatsapp.ts`** — Canal de pedidos oficial. Todos los CTA de encargo (header, hero, bento por tamaño, CTA final, footer y `/encargo`) abren WhatsApp (`34633771163`) con mensaje pre-rellenado y pago en el local al recoger. No hay botón flotante de WhatsApp (tapaba contenido). El wizard online (`/encargo`, `components/encargo/`, `lib/encargos.ts`) queda sin usar.
 - **`lib/features.ts`** — Feature flags. Lee de Edge Config en prod, de `.env.local` en dev. NO añadir lógica de negocio aquí.
 - **`lib/temporada.ts`** — Calcula Pascua (algoritmo Gregoriano Anónimo). No tocar el algoritmo.
 - **`lib/types.ts`** — Tipos TypeScript. `esTemporada?: boolean` = no reservable. `Encargo`, `LineaEncargo`, `EstadoEncargo` ya implementados.
-- **`lib/horario.ts`** — Horario 07:00-14:00 Europe/Madrid. Validación en Edge Runtime.
+- **`lib/horario.ts`** — Horario mar–dom 07:00–14:00 (lunes cerrado) Europe/Madrid. Validación en Edge Runtime.
 - **`lib/kv.ts`** — Stock atómico con Vercel KV. `MAX_TORTILLAS_DIA = 8`. Helpers de encargos incluidos.
 - **`lib/encargos.ts`** — Lógica de encargos: validación Zod, regla 48h, cálculo total servidor, emails Resend.
 - **`app/api/encargos/route.ts`** — POST Edge Runtime para crear encargos.
@@ -33,13 +36,13 @@ npm run build
 
 ## Sistema de Feature Flags
 
-### Cómo funciona
+### Cómo funciona (estado actual: pedidos por WhatsApp)
 
-El flag `featureEncargos` controla toda la Fase 2 (encargos). Cuando está `false` (defecto):
-- El CTA de encargos **no aparece** en la homepage
-- El link en el footer **no aparece**
-- `/encargo` **redirige a `/`**
-- La API `/api/encargos` puede existir en el código pero nadie llega a ella
+La landing ya **no usa `featureEncargos`**: todos los botones de pedido abren WhatsApp directamente (mensaje pre-rellenado, sin pasarela ni pago online; se paga al recoger en el local). `/encargo` redirige a `WHATSAPP_GENERAL_URL` y el `DemoSwitch` ya no se renderiza en home.
+
+El flag `featureEncargos` solo se conserva como referencia del código legacy del wizard. Cuando está `false` (defecto):
+- `/encargo` **redirige a WhatsApp** (independientemente del flag)
+- La API `/api/encargos` existe en el código pero la web no la enlaza
 
 ### Activar en producción (sin redeploy)
 ```
@@ -62,7 +65,7 @@ FEATURE_ENCARGOS=true
 - Header sticky (`SiteHeader`) + hero full-screen con vídeo real de café (`HeroVideo`, pausa y `prefers-reduced-motion`)
 - Carta bento con filtros y precios reales (`CartaBento`) y origen en zigzag (`OriginStory`)
 - Marquee infinito de reseñas (`ReviewsMarquee`, botón de pausa accesible)
-- Mapa con horario 07:00–14:00 (`LocationHours`), CTA final (`FinalCTA`), footer completo y `/legal`
+- Mapa con horario mar–dom 07:00–14:00, lunes cerrado (`LocationHours`), más sección protagonista de desayunos, CTA final (`FinalCTA`), footer completo y `/legal`
 - Marca unificada Café & Tortilla Montes; contacto C/ Postas 2 · 633 77 11 63; fuentes Fraunces + Manrope autoalojadas
 - Acento único `#F2C14E` sobre fondos espresso; contraste WCAG AA verificado con axe-core (0 violaciones)
 

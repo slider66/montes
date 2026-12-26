@@ -1,10 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRightIcon, InstagramIcon, WhatsAppIcon } from './Icons'
+import { GOOGLE_MAPS_URL as MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
 
-const MAPS_URL = 'https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m6!3m5!1s0xd43d197e8f5f68f:0x48b5f64482687d4b!8m2!3d40.6779209!4d-3.616233!16s%2Fg%2F11gr63kts5'
-
-export function SiteFooter({ encargosActivo }: { encargosActivo: boolean }) {
+export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-canvas footer-grid">
@@ -28,8 +27,8 @@ export function SiteFooter({ encargosActivo }: { encargosActivo: boolean }) {
               </a>
             </li>
             <li><a href="tel:+34633771163" className="footer-link">Teléfono: 633 77 11 63</a></li>
-            <li><a href="https://wa.me/34633771163" target="_blank" rel="noopener noreferrer" className="footer-link">WhatsApp: 633 77 11 63</a></li>
-            <li className="footer-static-text">Todos los días · 07:00 – 14:00</li>
+            <li><a href={WHATSAPP_GENERAL_URL} target="_blank" rel="noopener noreferrer" className="footer-link">WhatsApp: 633 77 11 63</a></li>
+            <li className="footer-static-text">Mar–Dom · 07:00 – 14:00 (lunes cerrado)</li>
           </ul>
         </div>
 
@@ -37,10 +36,11 @@ export function SiteFooter({ encargosActivo }: { encargosActivo: boolean }) {
           <h2 className="footer-heading">Navegación</h2>
           <ul className="footer-list">
             <li><Link href="#carta" className="footer-link">La carta</Link></li>
+            <li><Link href="#desayunos" className="footer-link">Desayunos en el local</Link></li>
             <li><Link href="#origen" className="footer-link">Nuestra historia</Link></li>
             <li><Link href="#opiniones" className="footer-link">Opiniones</Link></li>
             <li><Link href="#horario" className="footer-link">Horario y ubicación</Link></li>
-            {encargosActivo && <li><Link href="/encargo" className="footer-link footer-link-accent">Hacer un encargo</Link></li>}
+            <li><a href={WHATSAPP_GENERAL_URL} target="_blank" rel="noopener noreferrer" className="footer-link footer-link-accent">Encargar por WhatsApp</a></li>
           </ul>
         </div>
 
@@ -55,7 +55,7 @@ export function SiteFooter({ encargosActivo }: { encargosActivo: boolean }) {
               </span>
               <ArrowUpRightIcon width={18} height={18} className="social-arrow" />
             </a>
-            <a href="https://wa.me/34633771163" target="_blank" rel="noopener noreferrer" className="social-card">
+            <a href={WHATSAPP_GENERAL_URL} target="_blank" rel="noopener noreferrer" className="social-card">
               <WhatsAppIcon width={22} height={22} />
               <span>
                 <strong>WhatsApp directo</strong>

@@ -121,9 +121,10 @@ La paleta nace de la madera, el huevo y la patata: neutros cálidos muy oscuros 
 Fraunces aporta curvas orgánicas y terminales cálidos que dialogan con la forma de la tortilla y la taza; sus itálicas en amarillo subrayan una frase emocional del titular. Manrope mantiene lectura limpia y directa en párrafos y controles.
 
 ### Hierarchy
-- **Display** (Fraunces 500, `clamp(3.5rem, 5.4vw, 6rem)`, line-height 0,98, tracking −0,035em): titular de hero, máximo seis o siete palabras, con la frase final en itálica acento.
-- **Headline** (Fraunces 500, `clamp(2.5rem, 3.8vw, 4.5rem)`, line-height 1,04): titulares de sección con una parte en itálica acento.
-- **Title** (Fraunces 500, 1,75–3,25rem según contexto, line-height 1,08–1,12): nombres de productos y capítulos del origen.
+- **Display** (Fraunces 780 con `opsz` 72, `clamp(3.5rem, 5.4vw, 6rem)`, line-height 0,98, tracking −0,022em): titular de hero, máximo seis o siete palabras, con la frase final en itálica acento (peso 650). Peso grueso de cartel elegido para dialogar con la tipografía del logo (serif fuerte tipo insignia en `MONTES` e itálica serif en la cinta).
+- **Headline** (Fraunces 780 con `opsz` 72, `clamp(2.5rem, 3.8vw, 4.5rem)`, line-height 1,04): titulares de sección con una parte en itálica acento.
+- **Title** (Fraunces 780, 1,75–3,25rem según contexto, line-height 1,08–1,12): nombres de productos y capítulos de historia.
+- **Wordmark en cabecera**: «MONTES» en Fraunces 900 mayúsculas con tracking 0,035em y color acento, para reforzar la continuidad con el logotipo. Sigue habiendo exactamente dos familias (`wght` 100–900 declarado en `next/font/local`).
 - **Body** (Manrope 400, 1–1,1875rem, line-height 1,6–1,75, medida máxima aproximada de 48–64 caracteres): subtítulos y explicaciones.
 - **Label** (Manrope 700, 0,75–0,9375rem): botones, filtros, badges y enlaces de tarjeta; precios numéricos usan `tabular-nums`.
 
@@ -169,13 +170,13 @@ Barra de 88 px con escudo transparente `logo-montes.webp`, wordmark «Montes», 
 Vídeo local en dos formatos (WebM VP9 de 388 KB primero y MP4 H.264 optimizado después), mudo, en bucle y con póster extraído del propio vídeo. Sirve dos flujos de espresso dorados a la derecha del texto en escritorio; en móvil `object-position: 37% center` y `transform: none` sitúan el hilo visible en torno al 67% del ancho. Incluye botón de pausa/reproducción con estado real y respeto automático de movimiento reducido. Junto al CTA aparecen nota 4,8 y «Más de 300 reseñas en Google» enlazados a la ficha.
 
 ### Menu Bento (`CartaBento`)
-Tarjetas de fotografía superior y cuerpo espresso con título Fraunces, descripción real, filas de tamaño/precio y una acción explícita por tarjeta. Los filtros son botones con `aria-pressed` y fondo acento en el activo. Cuando `featureEncargos` está activo, los sabores llevan a `/encargo` y el panel informa del cupo online orientativo; si está inactivo, los CTA pasan a WhatsApp sin redirección muerta. Los productos de temporada solo consultan disponibilidad. Precios de barra sin tarifa documentada muestran «Precio en local».
+Tarjetas de fotografía superior y cuerpo espresso con título Fraunces, descripción real y filas de tamaño/precio clicables. Los filtros son botones con `aria-pressed` y fondo acento en el activo. Todos los pedidos van por WhatsApp sin pasarela de pago: tocar una fila de tamaño/precio (o el botón de la tarjeta) abre `wa.me/34633771163` con un mensaje ya redactado con sabor, tamaño, precio y nota de pago en el local al recoger. Los productos de temporada solo consultan disponibilidad por WhatsApp. Precios de barra sin tarifa documentada muestran «Precio en local» (esas filas no enlazan y el botón de tarjeta abre consulta por WhatsApp o ancla al local). No se usa botón flotante de WhatsApp para no tapar contenido.
 
 ### Origin Zigzag (`OriginStory`)
 Tres capítulos alternos en retícula de doce columnas: imagen en columnas 1–6 y texto en 8–12, luego texto en 1–5 e imagen en 7–12, y cierre. La foto se revela con `clip-path` desde `inset(12% 0 12% 0)` y el texto acompaña con una traslación vertical corta. Etiquetas de etapa («Primero», «Después», «Al final») sobre la foto y pies de foto honestos en imágenes de referencia. La banda de credo une el reclamo del cartel original con catering en la Comunidad de Madrid.
 
 ### Reviews Marquee (`ReviewsMarquee`)
-Dos grupos iguales, el segundo con `aria-hidden` y sin enlaces, sobre pista animada a 72 s lineales con `translate3d`. Se pausa con `:hover`, `:focus-within`, botón manual «Pausar/Reanudar reseñas» y movimiento reducido. Cada tarjeta es un enlace con fuente y destino coherentes (Google a Google; Restaurant Guru a Restaurant Guru) y texto literal recortado sin cambiar el sentido.
+Tres grupos iguales (centro accesible con enlaces, laterales con `aria-hidden` y sin enlaces) dentro de un contenedor de scroll horizontal real (`overflow-x: auto`, sin scrollbar visible). Auto-scroll lento continuo (~32 px/s con `requestAnimationFrame` sobre `scrollLeft` y bucle sin costuras en el grupo central) que cede durante 4,5 s al arrastrar con ratón, deslizar táctil/trackpad, rueda, flechas «Anteriores/Siguientes» o foco de teclado, y no se congela solo por pasar el cursor por encima. Botón manual «Pausar/Reanudar reseñas» siempre disponible y auto-scroll desactivado por defecto con `prefers-reduced-motion` (manteniendo scroll manual y flechas). Cada tarjeta enlazada usa fuente y destino coherentes (Google a Google; Restaurant Guru a Restaurant Guru) y texto literal recortado sin cambiar el sentido.
 
 ### Map, Hours and Final CTA (`LocationHours`, `FinalCTA`)
 Mapa de Google Maps interactivo (no un bloque ancla que impida mover el mapa) con filtro cálido oscuro, ficha real del local, CTA «Cómo llegar» a Google Maps y acceso directo a WhatsApp. El horario resalta el día actual calculado en `Europe/Madrid`. La banda final invierte la jerarquía con fondo amarillo completo, texto espresso, botón oscuro y fotografía cálida de tortilla jugosa.
@@ -189,7 +190,7 @@ Cuatro bloques sobre retícula de 12 columnas (marca, contacto, navegación y so
 - **Do** mantener un solo acento (`#F2C14E`) y texto crema `#F7EFE3` o `#CBB9A2` sobre maderas oscuras.
 - **Do** conservar los tamaños de fuente fluidos con máximo de 6rem en display y tracking nunca inferior a −0,04em.
 - **Do** describir en `alt` el contenido real de cada foto (corte, ingredientes visibles, vajilla, luz y superficie) y declarar como ilustrativas las fotos de proceso de stock.
-- **Do** mantener los CTA de encargo operativos según `featureEncargos` (online a `/encargo`; desactivado a WhatsApp/teléfono).
+- **Do** mantener todos los CTA de encargo dirigiendo a WhatsApp con mensaje pre-rellenado y pago en el local al recoger, sin botones flotantes que tapen contenido.
 - **Do** ofrecer hover, pressed (`scale(0.94–0.98)` o desplazamiento leve) y foco `:focus-visible` exterior de 3 px en todo control interactivo.
 
 ### Don't:

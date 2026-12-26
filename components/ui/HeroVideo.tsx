@@ -5,16 +5,15 @@ import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { CtaLink } from './CtaLink'
 import { PauseIcon, PinIcon, PlayIcon, StarRating } from './Icons'
+import { GOOGLE_MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
 
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m8!3m7!1s0xd43d197e8f5f68f:0x48b5f64482687d4b!8m2!3d40.6779209!4d-3.616233!9m1!1b1!16s%2Fg%2F11gr63kts5'
-const WHATSAPP_URL = 'https://wa.me/34633771163?text=Hola%20Montes%2C%20quiero%20encargar%20una%20tortilla.'
 
 interface HeroVideoProps {
   estado: { abierto: boolean; mensaje: string }
-  encargosActivo: boolean
 }
 
-export function HeroVideo({ estado, encargosActivo }: HeroVideoProps) {
+export function HeroVideo({ estado }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
@@ -94,8 +93,8 @@ export function HeroVideo({ estado, encargosActivo }: HeroVideoProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
           >
-            <CtaLink href={encargosActivo ? '/encargo' : WHATSAPP_URL} external={!encargosActivo} size="large">
-              Encargar mi tortilla
+            <CtaLink href={WHATSAPP_GENERAL_URL} external size="large" arrow="up">
+              Encargar por WhatsApp
             </CtaLink>
             <Link href="#carta" className="hero-text-link">
               Ver carta y precios
@@ -118,16 +117,16 @@ export function HeroVideo({ estado, encargosActivo }: HeroVideoProps) {
             <span className="proof-divider" aria-hidden="true" />
             <div className="hero-open-status">
               <span className={`status-dot ${estado.abierto ? 'is-open' : ''}`} aria-hidden="true" />
-              <span>{estado.abierto ? 'Abierto ahora · hasta las 14:00' : 'Recogida de 07:00 a 14:00 · todos los días'}</span>
+              <span>{estado.abierto ? 'Abierto ahora · hasta las 14:00' : 'Mar–Dom de 07:00 a 14:00 · Lunes cerrado'}</span>
             </div>
           </motion.div>
         </div>
 
         <div className="hero-bottom-bar">
-          <Link href="#horario" className="hero-address-chip">
+          <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="hero-address-chip">
             <PinIcon width={20} height={20} />
             <span>C/ Postas, 2 · San Agustín del Guadalix</span>
-          </Link>
+          </a>
           <button type="button" className="video-control" onClick={toggleVideo} aria-pressed={!playing} aria-label={playing ? 'Pausar vídeo de café' : 'Reproducir vídeo de café'}>
             {playing ? <PauseIcon width={16} height={16} /> : <PlayIcon width={16} height={16} />}
             <span>{playing ? 'Pausar vídeo' : 'Reproducir vídeo'}</span>

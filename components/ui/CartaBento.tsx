@@ -4,21 +4,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { MAX_TORTILLAS_DIA } from '@/lib/kv'
 import type { Sabor } from '@/lib/types'
-import { ArrowRightIcon, ArrowUpRightIcon } from './Icons'
-
-const WHATSAPP_BASE = 'https://wa.me/34633771163'
-
-function whatsappLink(message: string) {
-  return `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`
-}
+import { GOOGLE_MAPS_URL, whatsappUrl } from '@/lib/contacto'
+import { ArrowRightIcon, ArrowUpRightIcon, WhatsAppIcon } from './Icons'
 
 type Filter = 'todas' | 'tortillas' | 'picar' | 'desayuno'
 
 interface PriceLine {
   label: string
   value: string
+  waMessage?: string
 }
 
 interface MenuItem {
@@ -66,13 +61,9 @@ const SPANS = ['span-7', 'span-5', 'span-4', 'span-4', 'span-4', 'span-7', 'span
 
 interface CartaBentoProps {
   sabores: Sabor[]
-  stockDia: number
-  fecha: string
-  abierto: boolean
-  encargosActivo?: boolean
 }
 
-export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }: CartaBentoProps) {
+export function CartaBento({ sabores }: CartaBentoProps) {
   const [filter, setFilter] = useState<Filter>('todas')
   const reducedMotion = useReducedMotion()
 
@@ -87,20 +78,32 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
       badge: sabor.esTemporada ? 'Edición de Semana Santa' : undefined,
       prices: sabor.precioGrande
         ? [
-            { label: 'Mediana · 6 huevos', value: `${sabor.precio.toFixed(2).replace('.', ',')} €` },
-            { label: 'Grande · 12 huevos', value: `${sabor.precioGrande.toFixed(2).replace('.', ',')} €` },
+            {
+              label: 'Mediana · 6 huevos',
+              value: `${sabor.precio.toFixed(2).replace('.', ',')} €`,
+              waMessage: `Hola Montes, quiero encargar 1 tortilla ${sabor.nombre} mediana de 6 huevos (${sabor.precio.toFixed(2).replace('.', ',')} €) para recoger en el local, pagando al recoger. ¿Para qué día y hora me la dejáis?`,
+            },
+            {
+              label: 'Grande · 12 huevos',
+              value: `${sabor.precioGrande.toFixed(2).replace('.', ',')} €`,
+              waMessage: `Hola Montes, quiero encargar 1 tortilla ${sabor.nombre} grande de 12 huevos (${sabor.precioGrande.toFixed(2).replace('.', ',')} €) para recoger en el local, pagando al recoger. ¿Para qué día y hora me la dejáis?`,
+            },
           ]
-        : [{ label: 'Unidad', value: `${sabor.precio.toFixed(2).replace('.', ',')} €` }],
+        : [
+            {
+              label: 'Unidad',
+              value: `${sabor.precio.toFixed(2).replace('.', ',')} €`,
+              waMessage: `Hola Montes, quiero consultar disponibilidad de ${sabor.nombre} para recoger en el local.`,
+            },
+          ],
       meta: sabor.esTemporada ? 'Disponible solo en local' : 'Hecha cada día · Recogida en local',
-      actionLabel: sabor.esTemporada
-        ? 'Consultar disponibilidad'
-        : encargosActivo
-          ? 'Encargar online'
-          : 'Pedir por WhatsApp',
-      href: sabor.esTemporada || !encargosActivo
-        ? whatsappLink(`Hola Montes, quiero consultar disponibilidad para ${sabor.nombre}.`)
-        : '/encargo',
-      external: Boolean(sabor.esTemporada || !encargosActivo),
+      actionLabel: sabor.esTemporada ? 'Consultar disponibilidad' : 'Pedir por WhatsApp',
+      href: whatsappUrl(
+        sabor.esTemporada
+          ? `Hola Montes, quiero consultar disponibilidad para ${sabor.nombre}.`
+          : `Hola Montes, quiero encargar ${sabor.nombre} para recoger en el local. ¿Me decís tamaños disponibles y hora de recogida?`
+      ),
+      external: true,
     })),
     {
       id: 'croquetas',
@@ -110,12 +113,20 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
       image: '/carta/croquetas.webp',
       alt: 'Croquetas caseras empanizadas en un plato de cerámica, una rota en dos para mostrar su interior cremoso con jamón, junto a una caña.',
       prices: [
-        { label: '6 unidades', value: '6,00 €' },
-        { label: '12 unidades', value: '12,00 €' },
+        {
+          label: '6 unidades',
+          value: '6,00 €',
+          waMessage: 'Hola Montes, quiero encargar 1 ración de 6 croquetas caseras de jamón (6,00 €) para recoger en el local, pagando al recoger. ¿Para qué día y hora?',
+        },
+        {
+          label: '12 unidades',
+          value: '12,00 €',
+          waMessage: 'Hola Montes, quiero encargar 1 ración de 12 croquetas caseras de jamón (12,00 €) para recoger en el local, pagando al recoger. ¿Para qué día y hora?',
+        },
       ],
       meta: 'Para llevar o tomar en el local',
       actionLabel: 'Pedir por WhatsApp',
-      href: whatsappLink('Hola Montes, quiero encargar croquetas caseras de jamón.'),
+      href: whatsappUrl('Hola Montes, quiero encargar croquetas caseras de jamón para recoger en el local.'),
       external: true,
     },
     {
@@ -127,8 +138,8 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
       alt: 'Taza blanca de café con leche con arte latte en forma de corazón sobre una mesa rústica de madera maciza.',
       prices: [{ label: 'Tarifa en barra', value: 'Precio en local' }],
       meta: 'Café solo · Cortado · Con leche · Cappuccino · Descafeinado',
-      actionLabel: 'Cómo llegar al local',
-      href: '#horario',
+      actionLabel: 'Ver desayunos en barra',
+      href: '#desayunos',
       external: false,
     },
     {
@@ -140,9 +151,9 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
       alt: 'Croissant y napolitanas de chocolate y crema espolvoreadas con azúcar en un plato artesanal junto a un vaso de café con leche.',
       prices: [{ label: 'Carta de barra', value: 'Precio en local' }],
       meta: 'Precios de bebidas y bollería disponibles en el local',
-      actionLabel: 'Llamar para consultar',
-      href: 'tel:+34633771163',
-      external: false,
+      actionLabel: 'Consultar por WhatsApp',
+      href: whatsappUrl('Hola Montes, quiero consultar por desayunos, bollería o bocadillos para recoger en el local.'),
+      external: true,
       wide: true,
       lists: [
         { title: 'Bollería', items: ['Croissant', 'Napolitana', 'Palmera', 'Donut', 'Magdalena'] },
@@ -153,8 +164,6 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
   ]
 
   const visibleItems = filter === 'todas' ? items : items.filter((item) => item.category === filter)
-  const stockPct = Math.max(0, Math.min(100, (stockDia / MAX_TORTILLAS_DIA) * 100))
-  const fechaLabel = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${fecha}T12:00:00Z`))
 
   return (
     <section id="carta" className="section-block menu-section" aria-labelledby="menu-heading">
@@ -165,30 +174,11 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
           </div>
           <div className="col-span-full lg:col-start-8 lg:col-span-5 section-heading-side">
             <p>
-              Tortillas caseras de 6 y 12 huevos, croquetas de jamón y desayunos de siempre. Elige variedad y pásate a recogerla a C/ Postas, 2.
+              Tortillas caseras de 6 y 12 huevos, croquetas de jamón y desayunos de siempre. Encarga por WhatsApp y pásate a recoger a <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2 <span aria-hidden="true">↗</span></a>.
             </p>
-            {encargosActivo ? (
-              <div className="stock-panel">
-                <div className="stock-panel-top">
-                  <span className="stock-label">
-                    {stockDia > 0 ? `${stockDia} ${stockDia === 1 ? 'tortilla disponible' : 'tortillas disponibles'} en el cupo online` : 'Cupo online de hoy completo'}
-                  </span>
-                  <span className="stock-count tabular-nums">{stockDia}/{MAX_TORTILLAS_DIA}</span>
-                </div>
-                <div className="stock-track" aria-hidden="true">
-                  <motion.span
-                    initial={{ width: `${stockPct}%` }}
-                    animate={{ width: `${stockPct}%` }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </div>
-                <p className="stock-note">
-                  Stock orientativo para {fechaLabel}: refleja los pedidos online, pero los pedidos en local pueden reducirlo. Para elegir otro día o encargar varias unidades, consulta el calendario.
-                </p>
-              </div>
-            ) : (
-              <p className="order-channel-note">También puedes encargar por teléfono o WhatsApp en el <a href="tel:+34633771163">633 77 11 63</a>.</p>
-            )}
+            <p className="order-channel-note">
+              <strong>Sin formularios ni pago online:</strong> toca el tamaño que quieras y se abrirá WhatsApp con tu pedido ya escrito. Confirmamos la hora contigo y <strong>pagas en el local al recoger</strong>. Si lo prefieres, llámanos al <a href="tel:+34633771163">633 77 11 63</a> (mar–dom).
+            </p>
           </div>
         </div>
 
@@ -255,13 +245,29 @@ export function CartaBento({ sabores, stockDia, fecha, encargosActivo = false }:
                     </div>
 
                     <div className="menu-card-purchase">
+                      {item.prices.some((price) => price.waMessage) && (
+                        <p className="price-tap-note">Toca un tamaño para encargarlo directo por WhatsApp</p>
+                      )}
                       <div className="menu-price-list">
-                        {item.prices.map((price) => (
-                          <div key={price.label} className="menu-price-line">
-                            <span className="price-label">{price.label}</span>
-                            <span className="price-value tabular-nums">{price.value}</span>
-                          </div>
-                        ))}
+                        {item.prices.map((price) =>
+                          price.waMessage ? (
+                            <a
+                              key={price.label}
+                              href={whatsappUrl(price.waMessage)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="menu-price-line"
+                            >
+                              <span className="price-label"><WhatsAppIcon width={15} height={15} />{price.label}</span>
+                              <span className="price-value tabular-nums">{price.value}</span>
+                            </a>
+                          ) : (
+                            <div key={price.label} className="menu-price-line">
+                              <span className="price-label">{price.label}</span>
+                              <span className="price-value tabular-nums">{price.value}</span>
+                            </div>
+                          )
+                        )}
                       </div>
                       <div className="menu-card-footer">
                         <span className="menu-meta">{item.meta}</span>

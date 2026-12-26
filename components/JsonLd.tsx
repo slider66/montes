@@ -6,13 +6,13 @@ export function JsonLd() {
     name: 'Café & Tortilla Montes',
     slogan: 'Sabor tradicional desde 2011',
     foundingDate: '2011',
-    description: 'Cafetería especializada en tortillas de patata artesanales desde 2011, con croquetas caseras, café, desayunos, venta para llevar y catering.',
+    description: 'Cafetería, tortillería, panadería y catering desde 2011: desayunos en el local, tortillas de patata artesanales de 6 y 12 huevos, croquetas caseras, bocadillos y venta para llevar.',
     url: baseUrl,
     telephone: '+34633771163',
     priceRange: '€1 - €18,50',
     currenciesAccepted: 'EUR',
     paymentAccepted: 'Cash, Credit Card',
-    servesCuisine: ['Española', 'Tortilla de patata', 'Desayunos', 'Café'],
+    servesCuisine: ['Española', 'Tortilla de patata', 'Desayunos', 'Café', 'Panadería'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'C/ Postas, 2',
@@ -35,7 +35,7 @@ export function JsonLd() {
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         opens: '07:00',
         closes: '14:00',
       },

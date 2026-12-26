@@ -2,80 +2,89 @@ import { toZonedTime } from 'date-fns-tz'
 import { addDays, format } from 'date-fns'
 
 const ZONA = 'Europe/Madrid'
-const HORA_APERTURA = 7   // 07:00
-const HORA_CIERRE = 14    // 14:00
+const HORA_APERTURA = 7
+const HORA_CIERRE = 14
 
-export const VENTANA_ESTANDAR = 7   // días sin cupón
-export const VENTANA_CUPON = 14     // días totales con cupón (7 extra)
+export const VENTANA_ESTANDAR = 7
+export const VENTANA_CUPON = 14
 
-/**
- * Devuelve si el negocio está abierto AHORA para aceptar nuevas reservas.
- */
+export function esDiaLaboral(fecha: Date): boolean {
+  return fecha.getDay() !== 1
+}
+
+function siguienteApertura(ahora: Date): Date {
+  for (let offset = 0; offset <= 7; offset++) {
+    const dia = addDays(ahora, offset)
+    if (!esDiaLaboral(dia)) continue
+    const candidata = new Date(dia)
+    candidata.setHours(HORA_APERTURA, 0, 0, 0)
+    if (candidata.getTime() > ahora.getTime()) return candidata
+  }
+  const fallback = addDays(ahora, 1)
+  fallback.setHours(HORA_APERTURA, 0, 0, 0)
+  return fallback
+}
+
 export function estaAbierto(): boolean {
   const ahora = toZonedTime(new Date(), ZONA)
   const horaDecimal = ahora.getHours() + ahora.getMinutes() / 60
-  return horaDecimal >= HORA_APERTURA && horaDecimal < HORA_CIERRE
+  return esDiaLaboral(ahora) && horaDecimal >= HORA_APERTURA && horaDecimal < HORA_CIERRE
 }
 
-/**
- * Devuelve el estado actual del horario con información detallada.
- */
 export function getEstadoHorario(): {
   abierto: boolean
   mensaje: string
   proximaApertura?: string
 } {
   const ahora = toZonedTime(new Date(), ZONA)
-  const hora = ahora.getHours()
+  const horaDecimal = ahora.getHours() + ahora.getMinutes() / 60
 
-  if (hora >= HORA_APERTURA && hora < HORA_CIERRE) {
-    const minutosParaCierre = (HORA_CIERRE - hora - 1) * 60 + (60 - ahora.getMinutes())
+  if (esDiaLaboral(ahora) && horaDecimal >= HORA_APERTURA && horaDecimal < HORA_CIERRE) {
+    const minutosParaCierre = Math.round((HORA_CIERRE - horaDecimal) * 60)
     return {
       abierto: true,
       mensaje: `Abierto ahora · cerramos a las 14:00 (en ${minutosParaCierre} min)`,
     }
   }
 
-  if (hora < HORA_APERTURA) {
+  const proxima = siguienteApertura(ahora)
+  const proximaIso = format(proxima, "yyyy-MM-dd'T'07:00:00")
+  const diasDiferencia = Math.round(
+    (new Date(format(proxima, 'yyyy-MM-dd')).getTime() - new Date(format(ahora, 'yyyy-MM-dd')).getTime()) /
+      (1000 * 60 * 60 * 24)
+  )
+
+  if (ahora.getDay() === 1) {
     return {
       abierto: false,
-      mensaje: `Abrimos hoy a las 07:00`,
-      proximaApertura: format(ahora, 'yyyy-MM-dd') + 'T07:00:00',
+      mensaje: 'Hoy lunes descansamos · abrimos el martes a las 07:00',
+      proximaApertura: proximaIso,
     }
   }
 
-  // Después de las 14:00 → siguiente día
-  const manana = addDays(ahora, 1)
+  const weekdayName = new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: ZONA }).format(proxima)
+  const cuando = diasDiferencia === 1 ? 'mañana' : `el ${weekdayName}`
   return {
     abierto: false,
-    mensaje: `Cerrado ahora · abrimos mañana a las 07:00`,
-    proximaApertura: format(manana, 'yyyy-MM-dd') + 'T07:00:00',
+    mensaje: `Cerrado ahora · abrimos ${cuando} a las 07:00`,
+    proximaApertura: proximaIso,
   }
 }
 
-/**
- * Genera los días disponibles para reservar.
- * - Sin cupón: 7 días vista.
- * - Con cupón válido: hasta VENTANA_CUPON días vista.
- */
 export function getDiasDisponibles(conCupon = false): string[] {
   const dias: string[] = []
   const ahora = toZonedTime(new Date(), ZONA)
-  // Si ya pasaron las 14:00, el primer día disponible es mañana
-  const inicio = estaAbierto() ? ahora : addDays(ahora, 1)
+  const base = estaAbierto() ? ahora : addDays(ahora, 1)
   const ventana = conCupon ? VENTANA_CUPON : VENTANA_ESTANDAR
 
-  for (let i = 0; i < ventana; i++) {
-    dias.push(format(addDays(inicio, i), 'yyyy-MM-dd'))
+  for (let offset = 0; dias.length < ventana && offset < ventana * 2; offset++) {
+    const candidato = addDays(base, offset)
+    if (esDiaLaboral(candidato)) dias.push(format(candidato, 'yyyy-MM-dd'))
   }
 
   return dias
 }
 
-/**
- * Valida que una fecha esté dentro de la ventana permitida.
- * conCupon = true amplía la ventana.
- */
 export function esFechaValida(
   fecha: string,
   conCupon = false
@@ -86,7 +95,7 @@ export function esFechaValida(
     const limite = conCupon ? VENTANA_CUPON : VENTANA_ESTANDAR
     return {
       valida: false,
-      error: `Solo se pueden reservar los próximos ${limite} días.`,
+      error: `Solo se pueden reservar los próximos ${limite} días de apertura.`,
     }
   }
 

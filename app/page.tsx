@@ -1,12 +1,10 @@
 import { getSabores } from '@/lib/edge-config'
-import { getStockDia, MAX_TORTILLAS_DIA } from '@/lib/kv'
-import { getDiasDisponibles, getEstadoHorario } from '@/lib/horario'
+import { getEstadoHorario } from '@/lib/horario'
 import { esTiempoTorrijas } from '@/lib/temporada'
-import { isEncargosEnabled } from '@/lib/features'
-import { DemoSwitch } from '@/components/ui/DemoSwitch'
 import { SiteHeader } from '@/components/ui/SiteHeader'
 import { HeroVideo } from '@/components/ui/HeroVideo'
 import { CartaBento } from '@/components/ui/CartaBento'
+import { BreakfastSpotlight } from '@/components/ui/BreakfastSpotlight'
 import { OriginStory } from '@/components/ui/OriginStory'
 import { ReviewsMarquee } from '@/components/ui/ReviewsMarquee'
 import { LocationHours } from '@/components/ui/LocationHours'
@@ -86,39 +84,24 @@ const SABOR_TORRIJAS = {
 } as const
 
 export default async function HomePage() {
-  const diasDisponibles = getDiasDisponibles(false)
   const estado = getEstadoHorario()
-  const hoy = diasDisponibles[0]
-
-  const [sabores, stockDia, encargosActivo] = await Promise.all([
-    getSabores(),
-    getStockDia(hoy),
-    isEncargosEnabled(),
-  ])
-
+  const sabores = await getSabores()
   const saboresBase = sabores.length > 0 ? sabores : SABORES_DEMO
   const saboresFinales = esTiempoTorrijas() ? [...saboresBase, SABOR_TORRIJAS] : saboresBase
-  const stockFinal = sabores.length > 0 ? stockDia : MAX_TORTILLAS_DIA
 
   return (
     <>
-      <SiteHeader encargosActivo={encargosActivo} />
+      <SiteHeader />
       <main id="contenido-principal">
-        <HeroVideo estado={estado} encargosActivo={encargosActivo} />
-        <CartaBento
-          sabores={saboresFinales}
-          stockDia={stockFinal}
-          fecha={hoy}
-          abierto={estado.abierto}
-          encargosActivo={encargosActivo}
-        />
+        <HeroVideo estado={estado} />
+        <CartaBento sabores={saboresFinales} />
+        <BreakfastSpotlight />
         <OriginStory />
         <ReviewsMarquee />
         <LocationHours estado={estado} />
-        <FinalCTA encargosActivo={encargosActivo} />
+        <FinalCTA />
       </main>
-      <SiteFooter encargosActivo={encargosActivo} />
-      {process.env.NODE_ENV === 'development' && <DemoSwitch encargosActivo={encargosActivo} />}
+      <SiteFooter />
     </>
   )
 }

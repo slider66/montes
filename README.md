@@ -198,27 +198,17 @@ Pegar en el editor de Edge Config del dashboard:
 
 ## Feature Flags
 
-### Sistema de encargos (`featureEncargos`)
+### Canal de pedidos actual: WhatsApp (sin pasarela de pago)
 
-Controla toda la Fase 2 (encargos grandes). Cuando está `false`:
-- El CTA de encargos **no aparece** en la homepage
-- El link en el footer **no aparece**
-- `/encargo` **redirige automáticamente a `/`**
-- La API `/api/encargos` existe pero nadie la llama
+Todos los CTA de encargo de la landing (header, hero, tarjetas de la carta por tamaño/precio, CTA final, footer y la ruta `/encargo`) abren **WhatsApp en el `633 77 11 63`** con un mensaje pre-rellenado que incluye sabor, tamaño y precio, e indica **pago en el local al recoger**. No hay formularios obligatorios ni pasarela de pago online, ni botón flotante de WhatsApp que tape contenido.
 
-**Activar en producción** (sin redeploy, activo en ~5 segundos):
-```
-Dashboard Vercel → Storage → Edge Config → Editar JSON
-Cambiar: "featureEncargos": true
-```
-
-**Demo local al cliente:** en desarrollo (`npm run dev`) se muestra `DemoSwitch` en la esquina inferior derecha, que activa/desactiva los encargos mediante una cookie de sesión sin tocar Edge Config. En producción `DemoSwitch` no se renderiza.
+El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación: `app/encargo/page.tsx` redirige siempre a `WHATSAPP_GENERAL_URL` (`lib/whatsapp.ts`). Para reactivarlo en el futuro habría que restaurar los CTAs a `/encargo` y quitar esa redirección.
 
 ---
 
-## Sistema de encargos
+## Sistema de encargos (wizard legacy desconectado)
 
-Flujo completo del wizard en `/encargo`:
+> La web pública encarga por WhatsApp; `/encargo` redirige a WhatsApp. El siguiente flujo corresponde al wizard online conservado en el código por si se reactiva en el futuro:
 
 ```
 Stage 0 — Catálogo
@@ -308,7 +298,8 @@ pnpm install   # restaurar lockfile de pnpm para Vercel
 | Dirección | C/ Postas, 2 · 28750 San Agustín del Guadalix (Madrid) |
 | Teléfono / WhatsApp | 633 77 11 63 (`+34633771163`) |
 | Instagram | `@cafeytortillamontes` |
-| Horario | Todos los días de 07:00 a 14:00 (`Europe/Madrid`) |
+| Horario | Martes a domingo de 07:00 a 14:00; **lunes cerrado** (`Europe/Madrid`, confirmado por bio oficial de Instagram y JSON-LD de Restaurant Guru) |
+| Pilares (bio Instagram) | Cafetería · Tortillería · Panadería · Catering · Desde 2011 |
 | Catering | Comunidad de Madrid |
 
 Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`), wizard/confirmación de encargos, emails (`.ics` incluido) y `/legal`.
@@ -336,16 +327,15 @@ Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`
 │   ├── ui/                           # Landing actual:
 │   │   ├── SiteHeader.tsx            # Header sticky con logo, 5 enlaces y CTA
 │   │   ├── HeroVideo.tsx             # Hero full-screen con vídeo de espresso y control de pausa
-│   │   ├── CartaBento.tsx            # Bento de carta con filtros, precios y fallbacks de foto
-│   │   ├── OriginStory.tsx           # Historia en zigzag del grano y la tortilla
-│   │   ├── ReviewsMarquee.tsx        # Marquee infinito de reseñas con pausa manual/hover
+│   │   ├── CartaBento.tsx            # Bento de carta con filtros y tamaños que piden por WhatsApp
+│   │   ├── BreakfastSpotlight.tsx    # Desayunos de barra en el local (productos reales, Maps y WhatsApp)
+│   │   ├── OriginStory.tsx           # Historia en zigzag (cafetería, tortillería, panadería) + banda de catering
+│   │   ├── ReviewsMarquee.tsx        # Carrusel lento auto-scroll + scroll/arrastre manual, flechas y pausa
 │   │   ├── LocationHours.tsx         # Mapa, dirección, horario y estado abierto/cerrado
 │   │   ├── FinalCTA.tsx              # Banda final de llamada a la acción
 │   │   ├── SiteFooter.tsx            # Footer con contacto, redes y enlaces legales
 │   │   ├── CtaLink.tsx / Icons.tsx   # Enlaces con estados y iconografía compartida
-│   │   ├── FloatingWhatsApp.tsx      # Botón flotante de WhatsApp
-│   │   ├── ScrollToTop.tsx           # Botón flotante para volver arriba
-│   │   └── DemoSwitch.tsx            # Switch de demo de encargos (solo NODE_ENV=development)
+│   │   ├── ScrollToTop.tsx           # Botón flotante discreto para volver arriba (solo tras hacer scroll)
 │   │   # Componentes de la iteración anterior conservados sin uso en home:
 │   │   # Hero3D.tsx, BentoCatalogo.tsx, MarqueeTicker.tsx, CartaSection.tsx, Footer.tsx…
 │   └── encargo/
