@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { WhatsAppIcon } from './Icons'
 import { whatsappUrl } from '@/lib/contacto'
 
-const WHATSAPP_LINK = whatsappUrl('Hola Montes, quiero hacer un pedido o una consulta.')
+const WHATSAPP_LINK = whatsappUrl('Hola Montes, quería hacer una consulta.')
 
 export function FloatingActions() {
   const [showArrow, setShowArrow] = useState(false)
@@ -44,7 +44,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         className="floating-whatsapp-btn floating-stack-btn"
-        aria-label="Pedir o preguntar por WhatsApp"
+        aria-label="Consultar por WhatsApp"
         initial={reducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}

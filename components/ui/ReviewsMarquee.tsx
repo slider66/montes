@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type UIEvent } from 'react'
 import { CtaLink } from './CtaLink'
-import { ArrowRightIcon, ArrowUpRightIcon, PauseIcon, PlayIcon, StarRating } from './Icons'
+import { ArrowRightIcon, PauseIcon, PlayIcon, StarRating } from './Icons'
 
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m8!3m7!1s0xd43d197e8f5f68f:0x48b5f64482687d4b!8m2!3d40.6779209!4d-3.616233!9m1!1b1!16s%2Fg%2F11gr63kts5'
 const RESTAURANT_GURU_URL = 'https://es.restaurantguru.com/Cafeteria-Panaderia-Montes-San-Agustin-del-Guadalix'
@@ -80,7 +80,6 @@ function ReviewCard({ review }: { review: ReviewItem }) {
           <p className="review-author">{review.author}</p>
           <p className="review-detail">{review.detail}</p>
         </div>
-        <ArrowUpRightIcon width={20} height={20} className="review-arrow" />
       </div>
     </>
   )

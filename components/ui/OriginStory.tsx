@@ -51,7 +51,7 @@ export function OriginStory() {
             <h2 id="origin-heading">Cafetería, tortillería, panadería <em>y catering.</em></h2>
           </div>
           <div className="col-span-full lg:col-start-9 lg:col-span-4 section-heading-side">
-            <p>Así nos contamos en nuestras redes: cuatro oficios bajo un mismo techo en San Agustín del Guadalix desde 2011. <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">Ver Instagram <span aria-hidden="true">↗</span></a></p>
+            <p>Así nos contamos en nuestras redes: cuatro oficios bajo un mismo techo en San Agustín del Guadalix desde 2011. <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">Ver Instagram</a></p>
           </div>
         </div>
 
@@ -99,8 +99,8 @@ export function OriginStory() {
             <p className="catering-subcopy">Preparamos encargos de catering para celebraciones y reuniones con nuestras tortillas artesanales y croquetas caseras. Cuéntanos la fecha, el número de personas y qué tienes en mente: te respondemos por WhatsApp sin compromiso.</p>
             <div className="catering-tags">
               <span>Eventos familiares</span>
-              <span>Reuniones y celebraciones</span>
-              <span>Cantidades grandes</span>
+              <span>Reuniones</span>
+              <span>Celebraciones</span>
             </div>
           </div>
           <div className="credo-catering">

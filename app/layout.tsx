@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { FloatingActions } from '@/components/ui/FloatingActions'
 import { CookieConsent } from '@/components/ui/CookieConsent'
 import { SponsorBand } from '@/components/ui/SponsorBand'
+import { CartProvider } from '@/components/order/CartProvider'
 import './globals.css'
 
 const cormorant = localFont({
@@ -125,9 +126,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="antialiased">
         <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
-        {children}
+        <CartProvider>
+          {children}
+          <FloatingActions />
+        </CartProvider>
         <SponsorBand />
-        <FloatingActions />
         <CookieConsent />
         <Analytics />
         <SpeedInsights />

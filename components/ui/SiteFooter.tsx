@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRightIcon, InstagramIcon, WhatsAppIcon } from './Icons'
+import { InstagramIcon, WhatsAppIcon } from './Icons'
 import { CookieSettingsTrigger } from './CookieConsent'
 import { GOOGLE_MAPS_URL as MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
 
@@ -41,7 +41,7 @@ export function SiteFooter() {
             <li><Link href="#origen" className="footer-link">Nuestra historia</Link></li>
             <li><Link href="#opiniones" className="footer-link">Opiniones</Link></li>
             <li><Link href="#horario" className="footer-link">Horario y ubicación</Link></li>
-            <li><a href={WHATSAPP_GENERAL_URL} target="_blank" rel="noopener noreferrer" className="footer-link footer-link-accent">Encargar por WhatsApp</a></li>
+            <li><Link href="/#carta" className="footer-link footer-link-accent">Hacer un pedido</Link></li>
           </ul>
         </div>
 
@@ -54,15 +54,13 @@ export function SiteFooter() {
                 <strong>Instagram</strong>
                 <small>@cafeytortillamontes</small>
               </span>
-              <ArrowUpRightIcon width={18} height={18} className="social-arrow" />
             </a>
             <a href={WHATSAPP_GENERAL_URL} target="_blank" rel="noopener noreferrer" className="social-card">
               <WhatsAppIcon width={22} height={22} />
               <span>
                 <strong>WhatsApp directo</strong>
-                <small>Pedidos y consultas</small>
+                <small>Consultas directas</small>
               </span>
-              <ArrowUpRightIcon width={18} height={18} className="social-arrow" />
             </a>
           </div>
         </div>

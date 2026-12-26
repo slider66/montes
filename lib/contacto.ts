@@ -5,7 +5,7 @@ export function whatsappUrl(message: string) {
 }
 
 export const WHATSAPP_GENERAL_URL = whatsappUrl(
-  'Hola Montes, quiero encargar para recoger en el local. ¿Me confirmáis disponibilidad y hora de recogida?'
+  'Hola Montes, quería hacer una consulta.'
 )
 
 export const GOOGLE_MAPS_URL =

@@ -1,5 +1,5 @@
 import { CtaLink } from './CtaLink'
-import { ArrowUpRightIcon, ClockIcon, InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
+import { ClockIcon, InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
 import { GOOGLE_MAPS_URL, INSTAGRAM_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
 
 const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200!2d-3.616233!3d40.6779209!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd43d197e8f5f68f%3A0x48b5f64482687d4b!2sCAF%C3%89%20Y%20TORTILLA%20MONTES!5e0!3m2!1ses!2ses&maptype=roadmap'
@@ -41,7 +41,7 @@ export function LocationHours({ estado }: { estado: { abierto: boolean; mensaje:
               <div>
                 <p className="location-address">C/ Postas, 2</p>
                 <p className="location-city">28750 San Agustín del Guadalix, Madrid</p>
-                <span className="location-maps-hint">Abrir en Google Maps <ArrowUpRightIcon width={14} height={14} aria-hidden="true" /></span>
+                <span className="location-maps-hint">Abrir en Google Maps</span>
               </div>
             </a>
 

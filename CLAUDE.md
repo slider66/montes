@@ -22,7 +22,7 @@ npm run build
 - **`app/page.tsx`** — Landing editorial de Café & Tortilla Montes. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS` y compone `SiteHeader` (con scroll progress bar y enlace activo por sección), `HeroVideo`, `CartaBento`, `BreakfastSpotlight` (`#desayunos`), `OriginStory` (historia adaptada de la bio de Instagram: cafetería, tortillería, panadería + banda de catering), `ReviewsMarquee`, `LocationHours`, `FinalCTA` y `SiteFooter`. Tokens en `app/globals.css`; Cormorant Garamond (`wght` 300–700, titulares en 700 y precios/wordmark en champán `#F0DCB4`, siguiendo la carta oficial de Google Maps) y Manrope autoalojadas en `app/fonts/`.
 - **Dirección y Maps**: cualquier mención clic de `C/ Postas, 2` enlaza a `GOOGLE_MAPS_URL` en `lib/contacto.ts` (`target="_blank"`).
 - **Horario real**: **mar–dom 07:00–14:00, lunes cerrado** (`esDiaLaboral` en `lib/horario.ts`), verificado en la bio oficial de Instagram (`@cafeytortillamontes`) y en `openingHours` de Restaurant Guru.
-- **`lib/contacto.ts`** — Canal de pedidos oficial. Todos los CTA de encargo (header, hero, bento por tamaño, CTA final, footer y `/encargo`) abren WhatsApp (`34633771163`) con mensaje pre-rellenado y pago en el local al recoger. Flotantes a la derecha en `FloatingActions.tsx`: flecha de subir arriba (tras 320 px de scroll) y debajo botón de WhatsApp en amarillo `#DDA94B`, sin salto de posición. El wizard online (`/encargo`, `components/encargo/`, `lib/encargos.ts`) queda sin usar.
+- **Pedidos con carrito propio (estilo Jijonenca)**: `components/order/` (`CartProvider`, `ProductSheet`, `CartDrawer`, `OrderDock`) y `CartaBento` como listado con buscador/categorías. No se crean pedidos desde enlaces sueltos de WhatsApp: solo se abre un único WhatsApp al final con la solicitud completa y referencia `MT-XXXX` (pago en local al recoger). Botón cabecera «Pedido» con radio 12px como `.menu-toggle`. Dock inferior con Carta/Llamar/Cómo llegar/Pedido; flecha+WhatsApp flotantes y microbanner de cookies van por encima del dock.
 - **`lib/features.ts`** — Feature flags. Lee de Edge Config en prod, de `.env.local` en dev. NO añadir lógica de negocio aquí.
 - **`lib/temporada.ts`** — Calcula Pascua (algoritmo Gregoriano Anónimo). No tocar el algoritmo.
 - **`lib/types.ts`** — Tipos TypeScript. `esTemporada?: boolean` = no reservable. `Encargo`, `LineaEncargo`, `EstadoEncargo` ya implementados.
@@ -38,7 +38,7 @@ npm run build
 
 ### Cómo funciona (estado actual: pedidos por WhatsApp)
 
-La landing ya **no usa `featureEncargos`**: todos los botones de pedido abren WhatsApp directamente (mensaje pre-rellenado, sin pasarela ni pago online; se paga al recoger en el local). `/encargo` redirige a `WHATSAPP_GENERAL_URL` y el `DemoSwitch` ya no se renderiza en home.
+La landing ya **no usa `featureEncargos`**: todos los botones de pedido abren WhatsApp directamente (mensaje pre-rellenado, sin pasarela ni pago online; se paga al recoger en el local). `/encargo` redirige a `/#carta` y el `DemoSwitch` ya no se renderiza en home.
 
 El flag `featureEncargos` solo se conserva como referencia del código legacy del wizard. Cuando está `false` (defecto):
 - `/encargo` **redirige a WhatsApp** (independientemente del flag)

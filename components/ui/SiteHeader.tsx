@@ -4,9 +4,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { CtaLink } from './CtaLink'
-import { ArrowUpRightIcon, CloseIcon, MenuIcon } from './Icons'
-import { GOOGLE_MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
+import { CloseIcon, MenuIcon } from './Icons'
+import { useCart } from '@/components/order/CartProvider'
+import { GOOGLE_MAPS_URL } from '@/lib/contacto'
 
 const NAV_LINKS = [
   { id: 'carta', href: '#carta', label: 'La carta' },
@@ -20,6 +20,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
+  const { count, openCart } = useCart()
   const progressRef = useRef<HTMLSpanElement>(null)
   const reducedMotion = useReducedMotion()
 
@@ -104,9 +105,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <CtaLink href={WHATSAPP_GENERAL_URL} external size="small" className="header-cta">
-            Encargar
-          </CtaLink>
+          <button type="button" className="btn btn-primary btn-small header-cta header-cart-btn" onClick={() => { setMenuOpen(false); openCart() }} aria-haspopup="dialog">
+            <span className="sr-only">Abrir tu </span><span>Pedido</span>
+            <span className={`cart-count-badge ${count > 0 ? 'has-items' : ''}`} aria-hidden="true">{count}</span>
+          </button>
           <button
             type="button"
             className="menu-toggle"
@@ -147,7 +149,6 @@ export function SiteHeader() {
               <div className="mobile-nav-meta">
                 <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="mobile-nav-address">
                   C/ Postas, 2 · San Agustín del Guadalix
-                  <ArrowUpRightIcon width={14} height={14} aria-hidden="true" />
                 </a>
                 <span>Mar–Dom · 07:00–14:00 · Lunes cerrado</span>
               </div>

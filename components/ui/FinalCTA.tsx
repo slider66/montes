@@ -1,26 +1,26 @@
 import Image from 'next/image'
 import { CtaLink } from './CtaLink'
-import { GOOGLE_MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
+import { GOOGLE_MAPS_URL } from '@/lib/contacto'
 
 export function FinalCTA() {
   return (
     <section className="final-cta-section" aria-labelledby="final-cta-heading">
       <div className="site-canvas final-cta-grid">
         <div className="final-cta-copy">
-          <h2 id="final-cta-heading">La tortilla de mañana se encarga hoy.</h2>
+          <h2 id="final-cta-heading">La tortilla de mañana se prepara hoy.</h2>
           <p>
-            Escríbenos por WhatsApp con el sabor, el tamaño y la hora que te venga bien. Sin formularios ni pago online: te confirmamos el pedido y pagas en el local al recogerla.
+            Elige sabores y tamaños en la carta y monta tu pedido con calma. Nos llega completo y te respondemos confirmando disponibilidad, importe final y hora de recogida. Pagas en el local.
           </p>
           <div className="final-cta-actions">
-            <CtaLink href={WHATSAPP_GENERAL_URL} external variant="dark" size="large">
-              Encargar por WhatsApp
+            <CtaLink href="#carta" variant="dark" size="large">
+              Preparar mi pedido
             </CtaLink>
             <CtaLink href="tel:+34633771163" variant="text" className="final-phone-link">
               Llamar al 633 77 11 63
             </CtaLink>
           </div>
           <p className="final-cta-smallprint">
-            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="final-cta-address-link">Recogida en C/ Postas, 2 · Abrir en Google Maps ↗</a>
+            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="final-cta-address-link">Recogida en C/ Postas, 2</a>
             {' · '}Mar–Dom de 07:00 a 14:00
           </p>
         </div>

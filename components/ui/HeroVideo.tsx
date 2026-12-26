@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { CtaLink } from './CtaLink'
 import { PauseIcon, PinIcon, PlayIcon, StarRating } from './Icons'
-import { GOOGLE_MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
+import { GOOGLE_MAPS_URL } from '@/lib/contacto'
 
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m8!3m7!1s0xd43d197e8f5f68f:0x48b5f64482687d4b!8m2!3d40.6779209!4d-3.616233!9m1!1b1!16s%2Fg%2F11gr63kts5'
 
@@ -84,7 +83,7 @@ export function HeroVideo({ estado }: HeroVideoProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
           >
-            Tortillas artesanales hechas cada mañana en San Agustín del Guadalix, con café recién servido y el punto exacto de huevo y patata. Encarga la tuya y recógela sin esperar.
+            Tortillas artesanales hechas cada mañana en San Agustín del Guadalix, con café recién servido y el punto exacto de huevo y patata. Prepara tu pedido aquí y te confirmamos disponibilidad y hora.
           </motion.p>
 
           <motion.div
@@ -93,9 +92,9 @@ export function HeroVideo({ estado }: HeroVideoProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
           >
-            <CtaLink href={WHATSAPP_GENERAL_URL} external size="large">
-              Encargar por WhatsApp
-            </CtaLink>
+            <a href="#carta" className="btn btn-primary btn-large">
+              <span>Hacer un pedido</span>
+            </a>
             <Link href="#carta" className="hero-text-link">
               Ver carta y precios
             </Link>

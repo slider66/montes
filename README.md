@@ -200,15 +200,15 @@ Pegar en el editor de Edge Config del dashboard:
 
 ### Canal de pedidos actual: WhatsApp (sin pasarela de pago)
 
-Todos los CTA de encargo de la landing (header, hero, tarjetas de la carta por tamaño/precio, CTA final, footer y la ruta `/encargo`) abren **WhatsApp en el `633 77 11 63`** con un mensaje pre-rellenado que incluye sabor, tamaño y precio, e indica **pago en el local al recoger**. No hay formularios obligatorios ni pasarela de pago online, y un botón flotante discreto de WhatsApp amarillo en la esquina inferior derecha (debajo de la flecha de volver arriba, compacto y sin tapar texto central).
+El flujo de pedido replica el sistema de **Jijonenca Marbella** adaptado a Montes: listado de carta con buscador y categorías, hoja de producto con tamaño/cantidad/nota, carrito persistente en `localStorage`, formulario con validación (nombre y teléfono) y referencia única (`MT-XXXX`). Solo al final se abre **un único WhatsApp** con el pedido completo estructurado y se muestra la pantalla «Tu solicitud está lista» con vista previa del mensaje. El local confirma siempre respondiendo en ese chat; se paga en el local al recoger. La ruta `/encargo` redirige a `/#carta`.
 
-El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación: `app/encargo/page.tsx` redirige siempre a `WHATSAPP_GENERAL_URL` (`lib/contacto.ts`). Para reactivarlo en el futuro habría que restaurar los CTAs a `/encargo` y quitar esa redirección.
+El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación: `app/encargo/page.tsx` redirige a `/#carta`. Para reactivarlo en el futuro habría que restaurar los CTAs a `/encargo` y quitar esa redirección.
 
 ---
 
 ## Sistema de encargos (wizard legacy desconectado)
 
-> La web pública encarga por WhatsApp; `/encargo` redirige a WhatsApp. El siguiente flujo corresponde al wizard online conservado en el código por si se reactiva en el futuro:
+> La web pública usa el carrito propio (`components/order/`); `/encargo` redirige a `/#carta`. El siguiente flujo corresponde al wizard online conservado en el código por si se reactiva en el futuro:
 
 ```
 Stage 0 — Catálogo
@@ -327,7 +327,7 @@ Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`
 │   ├── ui/                           # Landing actual:
 │   │   ├── SiteHeader.tsx            # Header sticky con logo, 5 enlaces y CTA
 │   │   ├── HeroVideo.tsx             # Hero full-screen con vídeo de espresso y control de pausa
-│   │   ├── CartaBento.tsx            # Bento de carta con filtros y tamaños que piden por WhatsApp
+│   │   ├── CartaBento.tsx            # Listado de carta estilo Jijonenca (buscador, chips y tarjetas que abren ProductSheet)
 │   │   ├── BreakfastSpotlight.tsx    # Desayunos de barra en el local (productos reales, Maps y WhatsApp)
 │   │   ├── OriginStory.tsx           # Historia en zigzag (cafetería, tortillería, panadería) + banda de catering
 │   │   ├── ReviewsMarquee.tsx        # Carrusel lento auto-scroll + scroll/arrastre manual, flechas y pausa
@@ -335,7 +335,7 @@ Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`
 │   │   ├── FinalCTA.tsx              # Banda final de llamada a la acción
 │   │   ├── SiteFooter.tsx            # Footer con contacto, redes y enlaces legales
 │   │   ├── CtaLink.tsx / Icons.tsx   # Enlaces con estados y iconografía compartida
-│   │   ├── FloatingActions.tsx       # Stack fijo abajo a la derecha: flecha subir (tras scroll) + WhatsApp amarillo
+│   │   ├── FloatingActions.tsx       # Stack derecho elevado sobre el dock: flecha subir + WhatsApp de consulta
 │   │   # Componentes de la iteración anterior conservados sin uso en home:
 │   │   # Hero3D.tsx, BentoCatalogo.tsx, MarqueeTicker.tsx, CartaSection.tsx, Footer.tsx…
 │   └── encargo/
@@ -423,3 +423,10 @@ Para abrir la indexación cuando se confirme el dominio definitivo:
 ### Precios y variedades según carta oficial (Google Maps)
 
 Sincronizados con la carta gráfica del negocio en Google Maps: clásicas (con/sin cebolla) 8,00 € mediana (6 huevos) y 14,50 € grande (12 huevos); rellenas (jamón york y queso, cebolla caramelizada, chorizo y morcilla) 10,00 € mediana y 18,50 € grande; croquetas caseras de jamón 6 uds 6,00 € y 12 uds 12,00 €. Café, bollería, pan y bebidas muestran «Precio en local» porque la carta de barra no publica tarifa en esa imagen.
+
+## Sistema de pedido (patrón Jijonenca)
+
+- `components/order/CartProvider.tsx`: estado global del carrito (`montes_cart_v1`) y formulario (`montes_order_form_v1`) persistidos en `localStorage`, líneas con `productId`, tamaño/variante, unidad y nota opcional; referencia `MT-XXXX`; mensaje único de WhatsApp con formato `*...*` y `_..._`.
+- `ProductSheet.tsx`: hoja nativa `<dialog>` con foto, radio de tamaño/precio, stepper de unidades, nota de línea y botón «Añadir al pedido · importe». En `CartaBento` (listado estilo Jijonenca) cada fila tiene miniatura, descripción, precio «Desde» y botón `+`.
+- `CartDrawer.tsx`: cesta con steppers, quitar, vaciar con doble confirmación de 3 s, modalidad fija de recogida en local, formulario validado (nombre ≥2 caracteres, teléfono ≥9 dígitos), honeypot anti-bot, bloqueo de doble envío y espera inicial de 900 ms tras abrir. Vista `sent` con reabrir/copiar/nuevo pedido y burbuja de vista previa de WhatsApp.
+- `OrderDock.tsx`: menú inferior fijo (Carta, Llamar, Cómo llegar + botón Pedido con contador e importe); barra completa en móvil (<700px) y píldora centrada en escritorio (≥700px). La pila de flecha/WhatsApp y el microbanner de cookies se elevan por encima del dock y el `body` tiene `padding-bottom` para que el footer no quede tapado.

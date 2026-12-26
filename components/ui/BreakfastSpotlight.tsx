@@ -3,8 +3,8 @@
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { CtaLink } from './CtaLink'
-import { ArrowUpRightIcon, ClockIcon, InstagramIcon, PinIcon, WhatsAppIcon } from './Icons'
-import { GOOGLE_MAPS_URL, INSTAGRAM_URL, whatsappUrl } from '@/lib/contacto'
+import { ClockIcon, InstagramIcon, PinIcon } from './Icons'
+import { GOOGLE_MAPS_URL, INSTAGRAM_URL } from '@/lib/contacto'
 
 const BREAKFAST_GROUPS = [
   {
@@ -21,9 +21,6 @@ const BREAKFAST_GROUPS = [
   },
 ]
 
-const BREAKFAST_WA_URL = whatsappUrl(
-  'Hola Montes, quiero encargar desayunos o bocadillos para recoger en el local. ¿Me confirmáis hora y disponibilidad?'
-)
 
 export function BreakfastSpotlight() {
   const reducedMotion = useReducedMotion()
@@ -90,7 +87,7 @@ export function BreakfastSpotlight() {
                 <PinIcon width={20} height={20} aria-hidden="true" />
                 <div>
                   <strong>C/ Postas, 2 · San Agustín del Guadalix</strong>
-                  <span>Abrir ubicación en Google Maps <ArrowUpRightIcon width={13} height={13} aria-hidden="true" /></span>
+                  <span>Abrir ubicación en Google Maps</span>
                 </div>
               </a>
             </div>
@@ -99,16 +96,14 @@ export function BreakfastSpotlight() {
               <CtaLink href={GOOGLE_MAPS_URL} external size="large">
                 Cómo llegar para desayunar
               </CtaLink>
-              <a href={BREAKFAST_WA_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-large">
-                <WhatsAppIcon width={18} height={18} aria-hidden="true" />
-                <span>Pedir para llevar</span>
+              <a href="tel:+34633771163" className="btn btn-secondary btn-large">
+                <span>Llamar al 633 77 11 63</span>
               </a>
             </div>
 
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="breakfast-instagram-link">
               <InstagramIcon width={18} height={18} aria-hidden="true" />
               <span>Mira el día a día de la barra en @cafeytortillamontes</span>
-              <ArrowUpRightIcon width={16} height={16} aria-hidden="true" />
             </a>
           </div>
         </div>
