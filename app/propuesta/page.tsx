@@ -38,7 +38,7 @@ export default function PropuestaPage() {
         {/* ── Cabecera ── */}
         <div className="mb-12">
           <p className="text-[10px] uppercase tracking-[0.3em] mb-3" style={{ color: 'rgba(234,184,90,0.6)' }}>
-            Propuesta comercial · Mr Tortilla
+            Propuesta comercial · Café & Tortilla Montes
           </p>
           <h1
             className="font-display font-black italic leading-none mb-4"
@@ -353,18 +353,18 @@ export default function PropuestaPage() {
 
 const COSTES = [
   { concepto: 'Hosting',                  precio: 'Gratis',       nota: 'Vercel Hobby — hasta ~10.000 visitas/mes. Más que suficiente para un negocio local.',  highlight: true },
-  { concepto: 'Dominio .es',              precio: '5 – 12 €/año', nota: 'mrtortilla.es o similar. Buscamos la mejor opción disponible.',                highlight: false },
+  { concepto: 'Dominio .es',              precio: '5 – 12 €/año', nota: 'tortillasmontes.es o similar. Buscamos la mejor opción disponible.',                highlight: false },
   { concepto: 'Emails transaccionales',   precio: 'Gratis',       nota: 'Hasta 3.000 emails/mes. Cubre todos los encargos y confirmaciones.',                  highlight: true },
   { concepto: 'Base de datos (stock)',     precio: 'Gratis',       nota: 'Incluido en Vercel — gestión de stock y reservas en tiempo real.',                   highlight: true },
 ]
 
 const BENEFICIOS = [
   { emoji: '📞', titulo: 'Menos llamadas',           desc: 'Los pedidos llegan solos. Tú te concentras en cocinar.' },
-  { emoji: '🌐', titulo: 'Visible en Google 24h',    desc: '"Mr Tortilla" — apareces tú.', badge: 'google-search' },
+  { emoji: '🌐', titulo: 'Visible en Google 24h',    desc: '"Café & Tortilla Montes" — apareces tú.', badge: 'google-search' },
   { emoji: '⭐', titulo: 'Más reseñas en Google',    desc: 'El CTA directo convierte clientes en reseñadores con un clic.', badge: 'stars' },
   { emoji: '✅', titulo: 'Pedidos sin errores',      desc: 'Todo por escrito. Sin malentendidos al teléfono.' },
   { emoji: '🕐', titulo: 'Pedidos fuera de horario', desc: 'Los encargos se hacen cuando el cliente quiere.' },
-  { emoji: '💼', titulo: 'Imagen premium',           desc: 'Una web así diferencia a Mr Tortilla de cualquier competencia local.' },
+  { emoji: '💼', titulo: 'Imagen premium',           desc: 'Una web así diferencia a Café & Tortilla Montes de cualquier competencia local.' },
 ]
 
 // ─── Sub-componentes ──────────────────────────────────────────────────────────

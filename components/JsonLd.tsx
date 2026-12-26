@@ -1,48 +1,51 @@
 export function JsonLd() {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tortillasmontes.es'
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CafeOrCoffeeShop',
-    name: 'Mr Tortilla',
-    description:
-      'Tortillas de patata artesanales en 8 variedades, croquetas caseras de jamón, café y bollería. Calidad artesanal.',
-    url: 'https://mrtortilla.es',
-    telephone: '+34600367217',
-    priceRange: '€',
+    name: 'Café & Tortilla Montes',
+    slogan: 'Sabor tradicional desde 2011',
+    foundingDate: '2011',
+    description: 'Cafetería especializada en tortillas de patata artesanales desde 2011, con croquetas caseras, café, desayunos, venta para llevar y catering.',
+    url: baseUrl,
+    telephone: '+34633771163',
+    priceRange: '€1 - €18,50',
     currenciesAccepted: 'EUR',
     paymentAccepted: 'Cash, Credit Card',
-    servesCuisine: ['Española', 'Desayunos', 'Tortilla de patata'],
+    servesCuisine: ['Española', 'Tortilla de patata', 'Desayunos', 'Café'],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Av. de Madrid',
-      addressLocality: 'San Agustín de Guadalix',
+      streetAddress: 'C/ Postas, 2',
+      addressLocality: 'San Agustín del Guadalix',
       addressRegion: 'Madrid',
       postalCode: '28750',
       addressCountry: 'ES',
     },
-    image: 'https://mrtortilla.es/tortilla-hero.webp',
-    logo: 'https://mrtortilla.es/logo.png',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 40.6779209,
+      longitude: -3.616233,
+    },
+    image: `${baseUrl}/tortillas/clasica-abierta.webp`,
+    logo: `${baseUrl}/logo-montes.webp`,
+    sameAs: [
+      'https://www.instagram.com/cafeytortillamontes/',
+      'https://www.google.com/maps/place/CAF%C3%89+Y+TORTILLA+MONTES/@40.6779209,-3.616233,17z/data=!4m6!3m5!1s0xd43d197e8f5f68f:0x48b5f64482687d4b',
+    ],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday', 'Tuesday', 'Wednesday', 'Thursday',
-          'Friday', 'Saturday', 'Sunday',
-        ],
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         opens: '07:00',
         closes: '14:00',
       },
     ],
     amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: 'Dine-in',  value: false },
-      { '@type': 'LocationFeatureSpecification', name: 'Takeout',  value: true },
-      { '@type': 'LocationFeatureSpecification', name: 'Delivery', value: false },
+      { '@type': 'LocationFeatureSpecification', name: 'Comer en el local', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Para llevar', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Servicio a domicilio', value: false },
     ],
   }
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  )
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 }

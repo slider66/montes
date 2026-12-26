@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
@@ -8,127 +8,109 @@ import { FloatingWhatsApp } from '@/components/ui/FloatingWhatsApp'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  variable: '--font-cormorant',
+const fraunces = localFont({
+  variable: '--font-fraunces',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  src: [
+    { path: './fonts/fraunces-normal.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/fraunces-italic.woff2', weight: '400 700', style: 'italic' },
+  ],
 })
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-dm-sans',
+const manrope = localFont({
+  variable: '--font-manrope',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  src: [{ path: './fonts/manrope-normal.woff2', weight: '400 700', style: 'normal' }],
 })
 
-// ⚠️ Actualizar con el dominio real antes de lanzar
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mrtortilla.es'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tortillasmontes.es'
+const BRAND_NAME = 'Café & Tortilla Montes'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-
   title: {
-    default: 'Mr Tortilla — Las mejores tortillas artesanales',
-    template: '%s | Mr Tortilla',
+    default: 'Café & Tortilla Montes — Tortillas artesanales en San Agustín del Guadalix',
+    template: `%s | ${BRAND_NAME}`,
   },
   description:
-    'Mr Tortilla: Tortillas de patata caseras en 8 variedades, croquetas de jamón, café y bollería. Calidad artesanal y sabor tradicional.',
-
+    'Cafetería especializada en tortillas artesanales desde 2011. Tortillas de 6 y 12 huevos, croquetas caseras, café y desayunos en C/ Postas, 2, San Agustín del Guadalix.',
   keywords: [
-    'tortilla de patata artesanal',
-    'Mr Tortilla',
-    'tortilla para llevar',
-    'mejor tortilla de patata',
+    'tortilla de patata San Agustín del Guadalix',
+    'Café & Tortilla Montes',
+    'tortilla artesanal Madrid norte',
+    'encargar tortilla',
     'croquetas caseras jamón',
-    'bollería artesanal',
-    'encargar tortilla online',
-    'tortilla española tradicional',
+    'cafetería San Agustín del Guadalix',
+    'catering tortilla',
   ],
-
-  authors: [{ name: 'Mr Tortilla' }],
-  creator: 'Mr Tortilla',
-  publisher: 'Mr Tortilla',
-
-  alternates: {
-    canonical: '/',
-  },
-
+  authors: [{ name: BRAND_NAME }],
+  creator: BRAND_NAME,
+  publisher: BRAND_NAME,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Mr Tortilla — Tortilla Artesanal',
-    description:
-      '8 sabores únicos de tortilla artesanal, croquetas de jamón, café y bollería. Stock limitado.',
+    title: 'Café & Tortilla Montes — Sabor tradicional desde 2011',
+    description: 'Tortillas artesanales hechas cada día, croquetas, café y catering en San Agustín del Guadalix.',
     locale: 'es_ES',
     type: 'website',
-    siteName: 'Mr Tortilla',
+    siteName: BRAND_NAME,
     url: '/',
     images: [
       {
-        url: '/tortilla-hero.webp',
+        url: '/tortillas/clasica-abierta.webp',
         width: 1200,
         height: 630,
-        alt: 'Tortilla de patata artesanal — Mr Tortilla',
+        alt: 'Tortilla artesanal de Café & Tortilla Montes cortada sobre tabla de madera',
       },
     ],
   },
-
   twitter: {
     card: 'summary_large_image',
-    title: 'Mr Tortilla — Tortilla Artesanal',
-    description:
-      '8 sabores únicos de tortilla artesanal.',
-    images: ['/tortilla-hero.webp'],
+    title: 'Café & Tortilla Montes — Sabor tradicional',
+    description: 'Tortillas artesanales, café y desayunos en San Agustín del Guadalix.',
+    images: ['/tortillas/clasica-abierta.webp'],
   },
-
-  // Geo tags para SEO local
   other: {
-    'geo.region':    'ES-MD',
-    'geo.placename': 'San Agustín de Guadalix, Madrid',
-    // Open Graph negocio local
-    'business:contact_data:street_address': 'Av. de Madrid',
-    'business:contact_data:locality':       'San Agustín de Guadalix',
-    'business:contact_data:region':         'Madrid',
-    'business:contact_data:postal_code':    '28750',
-    'business:contact_data:country_name':   'España',
-    'business:contact_data:phone_number':   '+34600367217',
-    // Clasificación
-    'og:type':         'restaurant',
-    'restaurant:category': 'Cafetería',
+    'geo.region': 'ES-MD',
+    'geo.placename': 'San Agustín del Guadalix, Madrid',
+    'geo.position': '40.6779209;-3.616233',
+    ICBM: '40.6779209, -3.616233',
+    'business:contact_data:street_address': 'C/ Postas, 2',
+    'business:contact_data:locality': 'San Agustín del Guadalix',
+    'business:contact_data:region': 'Madrid',
+    'business:contact_data:postal_code': '28750',
+    'business:contact_data:country_name': 'España',
+    'business:contact_data:phone_number': '+34633771163',
+    'og:type': 'restaurant',
+    'restaurant:category': 'Cafetería especializada en tortillas',
   },
-
   icons: {
-    icon:  '/favicon.ico',
+    icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
     other: [{ rel: 'icon', url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }],
   },
-
-  // ⚠️ noindex mientras la web no esté en producción
   robots: { index: false, follow: false },
 }
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#C47832',
+  themeColor: '#17110B',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="es" className={`${fraunces.variable} ${manrope.variable}`}>
       <head>
         <JsonLd />
       </head>
       <body className="antialiased">
+        <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
         {children}
         <FloatingWhatsApp />
         <ScrollToTop />
         <Analytics />
         <SpeedInsights />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-KK5L75K446"
-          strategy="afterInteractive"
-        />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-KK5L75K446" strategy="afterInteractive" />
         <Script id="gtag-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];

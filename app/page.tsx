@@ -3,14 +3,15 @@ import { getStockDia, MAX_TORTILLAS_DIA } from '@/lib/kv'
 import { getDiasDisponibles, getEstadoHorario } from '@/lib/horario'
 import { esTiempoTorrijas } from '@/lib/temporada'
 import { isEncargosEnabled } from '@/lib/features'
-import { EncargosCTA } from '@/components/encargo/EncargosCTA'
 import { DemoSwitch } from '@/components/ui/DemoSwitch'
-import { Hero3D }        from '@/components/ui/Hero3D'
-import { MarqueeTicker } from '@/components/ui/MarqueeTicker'
-import { BentoCatalogo } from '@/components/ui/BentoCatalogo'
-import { Footer }        from '@/components/ui/Footer'
-import { FloatingEncargoCTA } from '@/components/ui/FloatingEncargoCTA'
-import { CartaSection }  from '@/components/ui/CartaSection'
+import { SiteHeader } from '@/components/ui/SiteHeader'
+import { HeroVideo } from '@/components/ui/HeroVideo'
+import { CartaBento } from '@/components/ui/CartaBento'
+import { OriginStory } from '@/components/ui/OriginStory'
+import { ReviewsMarquee } from '@/components/ui/ReviewsMarquee'
+import { LocationHours } from '@/components/ui/LocationHours'
+import { FinalCTA } from '@/components/ui/FinalCTA'
+import { SiteFooter } from '@/components/ui/SiteFooter'
 
 export const revalidate = 30
 
@@ -78,7 +79,7 @@ const SABOR_TORRIJAS = {
   descripcion: 'Edición especial de temporada. Pan brioche empapado en leche, huevo y canela, dorado en aceite de oliva. Solo disponibles en Semana Santa.',
   emoji: '🍞',
   precio: 2.50,
-  nota: '⏳ Tiempo limitado · Solo Semana Santa',
+  nota: 'Tiempo limitado · Solo Semana Santa',
   activo: true,
   esTemporada: true,
   imagenUrl: '/tortillas/torrijas.webp',
@@ -95,35 +96,29 @@ export default async function HomePage() {
     isEncargosEnabled(),
   ])
 
-  const saboresBase    = sabores.length > 0 ? sabores : SABORES_DEMO
-  const saboresFinales = esTiempoTorrijas()
-    ? [...saboresBase, SABOR_TORRIJAS]
-    : saboresBase
+  const saboresBase = sabores.length > 0 ? sabores : SABORES_DEMO
+  const saboresFinales = esTiempoTorrijas() ? [...saboresBase, SABOR_TORRIJAS] : saboresBase
   const stockFinal = sabores.length > 0 ? stockDia : MAX_TORTILLAS_DIA
 
   return (
-    <main>
-      {/* Switch demo — visible solo para el desarrollador/vendedor */}
-      <DemoSwitch encargosActivo={encargosActivo} />
-
-      {/* ── Primer viewport: Hero 3D ──────────────────────────────────────── */}
-      <Hero3D estado={estado} />
-
-      {/* ── Contenido que scrollea ────────────────────────────────────────── */}
-      <div className="relative z-10 bg-[#1A0E05]">
-        <MarqueeTicker />
-        <BentoCatalogo
+    <>
+      <SiteHeader encargosActivo={encargosActivo} />
+      <main id="contenido-principal">
+        <HeroVideo estado={estado} encargosActivo={encargosActivo} />
+        <CartaBento
           sabores={saboresFinales}
           stockDia={stockFinal}
           fecha={hoy}
           abierto={estado.abierto}
           encargosActivo={encargosActivo}
         />
-        {encargosActivo && <EncargosCTA />}
-      {encargosActivo && <FloatingEncargoCTA />}
-        <CartaSection />
-        <Footer encargosActivo={encargosActivo} />
-      </div>
-    </main>
+        <OriginStory />
+        <ReviewsMarquee />
+        <LocationHours estado={estado} />
+        <FinalCTA encargosActivo={encargosActivo} />
+      </main>
+      <SiteFooter encargosActivo={encargosActivo} />
+      {process.env.NODE_ENV === 'development' && <DemoSwitch encargosActivo={encargosActivo} />}
+    </>
   )
 }

@@ -1,14 +1,15 @@
-# Mr Tortilla
+# Café & Tortilla Montes
 
-Web app de encargos para **Mr Tortilla**. Sistema de encargos online, catálogo visual y gestión de pedidos para eventos.
+Web y sistema de encargos para **Café & Tortilla Montes**, cafetería especializada en tortillas artesanales en San Agustín del Guadalix. Landing editorial con vídeo de espresso, carta bento, origen de los granos, opiniones reales, mapa y horario, encargos online y catering.
 
 ## Stack
 
 | Capa | Tecnología |
 |------|-----------|
 | Framework | Next.js 15 App Router + React 19 |
-| Estilos | Tailwind CSS v4 + paleta tortilla |
-| Animaciones | Framer Motion 11 |
+| Estilos | Tailwind CSS v4 + tokens propios en `app/globals.css` (ver `DESIGN.md`) |
+| Tipografías | Fraunces + Manrope autoalojadas en `app/fonts/` (`next/font/local`) |
+| Animaciones | Framer Motion 11 + transiciones CSS (con soporte `prefers-reduced-motion`) |
 | Stock en tiempo real | Vercel KV (Redis) |
 | Configuración dinámica | Vercel Edge Config |
 | Almacenamiento de fotos | Vercel Blob |
@@ -57,6 +58,9 @@ ADMIN_EMAIL=hola@webpc.es
 
 # Email remitente para los envíos
 FROM_EMAIL=encargos@webpc.es
+
+# URL pública del sitio (metadata, Open Graph y JSON-LD). Por defecto: https://tortillasmontes.es
+NEXT_PUBLIC_SITE_URL=
 ```
 
 Para desarrollo local sin Vercel:
@@ -208,12 +212,7 @@ Dashboard Vercel → Storage → Edge Config → Editar JSON
 Cambiar: "featureEncargos": true
 ```
 
-**Demo al cliente** (solo para esa sesión de navegador):
-```
-Dashboard Vercel → Storage → Edge Config → Editar JSON
-Cambiar: "featureEncargos": false   ← producción sigue oculto
-```
-Luego activar en el navegador el `DemoSwitch` (botón visible solo en sesiones con cookie `demo_encargos=1`).
+**Demo local al cliente:** en desarrollo (`npm run dev`) se muestra `DemoSwitch` en la esquina inferior derecha, que activa/desactiva los encargos mediante una cookie de sesión sin tocar Edge Config. En producción `DemoSwitch` no se renderiza.
 
 ---
 
@@ -301,27 +300,54 @@ pnpm install   # restaurar lockfile de pnpm para Vercel
 
 ---
 
+## Datos de negocio publicados
+
+| Dato | Valor |
+|------|-------|
+| Marca | Café & Tortilla Montes (desde 2011) |
+| Dirección | C/ Postas, 2 · 28750 San Agustín del Guadalix (Madrid) |
+| Teléfono / WhatsApp | 633 77 11 63 (`+34633771163`) |
+| Instagram | `@cafeytortillamontes` |
+| Horario | Todos los días de 07:00 a 14:00 (`Europe/Madrid`) |
+| Catering | Comunidad de Madrid |
+
+Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`), wizard/confirmación de encargos, emails (`.ics` incluido) y `/legal`.
+
+---
+
 ## Estructura del proyecto
 
 ```
 ├── app/
-│   ├── page.tsx                      # Home: Hero 3D + calendario + catálogo + encargos CTA
+│   ├── page.tsx                      # Home editorial: vídeo hero + bento + origen + reseñas + mapa + CTA final
+│   ├── layout.tsx                    # Metadata, OG, JSON-LD, fuentes locales (Fraunces + Manrope)
+│   ├── legal/page.tsx                # Aviso legal y condiciones (sin NIF/CIF inventado)
+│   ├── propuesta/page.tsx            # Página comercial de propuesta (solo dev o acceso directo)
+│   ├── fonts/                        # Fraunces (normal/itálica) y Manrope (variable) en WOFF2
 │   ├── encargo/page.tsx              # Wizard de encargos (protegido por featureEncargos)
 │   ├── api/
 │   │   ├── reservas/route.ts         # POST — crear reserva de mostrador
 │   │   ├── encargos/route.ts         # POST — crear encargo grande
 │   │   └── stock/[sabor]/route.ts    # GET — stock actual de un sabor
-│   └── globals.css                   # Design tokens + base styles
+│   └── globals.css                   # Design tokens + estilos de landing y compatibilidad wizard
 │
 ├── components/
-│   ├── ui/
-│   │   ├── Hero3D.tsx                # Hero con escena Three.js
-│   │   ├── BentoCatalogo.tsx         # Grid bento con imágenes WebP
-│   │   ├── CalendarioSemana.tsx      # Selector de fecha (7 días + stock)
-│   │   ├── MarqueeTicker.tsx         # Ticker animado de productos
-│   │   ├── CartaSection.tsx          # Carta completa del café
-│   │   ├── DemoSwitch.tsx            # Switch para demo al cliente
-│   │   └── Footer.tsx
+│   ├── JsonLd.tsx                    # Datos estructurados Restaurant/CafeOrCoffeeShop
+│   ├── ui/                           # Landing actual:
+│   │   ├── SiteHeader.tsx            # Header sticky con logo, 5 enlaces y CTA
+│   │   ├── HeroVideo.tsx             # Hero full-screen con vídeo de espresso y control de pausa
+│   │   ├── CartaBento.tsx            # Bento de carta con filtros, precios y fallbacks de foto
+│   │   ├── OriginStory.tsx           # Historia en zigzag del grano y la tortilla
+│   │   ├── ReviewsMarquee.tsx        # Marquee infinito de reseñas con pausa manual/hover
+│   │   ├── LocationHours.tsx         # Mapa, dirección, horario y estado abierto/cerrado
+│   │   ├── FinalCTA.tsx              # Banda final de llamada a la acción
+│   │   ├── SiteFooter.tsx            # Footer con contacto, redes y enlaces legales
+│   │   ├── CtaLink.tsx / Icons.tsx   # Enlaces con estados y iconografía compartida
+│   │   ├── FloatingWhatsApp.tsx      # Botón flotante de WhatsApp
+│   │   ├── ScrollToTop.tsx           # Botón flotante para volver arriba
+│   │   └── DemoSwitch.tsx            # Switch de demo de encargos (solo NODE_ENV=development)
+│   │   # Componentes de la iteración anterior conservados sin uso en home:
+│   │   # Hero3D.tsx, BentoCatalogo.tsx, MarqueeTicker.tsx, CartaSection.tsx, Footer.tsx…
 │   └── encargo/
 │       ├── EncargoWizard.tsx         # Shell del wizard (useReducer, 4 stages)
 │       ├── CatalogoPedido.tsx        # Grid de tortillas con steppers
@@ -332,8 +358,7 @@ pnpm install   # restaurar lockfile de pnpm para Vercel
 │       ├── FormDatosContacto.tsx     # Campos nombre/email/teléfono/notas
 │       ├── PickerFechaEncargo.tsx    # Selector de fecha (hoy+2 a hoy+30)
 │       ├── PickerHoraEncargo.tsx     # Selector de hora (slots fijos)
-│       ├── ConfirmacionEncargo.tsx   # Pantalla final + WhatsApp + .ics
-│       └── EncargosCTA.tsx           # Banner en homepage
+│       └── ConfirmacionEncargo.tsx   # Pantalla final + WhatsApp + .ics
 │
 ├── lib/
 │   ├── types.ts                      # Todos los tipos: Sabor, Reserva, Encargo…
@@ -346,7 +371,12 @@ pnpm install   # restaurar lockfile de pnpm para Vercel
 │   └── temporada.ts                  # Cálculo Pascua + torrijas automáticas
 │
 └── public/
-    └── tortillas/                    # Imágenes WebP de cada tortilla
+    ├── tortillas/                    # Imágenes WebP de cada tortilla
+    ├── origin/                       # Fotografía cálida de origen (con sidecar .webp.json de procedencia)
+    ├── video/                        # cafe-vertido.webm (VP9, ~390 KB) + .mp4 (H.264) + póster WebP
+    └── logo-montes.webp              # Logotipo oficial recortado sin fondo
+
+# Documentación de diseño: PRODUCT.md, DESIGN.md y .impeccable/design.json
 ```
 
 ---
@@ -354,13 +384,28 @@ pnpm install   # restaurar lockfile de pnpm para Vercel
 ## Deploy
 
 ```bash
-# Deploy manual
-vercel --prod
-
 # Auto-deploy: cualquier push a main → Vercel despliega automáticamente
+git push origin main
+
+# Deploy manual alternativo
+vercel --prod
 ```
 
-> Vercel usa **pnpm**. Si instalas algo con `npm`, ejecuta `pnpm install` antes del push para sincronizar el lockfile.
+> Vercel usa **pnpm**. Si instalas algo con `npm`, ejecuta `pnpm install` antes del push para sincronizar el lockfile (`package.json` y `pnpm-lock.yaml` no cambian de dependencias en este rediseño).
+
+### Checklist antes de abrir al público (indexación SEO)
+
+La landing es visible en la URL de producción, pero **bloquea a los buscadores** de forma deliberada durante el prelanzamiento:
+
+- `app/layout.tsx` → `robots: { index: false, follow: false }`
+- `app/robots.ts` → `disallow: '/'`
+
+Para abrir la indexación cuando se confirme el dominio definitivo:
+
+1. Confirmar el dominio real y configurarlo en Vercel (**Domains**) y en `NEXT_PUBLIC_SITE_URL` (por defecto el código usa `https://tortillasmontes.es`, pendiente de confirmar).
+2. Cambiar `index: true, follow: true` en `app/layout.tsx` y `allow: '/'` en `app/robots.ts`, descomentando la línea de `sitemap` con ese dominio (no existe `sitemap.ts` todavía: crearlo o no referenciarlo).
+3. Confirmar antes con el negocio dirección (`C/ Postas, 2`) y teléfono (`633 77 11 63`), que sustituyeron a los datos antiguos de `Av. de Madrid` y `600 36 72 17`.
+4. Completar razón social/NIF en `app/legal/page.tsx` y precios de café, bebidas y bollería si se quieren publicar en la bento (ahora muestran «Precio en local»).
 
 ---
 

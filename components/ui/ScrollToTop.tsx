@@ -34,13 +34,7 @@ export function ScrollToTop() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-12 h-12 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 group"
-          style={{
-            background: 'rgba(26, 14, 5, 0.85)',
-            border: '1px solid rgba(212, 137, 58, 0.3)',
-            backdropFilter: 'blur(12px)',
-            color: '#EAB85A',
-          }}
+          className="scroll-to-top-btn fixed bottom-6 right-6 z-40 flex items-center justify-center w-12 h-12 rounded-full group"
           aria-label="Subir al inicio"
         >
           <svg

@@ -2,7 +2,7 @@
 
 ## Proyecto
 
-Web app de reservas para **Café & Tortilla Montes** (San Agustín de Guadalix). Next.js 15 + Vercel stack. Reservas online de tortillas artesanales con stock limitado (8/día).
+Web de **Café & Tortilla Montes**, cafetería especializada en tortillas (C/ Postas, 2, San Agustín del Guadalix). Next.js 15 + Vercel stack. Landing editorial oscura con vídeo de espresso, carta bento y encargos grandes online por feature flag. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
 
 ## Comandos esenciales
 
@@ -19,7 +19,7 @@ npm run build
 
 ## Arquitectura clave
 
-- **`app/page.tsx`** — Página principal. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS`. Lee `isEncargosEnabled()` para mostrar/ocultar el CTA de encargos.
+- **`app/page.tsx`** — Landing editorial de Café & Tortilla Montes. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS`, lee `isEncargosEnabled()` y compone `SiteHeader`, `HeroVideo`, `CartaBento`, `OriginStory`, `ReviewsMarquee`, `LocationHours`, `FinalCTA` y `SiteFooter`. Los tokens y estilos viven en `app/globals.css`; las fuentes Fraunces y Manrope están autoalojadas en `app/fonts/` y se cargan con `next/font/local`.
 - **`lib/features.ts`** — Feature flags. Lee de Edge Config en prod, de `.env.local` en dev. NO añadir lógica de negocio aquí.
 - **`lib/temporada.ts`** — Calcula Pascua (algoritmo Gregoriano Anónimo). No tocar el algoritmo.
 - **`lib/types.ts`** — Tipos TypeScript. `esTemporada?: boolean` = no reservable. `Encargo`, `LineaEncargo`, `EstadoEncargo` ya implementados.
@@ -58,17 +58,15 @@ FEATURE_ENCARGOS=true
 
 ## Hoja de ruta por fases
 
-### ✅ FASE 1 — Landing + Reservas (COMPLETADA)
-- Hero con imagen real, logo, stats
-- Catálogo bento con imágenes WebP por tortilla
-- Calendario de disponibilidad (7 días)
-- Sistema de reservas con stock en tiempo real (Vercel KV)
-- Productos de temporada automáticos (torrijas en Semana Santa)
-- Footer completo con horario, dirección, rating Google
-- SEO, favicon, OG image
-- Feature flag infrastructure lista para Fase 2
+### ✅ FASE 1 — Landing editorial (REDISEÑADA)
+- Header sticky (`SiteHeader`) + hero full-screen con vídeo real de café (`HeroVideo`, pausa y `prefers-reduced-motion`)
+- Carta bento con filtros y precios reales (`CartaBento`) y origen en zigzag (`OriginStory`)
+- Marquee infinito de reseñas (`ReviewsMarquee`, botón de pausa accesible)
+- Mapa con horario 07:00–14:00 (`LocationHours`), CTA final (`FinalCTA`), footer completo y `/legal`
+- Marca unificada Café & Tortilla Montes; contacto C/ Postas 2 · 633 77 11 63; fuentes Fraunces + Manrope autoalojadas
+- Acento único `#F2C14E` sobre fondos espresso; contraste WCAG AA verificado con axe-core (0 violaciones)
 
-**Para entregar Fase 1:** el flag `featureEncargos` está a `false`. El cliente ve la landing sin rastro de encargos.
+**Indexación bloqueada en prelanzamiento:** `robots.index = false` en `app/layout.tsx` y `disallow: '/'` en `app/robots.ts`. Desbloquear solo al confirmar dominio definitivo (`NEXT_PUBLIC_SITE_URL`, por defecto `https://tortillasmontes.es`).
 
 ---
 
@@ -115,13 +113,13 @@ Reglas de negocio implementadas:
 
 | Uso | Color |
 |-----|-------|
-| Fondo principal | `#1A0E05` |
-| Fondo hero radial | `#3D1C00` |
-| Texto principal | `#FAF0DC` / `#F2E2C0` |
-| Acento oro | `#DFA855` / `#EAB85A` |
-| Borde sutil | `rgba(196,120,50,0.14)` |
-| Borde destacado | `rgba(196,120,50,0.28)` |
-| Temporada (torrijas) | `#F5C842` |
+| Fondo espresso | `#17110B` |
+| Superficie madera | `#21160E` / `#2B1D12` |
+| Texto principal | `#F7EFE3` |
+| Texto secundario AA | `#CBB9A2` |
+| Acento único amarillo huevo/patata | `#F2C14E` (hover `#FFD168`) |
+| Texto sobre acento | `#1B120A` |
+| Borde sutil / destacado | `rgba(242,193,78,0.16)` / `rgba(242,193,78,0.38)` |
 
 ## Imágenes
 
@@ -132,7 +130,7 @@ Reglas de negocio implementadas:
 ## Reglas importantes
 
 - **No usar PowerShell** — usar CMD (GPO corporativa bloquea scripts).
-- **No revertir `BentoCatalogo.tsx`** — el linter elimina `import Image`. Si las imágenes desaparecen, es eso.
+- **Home usa los componentes nuevos de `components/ui/`** (`SiteHeader`, `HeroVideo`, `CartaBento`, `OriginStory`, `ReviewsMarquee`, `LocationHours`, `FinalCTA`, `SiteFooter`). `Hero3D`, `BentoCatalogo` y demás componentes antiguos quedan sin usar en home.
 - **No modificar el algoritmo de Pascua** en `lib/temporada.ts`.
 - **No añadir `sharp` a `package.json`** — ver sección Imágenes.
 - `.mcp.json` y `.claude/settings.local.json` en `.gitignore` — contienen tokens.

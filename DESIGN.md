@@ -1,0 +1,199 @@
+---
+name: Café & Tortilla Montes
+description: Barra de madera oscura, espresso vivo y luz de yema para la cafetería especialista en tortillas de San Agustín del Guadalix.
+colors:
+  espresso-ground: "#17110B"
+  wood-surface: "#21160E"
+  wood-raised: "#2B1D12"
+  wood-credo: "#1D140D"
+  cream-text: "#F7EFE3"
+  cream-muted: "#CBB9A2"
+  egg-accent: "#F2C14E"
+  accent-ink: "#1B120A"
+typography:
+  display:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "6rem"
+    fontWeight: 500
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "4.5rem"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "2.25rem"
+    fontWeight: 500
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
+  body:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+    letterSpacing: "0em"
+  label:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "0.01em"
+rounded:
+  sm: "8px"
+  card: "16px"
+  pill: "999px"
+spacing:
+  xs: "8px"
+  sm: "16px"
+  md: "24px"
+  lg: "32px"
+  xl: "64px"
+  section: "128px"
+  margin-desktop: "80px"
+components:
+  button-primary:
+    backgroundColor: "{colors.egg-accent}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.pill}"
+    padding: "16px 32px"
+    height: "56px"
+  button-primary-hover:
+    backgroundColor: "#FFD168"
+    textColor: "{colors.accent-ink}"
+  button-secondary:
+    backgroundColor: "{colors.espresso-ground}"
+    textColor: "{colors.cream-text}"
+    rounded: "{rounded.pill}"
+    padding: "16px 32px"
+    height: "56px"
+  menu-card:
+    backgroundColor: "{colors.wood-surface}"
+    textColor: "{colors.cream-text}"
+    rounded: "{rounded.card}"
+  nav-link:
+    textColor: "{colors.cream-text}"
+    typography: "{typography.label}"
+---
+
+# Design System: Café & Tortilla Montes
+
+## Overview
+
+**Creative North Star: "La barra de madera al amanecer"**
+
+La página se comporta como una barra artesanal iluminada a primera hora: fondo espresso casi negro, planos de madera cálida y un único amarillo de yema y patata que guía cada acción. La luz cálida de la fotografía y el movimiento real del café sustituyen a los brillos, gradientes tipográficos y adornos tecnológicos.
+
+El tono es cercano y gastronómico, nunca de lujo frío ni de carta industrial. Se privilegia la materia real —corteza dorada, interior jugoso, crema de espresso y madera— y una composición editorial amplia sobre retícula de doce columnas.
+
+**Key Characteristics:**
+- Campo oscuro espresso con superposiciones tonales de madera, sin efectos de neón.
+- Un único acento amarillo huevo/patata para CTA, precios, estrellas, foco y franja de cierre.
+- Fotografía gastronómica protagonista y descriptiva; las imágenes de origen de stock declaran su carácter ilustrativo en el pie.
+- Movimiento continuo pero pausable, con curvas de salida suaves y soporte completo de `prefers-reduced-motion`.
+
+## Colors
+
+La paleta nace de la madera, el huevo y la patata: neutros cálidos muy oscuros con texto crema de alto contraste y un solo color de acento saturado.
+
+### Primary
+- **Amarillo huevo/patata** (`#F2C14E`): CTA primario, cifras de precio y valoración, día actual en horario, foco visible y banda final. Hover `#FFD168`; activo `#E5AE38` en botón primario.
+
+### Neutral
+- **Espresso tierra** (`#17110B`): fondo principal y lienzo de lectura.
+- **Madera base** (`#21160E`): tarjetas bento, reseñas, paneles de local y pie de encabezado.
+- **Madera elevada** (`#2B1D12`): banda de credo, superficies secundarias y hover sutil.
+- **Madera profunda** (`#1D140D`): fondos de las secciones de origen y ubicación para separar el ritmo de scroll sin cambiar de familia.
+- **Crema cálida** (`#F7EFE3`): titulares y texto principal.
+- **Crema tostada** (`#CBB9A2`): texto secundario con contraste mínimo AA garantizado sobre fondos principales (8,55:1 o superior).
+- **Tinta espresso** (`#1B120A`): texto sobre fondos amarillos (11:1 de contraste).
+
+**The One Yolk Accent Rule.** Solo `#F2C14E` actúa como color de acento de interfaz; no se introducen verdes, rojos, azules ni naranjas de estado en los componentes propios.
+
+**The Warm Ink Rule.** Los textos sobre superficies oscuras usan crema o crema tostada, nunca grises fríos ni opacidades que bajen el contraste por debajo de 4,5:1.
+
+## Typography
+
+**Display / Body / Label Fonts:** Fraunces (normal e itálica variables autoalojadas en `app/fonts/`) para titulares; Manrope (variable autoalojada) para cuerpo, navegación, etiquetas y precios auxiliares. Son exactamente dos familias.
+
+Fraunces aporta curvas orgánicas y terminales cálidos que dialogan con la forma de la tortilla y la taza; sus itálicas en amarillo subrayan una frase emocional del titular. Manrope mantiene lectura limpia y directa en párrafos y controles.
+
+### Hierarchy
+- **Display** (Fraunces 500, `clamp(3.5rem, 5.4vw, 6rem)`, line-height 0,98, tracking −0,035em): titular de hero, máximo seis o siete palabras, con la frase final en itálica acento.
+- **Headline** (Fraunces 500, `clamp(2.5rem, 3.8vw, 4.5rem)`, line-height 1,04): titulares de sección con una parte en itálica acento.
+- **Title** (Fraunces 500, 1,75–3,25rem según contexto, line-height 1,08–1,12): nombres de productos y capítulos del origen.
+- **Body** (Manrope 400, 1–1,1875rem, line-height 1,6–1,75, medida máxima aproximada de 48–64 caracteres): subtítulos y explicaciones.
+- **Label** (Manrope 700, 0,75–0,9375rem): botones, filtros, badges y enlaces de tarjeta; precios numéricos usan `tabular-nums`.
+
+## Layout
+
+- **Lienzo:** `.site-canvas` tiene `max-width: 1920px` centrado y `padding-inline: clamp(24px, 4.1667vw, 80px)`; a 1920 px exactos los márgenes laterales son de 80 px.
+- **Retícula:** doce columnas (`repeat(12, minmax(0, 1fr))`) con canal de 24 px (múltiplo de 8 px). El bento tessela en bloques de ocho piezas con anchos 7+5, 4+4+4, 7+5 y 12; filtrado mantiene proporción o paso a ancho completo cuando queda un único resultado.
+- **Ritmo vertical:** múltiplos de 8 px; secciones principales con 128 px arriba y abajo (80 px en móvil), separación de encabezado a contenido de 64 px, y más aire encima de los títulos que debajo.
+- **Breakpoints observados:** 1024 px pasa navegación desktop a menú móvil y apila columnas principales; 768–1023 px reordena el bento en pares de 6 columnas; por debajo de 768 px todo el bento es de una columna.
+- **Primera pantalla:** la cabecera sticky mide 88 px (80 px móvil) y el hero ocupa `calc(100svh - alturaHeader)`; CTA y prueba social quedan dentro del primer viewport en 1920×1080 y 390×844.
+- **Anclas:** `scroll-padding-top` y `scroll-margin-top` compensan la cabecera sticky; la barra de filtros también es sticky en escritorio a `top: 88px`.
+
+## Elevation & Depth
+
+La profundidad nace de la diferencia tonal entre maderas y de sombras oscuras con desplazamiento vertical, nunca de halos de color ni de bordes luminosos alrededor de todo.
+
+### Shadow Vocabulary
+- **Tarjeta en reposo:** sin sombra o con apoyo tonal; borde `1px solid rgba(242,193,78,0.16)` y radio de 16 px.
+- **Tarjeta en hover:** `0 24px 48px rgba(0,0,0,0.36)` junto con `translateY(-6px)` y borde acento al 48%.
+- **Fotografía destacada:** `0 24px 48px rgba(0,0,0,0.36)` sobre la imagen de origen; en la banda final `0 32px 64px rgba(23,17,11,0.28)`.
+- **Header y filtros sticky:** `rgba(23,17,11,0.92–0.96)` con `backdrop-filter: blur(16px)` por función de legibilidad al superponer contenido y sombra inferior suave.
+- **Botón primario:** `0 8px 24px rgba(0,0,0,0.28)` en reposo y `0 12px 28px rgba(0,0,0,0.36)` al elevarse en hover.
+
+## Shapes
+
+- Las fotografías, tarjetas y paneles usan esquinas de **16 px**; controles compactos y chips internos de **8 px** o **12 px** según tamaño.
+- Botones principales, filtros y chips de estado usan forma **pill** (`999px`), como botón de barra o pastilla de encargo.
+- Las imágenes se recortan con `object-fit: cover` y contenedores limpios, sin polígonos decorativos ni máscaras geométricas sobre siluetas orgánicas.
+- Los iconos son SVG lineales de trazo consistente (~1,7–1,8 px) o estrellas vectoriales parcialmente rellenas; no se usan emojis como iconos de interfaz.
+
+## Components
+
+### Buttons (`CtaLink` y clases `.btn`)
+Botones claros de conversión con texto sans en negrita y flecha opcional que avanza 4 px en hover.
+- **Primary:** fondo amarillo, texto espresso, alto 56 px y padding 16×32 px (64 px y 16×40 px en tamaño grande). Hover eleva −2 px y aclara a `#FFD168`; pressed baja a `translateY(1px) scale(0.98)`; foco visible exterior de 3 px en acento.
+- **Secondary:** fondo transparente u oscuro, borde acento al 38% y texto crema; hover rellena con acento al 12% y texto acento; pressed `scale(0.98)`.
+- **Dark y Text:** el CTA final usa botón espresso sobre campo amarillo; los enlaces de texto usan subrayado de 2 px cuya opacidad aumenta en hover.
+
+### Sticky Header (`SiteHeader`)
+Barra de 88 px con escudo transparente `logo-montes.webp`, wordmark «Montes», cuatro enlaces y un único CTA «Encargar». Los enlaces dibujan un subrayado amarillo de izquierda a derecha en hover. El menú móvil se abre con botón de 48×48 px con `aria-expanded`, se cierra con Escape o al elegir enlace y bloquea el scroll de fondo.
+
+### Video Hero (`HeroVideo`)
+Vídeo local en dos formatos (WebM VP9 de 388 KB primero y MP4 H.264 optimizado después), mudo, en bucle y con póster extraído del propio vídeo. Sirve dos flujos de espresso dorados a la derecha del texto en escritorio; en móvil `object-position: 37% center` y `transform: none` sitúan el hilo visible en torno al 67% del ancho. Incluye botón de pausa/reproducción con estado real y respeto automático de movimiento reducido. Junto al CTA aparecen nota 4,8 y «Más de 300 reseñas en Google» enlazados a la ficha.
+
+### Menu Bento (`CartaBento`)
+Tarjetas de fotografía superior y cuerpo espresso con título Fraunces, descripción real, filas de tamaño/precio y una acción explícita por tarjeta. Los filtros son botones con `aria-pressed` y fondo acento en el activo. Cuando `featureEncargos` está activo, los sabores llevan a `/encargo` y el panel informa del cupo online orientativo; si está inactivo, los CTA pasan a WhatsApp sin redirección muerta. Los productos de temporada solo consultan disponibilidad. Precios de barra sin tarifa documentada muestran «Precio en local».
+
+### Origin Zigzag (`OriginStory`)
+Tres capítulos alternos en retícula de doce columnas: imagen en columnas 1–6 y texto en 8–12, luego texto en 1–5 e imagen en 7–12, y cierre. La foto se revela con `clip-path` desde `inset(12% 0 12% 0)` y el texto acompaña con una traslación vertical corta. Etiquetas de etapa («Primero», «Después», «Al final») sobre la foto y pies de foto honestos en imágenes de referencia. La banda de credo une el reclamo del cartel original con catering en la Comunidad de Madrid.
+
+### Reviews Marquee (`ReviewsMarquee`)
+Dos grupos iguales, el segundo con `aria-hidden` y sin enlaces, sobre pista animada a 72 s lineales con `translate3d`. Se pausa con `:hover`, `:focus-within`, botón manual «Pausar/Reanudar reseñas» y movimiento reducido. Cada tarjeta es un enlace con fuente y destino coherentes (Google a Google; Restaurant Guru a Restaurant Guru) y texto literal recortado sin cambiar el sentido.
+
+### Map, Hours and Final CTA (`LocationHours`, `FinalCTA`)
+Mapa de Google Maps interactivo (no un bloque ancla que impida mover el mapa) con filtro cálido oscuro, ficha real del local, CTA «Cómo llegar» a Google Maps y acceso directo a WhatsApp. El horario resalta el día actual calculado en `Europe/Madrid`. La banda final invierte la jerarquía con fondo amarillo completo, texto espresso, botón oscuro y fotografía cálida de tortilla jugosa.
+
+### Footer and Legal (`SiteFooter`, `/legal`)
+Cuatro bloques sobre retícula de 12 columnas (marca, contacto, navegación y social) con enlaces reales de Instagram, WhatsApp y teléfono, más Aviso legal, Privacidad y Cookies con destino en `/legal`. El pie conserva el crédito del desarrollador.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** mantener un solo acento (`#F2C14E`) y texto crema `#F7EFE3` o `#CBB9A2` sobre maderas oscuras.
+- **Do** conservar los tamaños de fuente fluidos con máximo de 6rem en display y tracking nunca inferior a −0,04em.
+- **Do** describir en `alt` el contenido real de cada foto (corte, ingredientes visibles, vajilla, luz y superficie) y declarar como ilustrativas las fotos de proceso de stock.
+- **Do** mantener los CTA de encargo operativos según `featureEncargos` (online a `/encargo`; desactivado a WhatsApp/teléfono).
+- **Do** ofrecer hover, pressed (`scale(0.94–0.98)` o desplazamiento leve) y foco `:focus-visible` exterior de 3 px en todo control interactivo.
+
+### Don't:
+- **Don't** usar texto con degradado, halos de neón, esquinas superiores a 16 px en tarjetas, sombras duras sin desenfoque ni emojis como iconos.
+- **Don't** introducir una tercera tipografía, kickers o etiquetas encima de un titular de sección, ni rellenar precios o reseñas con datos inventados.
+- **Don't** hacer que un enlace externo muestre un badge de fuente distinta (por ejemplo Google enlazando a Restaurant Guru).
+- **Don't** hacer que las animaciones de entrada expandan el ancho del documento en móvil ni dejar un vídeo/marquee animado sin opción de pausa o alternativa de movimiento reducido.

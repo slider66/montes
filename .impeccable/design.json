@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T16:58:09.927Z",
+  "title": "Design System: Café & Tortilla Montes",
+  "extensions": {
+    "colorMeta": {
+      "espresso-ground": {
+        "role": "neutral",
+        "displayName": "Espresso tierra",
+        "canonical": "#17110B",
+        "tonalRamp": [
+          "#17110B",
+          "#21160E",
+          "#2B1D12",
+          "#352417",
+          "#4A3424",
+          "#7A624B",
+          "#BBA78E",
+          "#F7EFE3"
+        ]
+      },
+      "wood-surface": {
+        "role": "neutral",
+        "displayName": "Madera base",
+        "canonical": "#21160E",
+        "tonalRamp": [
+          "#17110B",
+          "#21160E",
+          "#2B1D12",
+          "#3E2B1C",
+          "#5A3F29",
+          "#8A6B4D",
+          "#C4AE91",
+          "#F7EFE3"
+        ]
+      },
+      "wood-raised": {
+        "role": "neutral",
+        "displayName": "Madera elevada",
+        "canonical": "#2B1D12",
+        "tonalRamp": [
+          "#17110B",
+          "#21160E",
+          "#2B1D12",
+          "#382619",
+          "#4E3623",
+          "#7B5C3F",
+          "#C7B196",
+          "#F7EFE3"
+        ]
+      },
+      "wood-credo": {
+        "role": "neutral",
+        "displayName": "Madera profunda",
+        "canonical": "#1D140D",
+        "tonalRamp": [
+          "#17110B",
+          "#1D140D",
+          "#261A11",
+          "#362518",
+          "#4D3623",
+          "#7C5E42",
+          "#C6B098",
+          "#F7EFE3"
+        ]
+      },
+      "cream-text": {
+        "role": "neutral",
+        "displayName": "Crema cálida",
+        "canonical": "#F7EFE3",
+        "tonalRamp": [
+          "#3B2C20",
+          "#594534",
+          "#7A634E",
+          "#9D8770",
+          "#C3AF97",
+          "#E3D4C0",
+          "#EFE4D4",
+          "#F7EFE3"
+        ]
+      },
+      "cream-muted": {
+        "role": "neutral",
+        "displayName": "Crema tostada",
+        "canonical": "#CBB9A2",
+        "tonalRamp": [
+          "#2D2117",
+          "#463526",
+          "#65503D",
+          "#876E56",
+          "#AC967C",
+          "#CBB9A2",
+          "#E0D2BF",
+          "#F7EFE3"
+        ]
+      },
+      "egg-accent": {
+        "role": "primary",
+        "displayName": "Amarillo huevo/patata",
+        "canonical": "#F2C14E",
+        "tonalRamp": [
+          "#2D210B",
+          "#4E390F",
+          "#75571B",
+          "#A17C2B",
+          "#CFA23B",
+          "#F2C14E",
+          "#FFD168",
+          "#FFF0C2"
+        ]
+      },
+      "accent-ink": {
+        "role": "neutral",
+        "displayName": "Tinta espresso",
+        "canonical": "#1B120A",
+        "tonalRamp": [
+          "#110B07",
+          "#1B120A",
+          "#2B1D12",
+          "#3F2C1D",
+          "#634A34",
+          "#957A5E",
+          "#C9B69D",
+          "#F7EFE3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de hero con palabra final en itálica acento."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titulares principales de sección."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de platos y títulos de capítulos del origen."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Párrafos descriptivos de medida controlada."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones, filtros y enlaces de acción."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover",
+        "value": "0 24px 48px rgba(0,0,0,0.36)",
+        "purpose": "Elevación material de tarjetas bento en hover."
+      },
+      {
+        "name": "image-frame",
+        "value": "0 24px 48px rgba(0,0,0,0.36)",
+        "purpose": "Placa fotográfica de la sección de origen."
+      },
+      {
+        "name": "final-photo",
+        "value": "0 32px 64px rgba(23,17,11,0.28)",
+        "purpose": "Fotografía sobre el campo amarillo de la CTA final."
+      },
+      {
+        "name": "button-rest",
+        "value": "0 8px 24px rgba(0,0,0,0.28)",
+        "purpose": "Botón primario amarillo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-studio",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entradas de titular, texto y revelados clip-path."
+      },
+      {
+        "name": "ease-fluid",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Controles, filtros y tarjetas."
+      },
+      {
+        "name": "marquee-duration",
+        "value": "72s linear infinite",
+        "purpose": "Carrusel continuo con pausa en hover, foco, botón y reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "tablet",
+        "value": "1023px"
+      },
+      {
+        "name": "desktop-grid",
+        "value": "1280px"
+      },
+      {
+        "name": "canvas-1920",
+        "value": "1920px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal amarillo huevo con elevación y pressed.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Encargar mi tortilla <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:56px;padding:16px 32px;border-radius:999px;border:1px solid transparent;font-family:sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s}.ds-btn-primary{background:#F2C14E;color:#1B120A;box-shadow:0 8px 24px rgba(0,0,0,.28)}.ds-btn-primary:hover{background:#FFD168;transform:translateY(-2px)}.ds-btn-primary:active{background:#E5AE38;transform:translateY(1px) scale(.98)}.ds-btn:focus-visible{outline:3px solid #F2C14E;outline-offset:4px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria oscura con borde de acento.",
+      "html": "<button class=\"ds-btn ds-secondary\">Ver reseñas en Google</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border-radius:999px;font-family:sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-secondary{background:#17110B;color:#F7EFE3;border:1px solid rgba(242,193,78,.38)}.ds-secondary:hover{background:rgba(242,193,78,.12);color:#F2C14E;transform:translateY(-2px)}.ds-secondary:active{transform:scale(.98)}.ds-secondary:focus-visible{outline:3px solid #F2C14E;outline-offset:4px}"
+    },
+    {
+      "name": "Filter Button",
+      "kind": "chip",
+      "refersTo": "button-primary",
+      "description": "Filtro de bento con estado activo y aria-pressed.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Toda la carta</button>",
+      "css": ".ds-chip{min-height:48px;padding:8px 24px;border-radius:999px;border:1px solid #F2C14E;background:#F2C14E;color:#1B120A;font-family:sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,background-color .2s}.ds-chip:hover{background:#FFD168}.ds-chip:active{transform:scale(.96)}.ds-chip:focus-visible{outline:3px solid #F2C14E;outline-offset:4px}"
+    },
+    {
+      "name": "Menu Card Action",
+      "kind": "button",
+      "refersTo": "menu-card",
+      "description": "Acción compacta de tarjeta bento con flecha móvil.",
+      "html": "<button class=\"ds-card-action\">Encargar online <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-card-action{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:8px;border:1px solid rgba(242,193,78,.38);background:#21160E;color:#F2C14E;font-family:sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-card-action:hover{background:#F2C14E;color:#1B120A}.ds-card-action:active{transform:scale(.95)}.ds-card-action:focus-visible{outline:3px solid #F2C14E;outline-offset:4px}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Enlace de cabecera con subrayado animado.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#carta\" class=\"ds-nav-link\">La carta</a></nav>",
+      "css": ".ds-nav{background:#17110B;padding:16px 24px}.ds-nav-link{position:relative;padding:12px 0;color:#F7EFE3;font-family:sans-serif;font-size:14px;font-weight:600;text-decoration:none}.ds-nav-link:after{content:\"\";position:absolute;left:0;right:0;bottom:4px;height:2px;background:#F2C14E;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,1,.36,1)}.ds-nav-link:hover{color:#F2C14E}.ds-nav-link:hover:after{transform:scaleX(1)}.ds-nav-link:focus-visible{outline:3px solid #F2C14E;outline-offset:4px}"
+    },
+    {
+      "name": "Menu Bento Surface",
+      "kind": "card",
+      "refersTo": "menu-card",
+      "description": "Superficie de madera oscura y precio en acento.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-price-label\">Mediana · 6 huevos</p><p class=\"ds-price\">8,00 €</p></article>",
+      "css": ".ds-card{padding:32px;border-radius:16px;background:#21160E;border:1px solid rgba(242,193,78,.16);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .35s}.ds-card:hover{transform:translateY(-6px);border-color:rgba(242,193,78,.48);box-shadow:0 24px 48px rgba(0,0,0,.36)}.ds-price-label{margin:0;color:#F7EFE3;font-family:sans-serif;font-size:14px}.ds-price{margin:8px 0 0;color:#F2C14E;font-family:Georgia,serif;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La barra de madera al amanecer",
+    "overview": "La página se comporta como una barra artesanal iluminada a primera hora: fondo espresso casi negro, planos de madera cálida y un único amarillo de yema y patata que guía cada acción. La luz cálida de la fotografía y el movimiento real del café sustituyen a los brillos, gradientes tipográficos y adornos tecnológicos.\n\nEl tono es cercano y gastronómico, nunca de lujo frío ni de carta industrial. Se privilegia la materia real —corteza dorada, interior jugoso, crema de espresso y madera— y una composición editorial amplia sobre retícula de doce columnas.",
+    "keyCharacteristics": [
+      "Campo oscuro espresso con superposiciones tonales de madera, sin efectos de neón.",
+      "Un único acento amarillo huevo/patata para CTA, precios, estrellas, foco y franja de cierre.",
+      "Fotografía gastronómica protagonista y descriptiva; las imágenes de origen de stock declaran su carácter ilustrativo en el pie.",
+      "Movimiento continuo pero pausable, con curvas de salida suaves y soporte completo de `prefers-reduced-motion`."
+    ],
+    "rules": [
+      {
+        "name": "The One Yolk Accent Rule",
+        "body": "Solo `#F2C14E` actúa como color de acento de interfaz; no se introducen verdes, rojos, azules ni naranjas de estado en los componentes propios.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Ink Rule",
+        "body": "Los textos sobre superficies oscuras usan crema o crema tostada, nunca grises fríos ni opacidades que bajen el contraste por debajo de 4,5:1.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do mantener un solo acento (`#F2C14E`) y texto crema `#F7EFE3` o `#CBB9A2` sobre maderas oscuras.",
+      "Do conservar los tamaños de fuente fluidos con máximo de 6rem en display y tracking nunca inferior a −0,04em.",
+      "Do describir en `alt` el contenido real de cada foto (corte, ingredientes visibles, vajilla, luz y superficie) y declarar como ilustrativas las fotos de proceso de stock.",
+      "Do mantener los CTA de encargo operativos según `featureEncargos` (online a `/encargo`; desactivado a WhatsApp/teléfono).",
+      "Do ofrecer hover, pressed (`scale(0.94–0.98)` o desplazamiento leve) y foco `:focus-visible` exterior de 3 px en todo control interactivo."
+    ],
+    "donts": [
+      "Don't usar texto con degradado, halos de neón, esquinas superiores a 16 px en tarjetas, sombras duras sin desenfoque ni emojis como iconos.",
+      "Don't introducir una tercera tipografía, kickers o etiquetas encima de un titular de sección, ni rellenar precios o reseñas con datos inventados.",
+      "Don't hacer que un enlace externo muestre un badge de fuente distinta (por ejemplo Google enlazando a Restaurant Guru).",
+      "Don't hacer que las animaciones de entrada expandan el ancho del documento en móvil ni dejar un vídeo/marquee animado sin opción de pausa o alternativa de movimiento reducido."
+    ]
+  }
+}

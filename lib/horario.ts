@@ -32,7 +32,7 @@ export function getEstadoHorario(): {
     const minutosParaCierre = (HORA_CIERRE - hora - 1) * 60 + (60 - ahora.getMinutes())
     return {
       abierto: true,
-      mensaje: `Abierto — cerramos en ${minutosParaCierre} min (a las 14:00)`,
+      mensaje: `Abierto ahora · cerramos a las 14:00 (en ${minutosParaCierre} min)`,
     }
   }
 
@@ -48,7 +48,7 @@ export function getEstadoHorario(): {
   const manana = addDays(ahora, 1)
   return {
     abierto: false,
-    mensaje: `Cerramos a las 14:00 — Reservas disponibles mañana desde las 07:00`,
+    mensaje: `Cerrado ahora · abrimos mañana a las 07:00`,
     proximaApertura: format(manana, 'yyyy-MM-dd') + 'T07:00:00',
   }
 }

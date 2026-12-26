@@ -143,7 +143,7 @@ export function EncargoWizard({ sabores, esTemporadaTorrijas = false }: { sabore
   }
 
   return (
-    <div className="min-h-screen" style={{ background: '#1A0E05' }}>
+    <main id="contenido-principal" className="min-h-screen" style={{ background: '#17110B' }}>
       {/* ── Header ── */}
       <div className="max-w-6xl mx-auto px-5 pt-10 pb-2">
         {state.stage < 3 && (
@@ -161,7 +161,7 @@ export function EncargoWizard({ sabores, esTemporadaTorrijas = false }: { sabore
             className="text-[10px] uppercase tracking-[0.25em] font-bold mb-2"
             style={{ color: 'rgba(212,137,58,0.55)' }}
           >
-            Mr Tortilla
+            Café &amp; Tortilla Montes
           </p>
           <h1
             className="font-display font-black italic text-4xl sm:text-5xl"
@@ -277,6 +277,6 @@ export function EncargoWizard({ sabores, esTemporadaTorrijas = false }: { sabore
           Añadir más cosas
         </motion.button>
       )}
-    </div>
+    </main>
   )
 }
