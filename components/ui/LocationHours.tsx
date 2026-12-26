@@ -68,7 +68,7 @@ export function LocationHours({ estado }: { estado: { abierto: boolean; mensaje:
             </div>
 
             <div className="location-contact-buttons">
-              <CtaLink href="tel:+34633771163" variant="primary" arrow="none" className="contact-btn-with-icon">
+              <CtaLink href="tel:+34633771163" variant="primary" className="contact-btn-with-icon">
                 <PhoneIcon width={18} height={18} className="inline-icon" />
                 <span>633 77 11 63</span>
               </CtaLink>

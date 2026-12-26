@@ -5,14 +5,16 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { JsonLd } from '@/components/JsonLd'
 import { FloatingActions } from '@/components/ui/FloatingActions'
+import { CookieConsent } from '@/components/ui/CookieConsent'
+import { SponsorBand } from '@/components/ui/SponsorBand'
 import './globals.css'
 
-const fraunces = localFont({
-  variable: '--font-fraunces',
+const cormorant = localFont({
+  variable: '--font-serif',
   display: 'swap',
   src: [
-    { path: './fonts/fraunces-normal.woff2', weight: '100 900', style: 'normal' },
-    { path: './fonts/fraunces-italic.woff2', weight: '100 900', style: 'italic' },
+    { path: './fonts/cormorant-garamond-normal.woff2', weight: '300 700', style: 'normal' },
+    { path: './fonts/cormorant-garamond-italic.woff2', weight: '300 700', style: 'italic' },
   ],
 })
 
@@ -94,29 +96,43 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#17110B',
+  themeColor: '#140C06',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="es" className={`${cormorant.variable} ${manrope.variable}`}>
       <head>
         <JsonLd />
+        <script
+          id="consent-default"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = window.gtag || gtag;
+              gtag('js', new Date());
+              gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                wait_for_update: 500
+              });
+            `,
+          }}
+        />
       </head>
       <body className="antialiased">
         <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
         {children}
+        <SponsorBand />
         <FloatingActions />
+        <CookieConsent />
         <Analytics />
         <SpeedInsights />
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-KK5L75K446" strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-KK5L75K446');
-          `}
+        <Script id="consent-audit" strategy="afterInteractive">
+          {`window.dataLayer.push({ event: 'consent_default_initialized' });`}
         </Script>
       </body>
     </html>

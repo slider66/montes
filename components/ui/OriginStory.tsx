@@ -19,7 +19,7 @@ const CHAPTERS = [
   {
     step: 'Tortillería',
     title: 'La tortilla que pone nombre al pueblo.',
-    body: 'Desde 2011 hacemos tortillas artesanales de patata para tomar en el local o para llevar: medianas de 6 huevos y grandes de 12, clásicas con o sin cebolla y rellenas de jamón york y queso, chorizo o morcilla. En las reseñas la gente destaca la receta casera y la atención cercana de Elena y Andrés.',
+    body: 'Desde 2011 hacemos tortillas artesanales de patata para tomar en el local o para llevar: medianas de 6 huevos y grandes de 12, clásicas con o sin cebolla y rellenas de jamón york y queso, cebolla caramelizada, chorizo o morcilla. En las reseñas la gente destaca la receta casera y la atención cercana de Elena y Andrés.',
     image: '/tortillas/clasica-abierta.webp',
     alt: 'Tortilla de patata dorada abierta en cuartos sobre tabla de madera oscura, con interior jugoso y luminoso.',
     caption: 'Nuestra tortilla artesanal, hecha cada día en C/ Postas, 2.',
@@ -106,7 +106,7 @@ export function OriginStory() {
           <div className="credo-catering">
             <p className="credo-catering-title">Pide presupuesto sin formularios</p>
             <p>Envíanos un WhatsApp directo o escríbenos a Instagram. Para grupos y fechas señaladas, cuanto antes nos avises mejor: recomendamos al menos 48 horas de antelación.</p>
-            <CtaLink href={CATERING_WA} external variant="primary" arrow="up" className="catering-cta-btn">
+            <CtaLink href={CATERING_WA} external variant="primary" className="catering-cta-btn">
               Pedir presupuesto
             </CtaLink>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="catering-ig-link">

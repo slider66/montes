@@ -93,7 +93,7 @@ export function HeroVideo({ estado }: HeroVideoProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
           >
-            <CtaLink href={WHATSAPP_GENERAL_URL} external size="large" arrow="up">
+            <CtaLink href={WHATSAPP_GENERAL_URL} external size="large">
               Encargar por WhatsApp
             </CtaLink>
             <Link href="#carta" className="hero-text-link">

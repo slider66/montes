@@ -96,7 +96,7 @@ export function BreakfastSpotlight() {
             </div>
 
             <div className="breakfast-cta-row">
-              <CtaLink href={GOOGLE_MAPS_URL} external size="large" arrow="up">
+              <CtaLink href={GOOGLE_MAPS_URL} external size="large">
                 Cómo llegar para desayunar
               </CtaLink>
               <a href={BREAKFAST_WA_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-large">

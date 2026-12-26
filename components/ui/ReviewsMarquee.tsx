@@ -286,7 +286,7 @@ export function ReviewsMarquee() {
               </div>
             </div>
             <div className="reviews-summary-actions">
-              <CtaLink href={GOOGLE_REVIEWS_URL} external variant="secondary" size="small" arrow="up">
+              <CtaLink href={GOOGLE_REVIEWS_URL} external variant="secondary" size="small">
                 Ver reseñas en Google
               </CtaLink>
             </div>

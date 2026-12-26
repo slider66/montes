@@ -12,7 +12,7 @@ export function FinalCTA() {
             Escríbenos por WhatsApp con el sabor, el tamaño y la hora que te venga bien. Sin formularios ni pago online: te confirmamos el pedido y pagas en el local al recogerla.
           </p>
           <div className="final-cta-actions">
-            <CtaLink href={WHATSAPP_GENERAL_URL} external variant="dark" size="large" arrow="up">
+            <CtaLink href={WHATSAPP_GENERAL_URL} external variant="dark" size="large">
               Encargar por WhatsApp
             </CtaLink>
             <CtaLink href="tel:+34633771163" variant="text" className="final-phone-link">

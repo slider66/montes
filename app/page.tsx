@@ -59,6 +59,17 @@ const SABORES_DEMO = [
     imagenUrl: '/tortillas/chorizo.webp',
   },
   {
+    id: 'cebolla-caramelizada',
+    nombre: 'Cebolla Caramelizada',
+    descripcion: 'Rellena de cebolla caramelizada a fuego lento. Dulce, tierna y con ese punto meloso que funde con el huevo.',
+    emoji: '🧅',
+    precio: 10.00,
+    precioGrande: 18.50,
+    nota: 'Rellena · 6 huevos · 12 huevos disponible',
+    activo: true,
+    imagenUrl: '/tortillas/clasica-abierta.webp',
+  },
+  {
     id: 'morcilla',
     nombre: 'Morcilla',
     descripcion: 'Tortilla rellena de morcilla. Sabor profundo y contundente, ideal para los paladares más atrevidos.',

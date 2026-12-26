@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Sabor } from '@/lib/types'
 import { GOOGLE_MAPS_URL, whatsappUrl } from '@/lib/contacto'
-import { ArrowRightIcon, ArrowUpRightIcon, WhatsAppIcon } from './Icons'
+import { WhatsAppIcon } from './Icons'
 
 type Filter = 'todas' | 'tortillas' | 'picar' | 'desayuno'
 
@@ -40,6 +40,7 @@ const IMAGE_ALTS: Record<string, string> = {
   'chorizo': 'Tortilla dorada cortada por la mitad con dados de chorizo y queso fundido en el centro, presentada sobre tabla de madera rústica.',
   'morcilla': 'Tortilla entera de corteza dorada con una porción retirada que muestra morcilla y láminas de patata sobre madera oscura.',
   'atun': 'Tortilla artesanal dorada servida sobre madera como imagen de referencia para la variedad de atún.',
+  'cebolla-caramelizada': 'Tortilla artesanal de patata dorada abierta en cuartos sobre madera oscura, como imagen de referencia para la variedad rellena de cebolla caramelizada.',
   'torrijas': 'Rebanadas de torrijas caseras doradas con canela y azúcar dispuestas en un plato blanco.',
 }
 
@@ -58,6 +59,7 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
 ]
 
 const SPANS = ['span-7', 'span-5', 'span-4', 'span-4', 'span-4', 'span-7', 'span-5', 'span-12']
+const SPANS_NINE = ['span-7', 'span-5', 'span-4', 'span-4', 'span-4', 'span-7', 'span-5', 'span-5', 'span-7']
 
 interface CartaBentoProps {
   sabores: Sabor[]
@@ -201,7 +203,9 @@ export function CartaBento({ sabores }: CartaBentoProps) {
           <AnimatePresence mode="popLayout">
             {visibleItems.map((item) => {
               const globalIndex = items.findIndex((entry) => entry.id === item.id)
-              const spanClass = filter === 'todas' ? SPANS[globalIndex % SPANS.length] : visibleItems.length === 1 ? 'span-12' : 'span-6'
+              const spanClass = filter === 'todas'
+                ? (items.length === 9 ? SPANS_NINE[globalIndex] : SPANS[globalIndex % SPANS.length])
+                : visibleItems.length === 1 ? 'span-12' : 'span-6'
               const isWide = item.wide || (filter !== 'todas' && visibleItems.length === 1)
 
               return (
@@ -274,17 +278,14 @@ export function CartaBento({ sabores }: CartaBentoProps) {
                         {item.href.startsWith('/') ? (
                           <Link href={item.href} className="card-action">
                             <span>{item.actionLabel}</span>
-                            <ArrowRightIcon width={18} height={18} />
                           </Link>
                         ) : item.external ? (
                           <a href={item.href} target="_blank" rel="noopener noreferrer" className="card-action">
                             <span>{item.actionLabel}</span>
-                            <ArrowUpRightIcon width={18} height={18} />
                           </a>
                         ) : (
                           <a href={item.href} className="card-action">
                             <span>{item.actionLabel}</span>
-                            <ArrowRightIcon width={18} height={18} />
                           </a>
                         )}
                       </div>

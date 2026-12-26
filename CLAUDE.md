@@ -19,10 +19,10 @@ npm run build
 
 ## Arquitectura clave
 
-- **`app/page.tsx`** — Landing editorial de Café & Tortilla Montes. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS` y compone `SiteHeader` (con scroll progress bar y enlace activo por sección), `HeroVideo`, `CartaBento`, `BreakfastSpotlight` (`#desayunos`), `OriginStory` (historia adaptada de la bio de Instagram: cafetería, tortillería, panadería + banda de catering), `ReviewsMarquee`, `LocationHours`, `FinalCTA` y `SiteFooter`. Tokens en `app/globals.css`; Fraunces (`wght` 100–900, titulares en 780 con `opsz` 72 para acercarse al serif grueso del logo) y Manrope autoalojadas en `app/fonts/`.
+- **`app/page.tsx`** — Landing editorial de Café & Tortilla Montes. Contiene `SABORES_DEMO` y `SABOR_TORRIJAS` y compone `SiteHeader` (con scroll progress bar y enlace activo por sección), `HeroVideo`, `CartaBento`, `BreakfastSpotlight` (`#desayunos`), `OriginStory` (historia adaptada de la bio de Instagram: cafetería, tortillería, panadería + banda de catering), `ReviewsMarquee`, `LocationHours`, `FinalCTA` y `SiteFooter`. Tokens en `app/globals.css`; Cormorant Garamond (`wght` 300–700, titulares en 700 y precios/wordmark en champán `#F0DCB4`, siguiendo la carta oficial de Google Maps) y Manrope autoalojadas en `app/fonts/`.
 - **Dirección y Maps**: cualquier mención clic de `C/ Postas, 2` enlaza a `GOOGLE_MAPS_URL` en `lib/contacto.ts` (`target="_blank"`).
 - **Horario real**: **mar–dom 07:00–14:00, lunes cerrado** (`esDiaLaboral` en `lib/horario.ts`), verificado en la bio oficial de Instagram (`@cafeytortillamontes`) y en `openingHours` de Restaurant Guru.
-- **`lib/contacto.ts`** — Canal de pedidos oficial. Todos los CTA de encargo (header, hero, bento por tamaño, CTA final, footer y `/encargo`) abren WhatsApp (`34633771163`) con mensaje pre-rellenado y pago en el local al recoger. Flotantes a la derecha en `FloatingActions.tsx`: flecha de subir arriba (tras 320 px de scroll) y debajo botón de WhatsApp en amarillo `#F2C14E`, sin salto de posición. El wizard online (`/encargo`, `components/encargo/`, `lib/encargos.ts`) queda sin usar.
+- **`lib/contacto.ts`** — Canal de pedidos oficial. Todos los CTA de encargo (header, hero, bento por tamaño, CTA final, footer y `/encargo`) abren WhatsApp (`34633771163`) con mensaje pre-rellenado y pago en el local al recoger. Flotantes a la derecha en `FloatingActions.tsx`: flecha de subir arriba (tras 320 px de scroll) y debajo botón de WhatsApp en amarillo `#DDA94B`, sin salto de posición. El wizard online (`/encargo`, `components/encargo/`, `lib/encargos.ts`) queda sin usar.
 - **`lib/features.ts`** — Feature flags. Lee de Edge Config en prod, de `.env.local` en dev. NO añadir lógica de negocio aquí.
 - **`lib/temporada.ts`** — Calcula Pascua (algoritmo Gregoriano Anónimo). No tocar el algoritmo.
 - **`lib/types.ts`** — Tipos TypeScript. `esTemporada?: boolean` = no reservable. `Encargo`, `LineaEncargo`, `EstadoEncargo` ya implementados.
@@ -66,8 +66,8 @@ FEATURE_ENCARGOS=true
 - Carta bento con filtros y precios reales (`CartaBento`) y origen en zigzag (`OriginStory`)
 - Marquee infinito de reseñas (`ReviewsMarquee`, botón de pausa accesible)
 - Mapa con horario mar–dom 07:00–14:00, lunes cerrado (`LocationHours`), más sección protagonista de desayunos, CTA final (`FinalCTA`), footer completo y `/legal`
-- Marca unificada Café & Tortilla Montes; contacto C/ Postas 2 · 633 77 11 63; fuentes Fraunces + Manrope autoalojadas
-- Acento único `#F2C14E` sobre fondos espresso; contraste WCAG AA verificado con axe-core (0 violaciones)
+- Marca unificada Café & Tortilla Montes; contacto C/ Postas 2 · 633 77 11 63; fuentes Cormorant Garamond + Manrope autoalojadas (guía visual: carta oficial de Google Maps)
+- Acento único dorado antiguo `#DDA94B` (champán `#F0DCB4` solo para precios/wordmark) sobre fondos espresso; contraste WCAG AA verificado con axe-core (0 violaciones)
 
 **Indexación bloqueada en prelanzamiento:** `robots.index = false` en `app/layout.tsx` y `disallow: '/'` en `app/robots.ts`. Desbloquear solo al confirmar dominio definitivo (`NEXT_PUBLIC_SITE_URL`, por defecto `https://tortillasmontes.es`).
 
@@ -116,13 +116,14 @@ Reglas de negocio implementadas:
 
 | Uso | Color |
 |-----|-------|
-| Fondo espresso | `#17110B` |
-| Superficie madera | `#21160E` / `#2B1D12` |
-| Texto principal | `#F7EFE3` |
-| Texto secundario AA | `#CBB9A2` |
-| Acento único amarillo huevo/patata | `#F2C14E` (hover `#FFD168`) |
-| Texto sobre acento | `#1B120A` |
-| Borde sutil / destacado | `rgba(242,193,78,0.16)` / `rgba(242,193,78,0.38)` |
+| Fondo espresso | `#140C06` |
+| Superficie madera | `#1E140B` / `#281A0F` |
+| Texto principal | `#F5EBD8` |
+| Texto secundario AA | `#D1C0A4` |
+| Dorado champán (precios/wordmark) | `#F0DCB4` |
+| Acento único dorado antiguo | `#DDA94B` (hover `#EBC067`) |
+| Texto sobre acento | `#1A1006` |
+| Borde sutil / destacado | `rgba(221,169,75,0.2)` / `rgba(221,169,75,0.42)` |
 
 ## Imágenes
 
@@ -152,3 +153,9 @@ Reglas de negocio implementadas:
 | `.env.local` | Variables de entorno | No |
 | `.mcp.json` | Token API nano-banana MCP | No |
 | `.claude/settings.local.json` | Config local Claude Code | No |
+
+## Cookies / Google Analytics y patrocinio
+
+- Nunca cargar `gtag.js` sin consentimiento: el consentimiento por defecto está en `<head>` (`app/layout.tsx`) en `denied` (Consent Mode v2). `components/ui/CookieConsent.tsx` gestiona aceptar/rechazar/guardar (`montes_cookie_consent`) y abrir el aviso desde `CookieSettingsTrigger` (evento `montes:open-cookie-settings`).
+- Los CTAs no llevan flechas (quitar `arrow` en `CtaLink` y SVG en `.card-action`).
+- Banda final estática de patrocinio `components/ui/SponsorBand.tsx` («Web patrocinada por webpc.es», enlace a `https://webpc.es`).

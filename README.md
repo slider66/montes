@@ -167,15 +167,15 @@ Pegar en el editor de Edge Config del dashboard:
       "imagenUrl": "/tortillas/morcilla.webp"
     },
     {
-      "id": "atun",
-      "nombre": "Atún",
-      "descripcion": "Rellena de atún en aceite de oliva. Suave, jugosa y con todo el sabor del mar.",
-      "emoji": "🐟",
+      "id": "cebolla-caramelizada",
+      "nombre": "Cebolla Caramelizada",
+      "descripcion": "Rellena de cebolla caramelizada a fuego lento. Dulce, tierna y melosa en el centro.",
+      "emoji": "🧅",
       "precio": 10.00,
       "precioGrande": 18.50,
       "nota": "Rellena · 6 huevos · 12 huevos disponible",
       "activo": true,
-      "imagenUrl": "/tortillas/atun.webp"
+      "imagenUrl": "/tortillas/clasica-abierta.webp"
     }
   ]
 }
@@ -409,3 +409,17 @@ Para abrir la indexación cuando se confirme el dominio definitivo:
 - [ ] Imágenes WebP de cada tortilla en `/public/tortillas/`
 - [ ] Probado en móvil real (iPhone + Android)
 - [ ] Flag `featureEncargos` activado cuando el cliente quiera lanzar la Fase 2
+
+---
+
+## Cookies, Google Analytics y patrocinio
+
+- **Google Analytics (`G-KK5L75K446`) solo carga tras consentimiento.** En `app/layout.tsx` hay un script síncrono temprano que inicializa `dataLayer` y Consent Mode v2 con `analytics_storage: 'denied'` (y `ad_storage` / `ad_user_data` / `ad_personalization` denegados). El componente `components/ui/CookieConsent.tsx` solo inyecta `gtag.js` si el usuario pulsa **Aceptar**; con **Rechazar** o la **×** no se instalan cookies `_ga`.
+- La elección se guarda en la cookie técnica `montes_cookie_consent` (180 días). Se puede cambiar o retirar desde «Configurar cookies» en el pie (`CookieSettingsTrigger`) o desde el botón de `/legal#cookies`, que borra las cookies `_ga` del dominio al pasar a rechazar.
+- Microbanner discreto y no modal abajo a la izquierda (sin backdrop ni bloqueo de scroll), dimensionado en móvil para no solapar los botones flotantes de la derecha.
+- **Patrocinio:** `SponsorBand` en `app/layout.tsx` muestra al final del documento la banda estática «Web patrocinada por webpc.es» con enlace a `https://webpc.es` y `rel="sponsored"`.
+- Los botones CTA (`CtaLink` y acciones de tarjeta `.card-action`) no llevan iconos de flecha.
+
+### Precios y variedades según carta oficial (Google Maps)
+
+Sincronizados con la carta gráfica del negocio en Google Maps: clásicas (con/sin cebolla) 8,00 € mediana (6 huevos) y 14,50 € grande (12 huevos); rellenas (jamón york y queso, cebolla caramelizada, chorizo y morcilla) 10,00 € mediana y 18,50 € grande; croquetas caseras de jamón 6 uds 6,00 € y 12 uds 12,00 €. Café, bollería, pan y bebidas muestran «Precio en local» porque la carta de barra no publica tarifa en esa imagen.

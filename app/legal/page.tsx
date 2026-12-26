@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/ui/SiteHeader'
+import { CookieSettingsTrigger } from '@/components/ui/CookieConsent'
 
 export const metadata: Metadata = {
   title: 'Información legal, privacidad y cookies',
@@ -33,9 +34,16 @@ export default function LegalPage() {
           </section>
 
           <section id="cookies" aria-labelledby="cookies-heading">
-            <h2 id="cookies-heading">Cookies</h2>
-            <p>Este sitio utiliza una cookie técnica de sesión o de demostración cuando se prueba la función de encargos. Además, se integran servicios de medición y analítica (Google Analytics, Vercel Analytics y Vercel Speed Insights) y contenido incrustado de Google Maps, que pueden establecer sus propias cookies o identificadores según la configuración del navegador.</p>
-            <p>Puedes eliminar o bloquear las cookies desde la configuración de privacidad de tu navegador. El bloqueo de cookies técnicas puede impedir recordar preferencias durante la demostración del sistema de encargos.</p>
+            <h2 id="cookies-heading">Política de cookies</h2>
+            <p>Este sitio solo activa cookies de analítica (Google Analytics) cuando pulsas <strong>«Aceptar»</strong> en el aviso de cookies. Si pulsas <strong>«Rechazar»</strong> o cierras el aviso sin aceptar, Google Analytics no se descarga y no se instala ninguna cookie <code>_ga</code> en tu navegador. Este funcionamiento se respalda con el modo de consentimiento de Google (Consent Mode v2, estado de analítica denegado por defecto).</p>
+            <ul>
+              <li><strong>Cookies técnicas propias (necesarias):</strong> <code>montes_cookie_consent</code> recuerda tu decisión sobre las cookies de analítica durante 180 días. No se comparte con terceros.</li>
+              <li><strong>Cookies de medición (opcionales, solo con tu consentimiento):</strong> Google Analytics (<code>_ga</code> y variantes <code>_ga_*</code>, titularidad de Google Ireland Ltd., finalidad estadística de visitas, duración habitual de 13 meses). Puedes consultar la información de Google en <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="inline-accent-link">policies.google.com/privacy</a>.</li>
+              <li><strong>Métricas técnicas y mapas:</strong> Vercel Analytics y Speed Insights miden el rendimiento de forma agregada sin cookies de seguimiento publicitario. El mapa incrustado de Google Maps puede instalar cookies propias de Google al visualizarse; puedes bloquearlas desde tu navegador.</li>
+            </ul>
+            <p>Puedes cambiar tu elección o retirar el consentimiento en cualquier momento con el mismo nivel de facilidad que al aceptar, pulsando el siguiente botón. Al pasar a rechazar, se bloquea el almacenamiento analítico y se eliminan las cookies de Google Analytics previamente creadas en este dominio:</p>
+            <CookieSettingsTrigger label="Gestionar o retirar consentimiento de cookies" className="btn btn-secondary cookie-legal-manage-btn" />
+            <p>También puedes bloquear o borrar cookies desde la configuración de privacidad de tu navegador.</p>
           </section>
         </div>
       </main>

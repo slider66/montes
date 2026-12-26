@@ -2,33 +2,34 @@
 name: Café & Tortilla Montes
 description: Barra de madera oscura, espresso vivo y luz de yema para la cafetería especialista en tortillas de San Agustín del Guadalix.
 colors:
-  espresso-ground: "#17110B"
-  wood-surface: "#21160E"
-  wood-raised: "#2B1D12"
-  wood-credo: "#1D140D"
-  cream-text: "#F7EFE3"
-  cream-muted: "#CBB9A2"
-  egg-accent: "#F2C14E"
-  accent-ink: "#1B120A"
+  espresso-ground: "#140C06"
+  wood-surface: "#1E140B"
+  wood-raised: "#281A0F"
+  wood-credo: "#1E140B"
+  cream-text: "#F5EBD8"
+  cream-muted: "#D1C0A4"
+  antique-gold-accent: "#DDA94B"
+  champagne-gold: "#F0DCB4"
+  accent-ink: "#1A1006"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: "6rem"
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 0.98
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: "4.5rem"
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.01em"
   title:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: "2.25rem"
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 1.12
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Manrope, sans-serif"
     fontSize: "1.0625rem"
@@ -61,7 +62,7 @@ components:
     padding: "16px 32px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "#FFD168"
+    backgroundColor: "#EBC067"
     textColor: "{colors.accent-ink}"
   button-secondary:
     backgroundColor: "{colors.espresso-ground}"
@@ -96,35 +97,36 @@ El tono es cercano y gastronómico, nunca de lujo frío ni de carta industrial. 
 
 ## Colors
 
-La paleta nace de la madera, el huevo y la patata: neutros cálidos muy oscuros con texto crema de alto contraste y un solo color de acento saturado.
+Guía visual tomada de la carta oficial publicada por el negocio en su ficha de Google Maps (madera quemada espresso, pergamino crema, dorado antiguo de filetes y titulares en dorado champán), manteniendo un único acento dorado y una tipografía serif clásica Garamond.
 
 ### Primary
-- **Amarillo huevo/patata** (`#F2C14E`): CTA primario, cifras de precio y valoración, día actual en horario, foco visible y banda final. Hover `#FFD168`; activo `#E5AE38` en botón primario.
+- **Dorado antiguo de carta** (`#DDA94B`): CTA primario, acentos en itálica, filetes, día actual en horario, foco visible, WhatsApp flotante y banda final. Hover `#EBC067`; activo `#C89235` en botón primario.
+- **Dorado champán** (`#F0DCB4`): tinte luminoso del mismo oro usado en la carta para los precios y el nombre `MONTES` (no añade un segundo matiz de interfaz).
 
 ### Neutral
-- **Espresso tierra** (`#17110B`): fondo principal y lienzo de lectura.
-- **Madera base** (`#21160E`): tarjetas bento, reseñas, paneles de local y pie de encabezado.
-- **Madera elevada** (`#2B1D12`): banda de credo, superficies secundarias y hover sutil.
-- **Madera profunda** (`#1D140D`): fondos de las secciones de origen y ubicación para separar el ritmo de scroll sin cambiar de familia.
-- **Crema cálida** (`#F7EFE3`): titulares y texto principal.
-- **Crema tostada** (`#CBB9A2`): texto secundario con contraste mínimo AA garantizado sobre fondos principales (8,55:1 o superior).
-- **Tinta espresso** (`#1B120A`): texto sobre fondos amarillos (11:1 de contraste).
+- **Espresso tierra** (`#140C06`): fondo principal y lienzo de lectura.
+- **Madera base** (`#1E140B`): tarjetas bento, reseñas, paneles de local y pie de encabezado.
+- **Madera elevada** (`#281A0F`): banda de credo, superficies secundarias y hover sutil.
+- **Madera profunda** (`#1E140B`): fondos de las secciones de origen y ubicación para separar el ritmo de scroll sin cambiar de familia.
+- **Crema cálida** (`#F5EBD8`): titulares y texto principal.
+- **Crema tostada** (`#D1C0A4`): texto secundario con contraste mínimo AA garantizado sobre fondos principales (8,55:1 o superior).
+- **Tinta espresso** (`#1A1006`): texto sobre fondos amarillos (11:1 de contraste).
 
-**The One Yolk Accent Rule.** Solo `#F2C14E` actúa como color de acento de interfaz; no se introducen verdes, rojos, azules ni naranjas de estado en los componentes propios.
+**The One Yolk Accent Rule.** Solo `#DDA94B` actúa como color de acento de interfaz; no se introducen verdes, rojos, azules ni naranjas de estado en los componentes propios.
 
 **The Warm Ink Rule.** Los textos sobre superficies oscuras usan crema o crema tostada, nunca grises fríos ni opacidades que bajen el contraste por debajo de 4,5:1.
 
 ## Typography
 
-**Display / Body / Label Fonts:** Fraunces (normal e itálica variables autoalojadas en `app/fonts/`) para titulares; Manrope (variable autoalojada) para cuerpo, navegación, etiquetas y precios auxiliares. Son exactamente dos familias.
+**Display / Body / Label Fonts:** Cormorant Garamond (normal e itálica variables autoalojadas en `app/fonts/`) para titulares; Manrope (variable autoalojada) para cuerpo, navegación, etiquetas y precios auxiliares. Son exactamente dos familias.
 
-Fraunces aporta curvas orgánicas y terminales cálidos que dialogan con la forma de la tortilla y la taza; sus itálicas en amarillo subrayan una frase emocional del titular. Manrope mantiene lectura limpia y directa en párrafos y controles.
+Cormorant Garamond reproduce la serif clásica de la carta oficial (versales abiertas y contraste limpio) y su itálica 700 recuerda a los rótulos «Clásica» / «Rellenas de:»; sus itálicas en dorado antiguo subrayan la frase emocional del titular. Manrope mantiene lectura limpia y directa en párrafos y controles.
 
 ### Hierarchy
-- **Display** (Fraunces 780 con `opsz` 72, `clamp(3.5rem, 5.4vw, 6rem)`, line-height 0,98, tracking −0,022em): titular de hero, máximo seis o siete palabras, con la frase final en itálica acento (peso 650). Peso grueso de cartel elegido para dialogar con la tipografía del logo (serif fuerte tipo insignia en `MONTES` e itálica serif en la cinta).
-- **Headline** (Fraunces 780 con `opsz` 72, `clamp(2.5rem, 3.8vw, 4.5rem)`, line-height 1,04): titulares de sección con una parte en itálica acento.
-- **Title** (Fraunces 780, 1,75–3,25rem según contexto, line-height 1,08–1,12): nombres de productos y capítulos de historia.
-- **Wordmark en cabecera**: «MONTES» en Fraunces 900 mayúsculas con tracking 0,035em y color acento, para reforzar la continuidad con el logotipo. Sigue habiendo exactamente dos familias (`wght` 100–900 declarado en `next/font/local`).
+- **Display** (Cormorant Garamond 700, `clamp(3.5rem, 5.4vw, 6rem)`, line-height 0,98, tracking −0,01em): titular de hero, máximo seis o siete palabras, con la frase final en itálica dorada (peso 700).
+- **Headline** (Cormorant Garamond 700, `clamp(2.5rem, 3.8vw, 4.5rem)`, line-height 1,04): titulares de sección con una parte en itálica dorada.
+- **Title** (Cormorant Garamond 700, 1,75–3,25rem según contexto, line-height 1,08–1,12): nombres de productos y capítulos de historia.
+- **Wordmark en cabecera**: «MONTES» en Cormorant Garamond 700 mayúsculas con tracking 0,06em y color champán `#F0DCB4`, como en la carta oficial. Precios en `.price-value` también en champán serif. Sigue habiendo exactamente dos familias (`wght` 300–700 declarado en `next/font/local`).
 - **Body** (Manrope 400, 1–1,1875rem, line-height 1,6–1,75, medida máxima aproximada de 48–64 caracteres): subtítulos y explicaciones.
 - **Label** (Manrope 700, 0,75–0,9375rem): botones, filtros, badges y enlaces de tarjeta; precios numéricos usan `tabular-nums`.
 
@@ -142,7 +144,7 @@ Fraunces aporta curvas orgánicas y terminales cálidos que dialogan con la form
 La profundidad nace de la diferencia tonal entre maderas y de sombras oscuras con desplazamiento vertical, nunca de halos de color ni de bordes luminosos alrededor de todo.
 
 ### Shadow Vocabulary
-- **Tarjeta en reposo:** sin sombra o con apoyo tonal; borde `1px solid rgba(242,193,78,0.16)` y radio de 16 px.
+- **Tarjeta en reposo:** sin sombra o con apoyo tonal; borde `1px solid rgba(221,169,75,0.2)` y radio de 16 px.
 - **Tarjeta en hover:** `0 24px 48px rgba(0,0,0,0.36)` junto con `translateY(-6px)` y borde acento al 48%.
 - **Fotografía destacada:** `0 24px 48px rgba(0,0,0,0.36)` sobre la imagen de origen; en la banda final `0 32px 64px rgba(23,17,11,0.28)`.
 - **Header y filtros sticky:** `rgba(23,17,11,0.92–0.96)` con `backdrop-filter: blur(16px)` por función de legibilidad al superponer contenido y sombra inferior suave.
@@ -159,7 +161,7 @@ La profundidad nace de la diferencia tonal entre maderas y de sombras oscuras co
 
 ### Buttons (`CtaLink` y clases `.btn`)
 Botones claros de conversión con texto sans en negrita y flecha opcional que avanza 4 px en hover.
-- **Primary:** fondo amarillo, texto espresso, alto 56 px y padding 16×32 px (64 px y 16×40 px en tamaño grande). Hover eleva −2 px y aclara a `#FFD168`; pressed baja a `translateY(1px) scale(0.98)`; foco visible exterior de 3 px en acento.
+- **Primary:** fondo amarillo, texto espresso, alto 56 px y padding 16×32 px (64 px y 16×40 px en tamaño grande). Hover eleva −2 px y aclara a `#EBC067`; pressed baja a `translateY(1px) scale(0.98)`; foco visible exterior de 3 px en acento.
 - **Secondary:** fondo transparente u oscuro, borde acento al 38% y texto crema; hover rellena con acento al 12% y texto acento; pressed `scale(0.98)`.
 - **Dark y Text:** el CTA final usa botón espresso sobre campo amarillo; los enlaces de texto usan subrayado de 2 px cuya opacidad aumenta en hover.
 
@@ -170,7 +172,7 @@ Barra de 88 px con escudo transparente `logo-montes.webp`, wordmark «Montes», 
 Vídeo local en dos formatos (WebM VP9 de 388 KB primero y MP4 H.264 optimizado después), mudo, en bucle y con póster extraído del propio vídeo. Sirve dos flujos de espresso dorados a la derecha del texto en escritorio; en móvil `object-position: 37% center` y `transform: none` sitúan el hilo visible en torno al 67% del ancho. Incluye botón de pausa/reproducción con estado real y respeto automático de movimiento reducido. Junto al CTA aparecen nota 4,8 y «Más de 300 reseñas en Google» enlazados a la ficha.
 
 ### Menu Bento (`CartaBento`)
-Tarjetas de fotografía superior y cuerpo espresso con título Fraunces, descripción real y filas de tamaño/precio clicables. Los filtros son botones con `aria-pressed` y fondo acento en el activo. Todos los pedidos van por WhatsApp sin pasarela de pago: tocar una fila de tamaño/precio (o el botón de la tarjeta) abre `wa.me/34633771163` con un mensaje ya redactado con sabor, tamaño, precio y nota de pago en el local al recoger. Los productos de temporada solo consultan disponibilidad por WhatsApp. Precios de barra sin tarifa documentada muestran «Precio en local» (esas filas no enlazan y el botón de tarjeta abre consulta por WhatsApp o ancla al local). Botón flotante compacto (42–44 px) en la esquina inferior derecha, amarillo `#F2C14E`, situado justo debajo de la flecha de volver arriba.
+Tarjetas de fotografía superior y cuerpo espresso con título Cormorant Garamond, descripción real y filas de tamaño/precio clicables. Los filtros son botones con `aria-pressed` y fondo acento en el activo. Todos los pedidos van por WhatsApp sin pasarela de pago: tocar una fila de tamaño/precio (o el botón de la tarjeta) abre `wa.me/34633771163` con un mensaje ya redactado con sabor, tamaño, precio y nota de pago en el local al recoger. Los productos de temporada solo consultan disponibilidad por WhatsApp. Precios de barra sin tarifa documentada muestran «Precio en local» (esas filas no enlazan y el botón de tarjeta abre consulta por WhatsApp o ancla al local). Botón flotante compacto (42–44 px) en la esquina inferior derecha, amarillo `#DDA94B`, situado justo debajo de la flecha de volver arriba.
 
 ### Origin Zigzag (`OriginStory`)
 Tres capítulos alternos en retícula de doce columnas: imagen en columnas 1–6 y texto en 8–12, luego texto en 1–5 e imagen en 7–12, y cierre. La foto se revela con `clip-path` desde `inset(12% 0 12% 0)` y el texto acompaña con una traslación vertical corta. Etiquetas de etapa («Primero», «Después», «Al final») sobre la foto y pies de foto honestos en imágenes de referencia. La banda de credo une el reclamo del cartel original con catering en la Comunidad de Madrid.
@@ -187,7 +189,7 @@ Cuatro bloques sobre retícula de 12 columnas (marca, contacto, navegación y so
 ## Do's and Don'ts
 
 ### Do:
-- **Do** mantener un solo acento (`#F2C14E`) y texto crema `#F7EFE3` o `#CBB9A2` sobre maderas oscuras.
+- **Do** mantener un solo acento (`#DDA94B`) y texto crema `#F5EBD8` o `#D1C0A4` sobre maderas oscuras.
 - **Do** conservar los tamaños de fuente fluidos con máximo de 6rem en display y tracking nunca inferior a −0,04em.
 - **Do** describir en `alt` el contenido real de cada foto (corte, ingredientes visibles, vajilla, luz y superficie) y declarar como ilustrativas las fotos de proceso de stock.
 - **Do** mantener todos los CTA de encargo dirigiendo a WhatsApp con mensaje pre-rellenado y pago en el local al recoger, y botón flotante de WhatsApp amarillo abajo a la derecha bajo la flecha de volver arriba.

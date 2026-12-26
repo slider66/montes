@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRightIcon, InstagramIcon, WhatsAppIcon } from './Icons'
+import { CookieSettingsTrigger } from './CookieConsent'
 import { GOOGLE_MAPS_URL as MAPS_URL, WHATSAPP_GENERAL_URL } from '@/lib/contacto'
 
 export function SiteFooter() {
@@ -72,9 +73,9 @@ export function SiteFooter() {
         <nav className="legal-links" aria-label="Enlaces legales">
           <Link href="/legal#aviso-legal" className="legal-link">Aviso legal</Link>
           <Link href="/legal#privacidad" className="legal-link">Privacidad</Link>
-          <Link href="/legal#cookies" className="legal-link">Cookies</Link>
+          <Link href="/legal#cookies" className="legal-link">Política de cookies</Link>
+          <CookieSettingsTrigger label="Configurar cookies" className="legal-link legal-link-btn" />
         </nav>
-        <a href="https://webpc.es" target="_blank" rel="noopener noreferrer" className="developer-credit">Desarrollado por webpc.es</a>
       </div>
     </footer>
   )

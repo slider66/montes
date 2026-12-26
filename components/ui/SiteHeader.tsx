@@ -104,7 +104,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <CtaLink href={WHATSAPP_GENERAL_URL} external size="small" arrow="up" className="header-cta">
+          <CtaLink href={WHATSAPP_GENERAL_URL} external size="small" className="header-cta">
             Encargar
           </CtaLink>
           <button
