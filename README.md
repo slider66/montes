@@ -200,9 +200,9 @@ Pegar en el editor de Edge Config del dashboard:
 
 ### Canal de pedidos actual: WhatsApp (sin pasarela de pago)
 
-Todos los CTA de encargo de la landing (header, hero, tarjetas de la carta por tamaño/precio, CTA final, footer y la ruta `/encargo`) abren **WhatsApp en el `633 77 11 63`** con un mensaje pre-rellenado que incluye sabor, tamaño y precio, e indica **pago en el local al recoger**. No hay formularios obligatorios ni pasarela de pago online, ni botón flotante de WhatsApp que tape contenido.
+Todos los CTA de encargo de la landing (header, hero, tarjetas de la carta por tamaño/precio, CTA final, footer y la ruta `/encargo`) abren **WhatsApp en el `633 77 11 63`** con un mensaje pre-rellenado que incluye sabor, tamaño y precio, e indica **pago en el local al recoger**. No hay formularios obligatorios ni pasarela de pago online, y un botón flotante discreto de WhatsApp amarillo en la esquina inferior derecha (debajo de la flecha de volver arriba, compacto y sin tapar texto central).
 
-El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación: `app/encargo/page.tsx` redirige siempre a `WHATSAPP_GENERAL_URL` (`lib/whatsapp.ts`). Para reactivarlo en el futuro habría que restaurar los CTAs a `/encargo` y quitar esa redirección.
+El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación: `app/encargo/page.tsx` redirige siempre a `WHATSAPP_GENERAL_URL` (`lib/contacto.ts`). Para reactivarlo en el futuro habría que restaurar los CTAs a `/encargo` y quitar esa redirección.
 
 ---
 
@@ -335,7 +335,7 @@ Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`
 │   │   ├── FinalCTA.tsx              # Banda final de llamada a la acción
 │   │   ├── SiteFooter.tsx            # Footer con contacto, redes y enlaces legales
 │   │   ├── CtaLink.tsx / Icons.tsx   # Enlaces con estados y iconografía compartida
-│   │   ├── ScrollToTop.tsx           # Botón flotante discreto para volver arriba (solo tras hacer scroll)
+│   │   ├── FloatingActions.tsx       # Stack fijo abajo a la derecha: flecha subir (tras scroll) + WhatsApp amarillo
 │   │   # Componentes de la iteración anterior conservados sin uso en home:
 │   │   # Hero3D.tsx, BentoCatalogo.tsx, MarqueeTicker.tsx, CartaSection.tsx, Footer.tsx…
 │   └── encargo/

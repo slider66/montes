@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { JsonLd } from '@/components/JsonLd'
-import { ScrollToTop } from '@/components/ui/ScrollToTop'
+import { FloatingActions } from '@/components/ui/FloatingActions'
 import './globals.css'
 
 const fraunces = localFont({
@@ -106,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
         {children}
-        <ScrollToTop />
+        <FloatingActions />
         <Analytics />
         <SpeedInsights />
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-KK5L75K446" strategy="afterInteractive" />
