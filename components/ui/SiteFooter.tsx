@@ -36,12 +36,13 @@ export function SiteFooter() {
         <div className="footer-column">
           <h2 className="footer-heading">Navegación</h2>
           <ul className="footer-list">
-            <li><Link href="#carta" className="footer-link">La carta</Link></li>
-            <li><Link href="#desayunos" className="footer-link">Desayunos en el local</Link></li>
-            <li><Link href="#origen" className="footer-link">Nuestra historia</Link></li>
-            <li><Link href="#opiniones" className="footer-link">Opiniones</Link></li>
-            <li><Link href="#horario" className="footer-link">Horario y ubicación</Link></li>
-            <li><Link href="/#carta" className="footer-link footer-link-accent">Hacer un pedido</Link></li>
+            <li><Link href="/#carta" className="footer-link">La carta</Link></li>
+            <li><Link href="/#desayunos" className="footer-link">Desayunos en el local</Link></li>
+            <li><Link href="/#catering" className="footer-link">Catering y encargos</Link></li>
+            <li><Link href="/#origen" className="footer-link">Nuestra historia</Link></li>
+            <li><Link href="/#opiniones" className="footer-link">Opiniones</Link></li>
+            <li><Link href="/#horario" className="footer-link">Horario y ubicación</Link></li>
+            <li><Link href="/catering" className="footer-link footer-link-accent">Montar encargo de catering</Link></li>
           </ul>
         </div>
 

@@ -60,7 +60,7 @@ export function CustomMap() {
     pinEl.type = 'button'
     pinEl.className = 'montes-map-pin'
     pinEl.setAttribute('aria-label', 'Indicador de Café & Tortilla Montes, C/ Postas, 2. Mostrar información.')
-    pinEl.innerHTML = '<span class="montes-map-pin-logo"><img src="/logo-montes.webp" alt="" width="54" height="54" /></span><span class="montes-map-pin-tip" aria-hidden="true"></span>'
+    pinEl.innerHTML = '<span class="montes-map-pin-logo"><img src="/logo-montes.webp" alt="" width="78" height="78" /></span><span class="montes-map-pin-tip" aria-hidden="true"></span>'
 
     const popupNode = document.createElement('div')
     popupNode.className = 'montes-popup-content'
@@ -72,10 +72,11 @@ export function CustomMap() {
     addr.textContent = 'C/ Postas, 2 · 28750 San Agustín del Guadalix'
     popupNode.append(title, addr)
 
+    const isMobileInit = window.innerWidth < 768
     const popup = new maplibregl.Popup({
       className: 'montes-map-popup',
-      anchor: window.innerWidth < 768 ? 'top' : 'bottom',
-      offset: 12,
+      anchor: isMobileInit ? 'top' : 'bottom',
+      offset: isMobileInit ? [0, 4] : [0, -108],
       closeOnClick: false,
       closeOnMove: false,
       maxWidth: window.innerWidth < 768 ? '275px' : '285px',

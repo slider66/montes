@@ -144,13 +144,13 @@ export function ProductSheet() {
             </div>
 
             <button type="button" className="order-text-btn" onClick={handleReviewCart}>
-              Ver lo que ya tengo en el pedido
+              Ver lo que ya tengo en el encargo
             </button>
           </div>
 
           <div className="product-sheet-foot">
             <button type="button" className="btn btn-primary btn-large order-full-btn" onClick={handleAdd}>
-              <span>Añadir al pedido · {formatEuro(lineTotal)}</span>
+              <span>Añadir al encargo · {formatEuro(lineTotal)}</span>
             </button>
           </div>
         </div>

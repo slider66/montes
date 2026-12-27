@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/ui/SiteHeader'
 import { HeroVideo } from '@/components/ui/HeroVideo'
 import { CartaBento } from '@/components/ui/CartaBento'
 import { BreakfastSpotlight } from '@/components/ui/BreakfastSpotlight'
+import { CateringSection } from '@/components/ui/CateringSection'
 import { OriginStory } from '@/components/ui/OriginStory'
 import { ReviewsMarquee } from '@/components/ui/ReviewsMarquee'
 import { LocationHours } from '@/components/ui/LocationHours'
@@ -107,6 +108,7 @@ export default async function HomePage() {
         <HeroVideo estado={estado} />
         <CartaBento sabores={saboresFinales} />
         <BreakfastSpotlight />
+        <CateringSection />
         <OriginStory />
         <ReviewsMarquee />
         <LocationHours estado={estado} />

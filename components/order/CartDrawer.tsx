@@ -1,9 +1,15 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useCart, formatEuro } from './CartProvider'
+import { useCart, formatEuro, type OrderModality } from './CartProvider'
 import { CloseIcon, WhatsAppIcon } from '@/components/ui/Icons'
 import { GOOGLE_MAPS_URL } from '@/lib/contacto'
+
+const MODALITY_OPTIONS: Array<{ value: OrderModality; title: string; hint: string }> = [
+  { value: 'local', title: 'Recogida en local', hint: 'C/ Postas, 2 · San Agustín del Guadalix' },
+  { value: 'domicilio', title: 'Envío a domicilio', hint: 'A domicilio u oficina · zona y portes a confirmar' },
+  { value: 'evento', title: 'Catering / evento', hint: 'Celebraciones, reuniones y grupos' },
+]
 
 function renderWaMarkup(text: string): ReactNode[] {
   return text.split(/(\*[^*\n]+\*|_[^_\n]+_)/g).map((part, i) => {
@@ -124,7 +130,7 @@ export function CartDrawer() {
   const goToMenu = () => {
     closeCart()
     setTimeout(() => {
-      document.getElementById('carta')?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById('catalogo-catering')?.scrollIntoView({ behavior: 'smooth' })
     }, 120)
   }
 
@@ -156,9 +162,9 @@ export function CartDrawer() {
 
         <div className="order-sheet-head">
           <div>
-            <h2 id="cart-sheet-title">Tu pedido</h2>
+            <h2 id="cart-sheet-title">Tu encargo</h2>
             <p className="order-sheet-sub">
-              {view === 'sent' && lastOrder ? `Solicitud ${lastOrder.ref}` : count > 0 ? `${count} ${count === 1 ? 'producto añadido' : 'productos añadidos'}` : 'Recogida en local · pago al recoger'}
+              {view === 'sent' && lastOrder ? `Solicitud ${lastOrder.ref}` : count > 0 ? `${count} ${count === 1 ? 'unidad añadida' : 'unidades añadidas'} · catering y encargos` : 'Catering, recogida en local o envío a domicilio'}
             </p>
           </div>
           <button type="button" className="order-close-btn" onClick={closeCart} aria-label="Cerrar pedido">
@@ -173,7 +179,7 @@ export function CartDrawer() {
             </div>
             <h3 className="order-sent-title">Tu solicitud está lista · {lastOrder.ref}</h3>
             <p className="order-sent-lead">
-              Hemos abierto WhatsApp con tu pedido ya redactado. Para enviarlo, pulsa <strong>Enviar</strong> en WhatsApp: el local te responderá en ese chat confirmando disponibilidad, importe final y hora de recogida.
+              Hemos abierto WhatsApp con tu solicitud de encargo ya redactada. Para enviarla, pulsa <strong>Enviar</strong> en WhatsApp: el local te responderá confirmando disponibilidad, hora, condiciones de entrega si aplica e importe final.
             </p>
 
             <div className="order-btn-stack">
@@ -195,7 +201,7 @@ export function CartDrawer() {
                 <span className="wa-preview-avatar" aria-hidden="true">M</span>
                 <div>
                   <strong>Café &amp; Tortilla Montes</strong>
-                  <small>El local confirma tu pedido por este chat</small>
+                  <small>El local confirma tu encargo por este chat</small>
                 </div>
               </div>
               <div className="wa-preview-body">
@@ -211,10 +217,10 @@ export function CartDrawer() {
           </div>
         ) : lines.length === 0 ? (
           <div className="order-empty">
-            <p className="order-empty-title">Tu pedido está vacío</p>
-            <p className="order-empty-copy">Elige en la carta el sabor y tamaño de tu tortilla o tus croquetas y añádelos aquí. Luego nos envías la solicitud completa de una sola vez.</p>
+            <p className="order-empty-title">Tu encargo está vacío</p>
+            <p className="order-empty-copy">Elige en el catálogo de catering el sabor y tamaño de las tortillas o las raciones de croquetas y añádelos aquí. Luego nos envías la solicitud completa de una sola vez.</p>
             <button type="button" className="btn btn-primary btn-large order-full-btn" onClick={goToMenu}>
-              <span>Ir a la carta</span>
+              <span>Ir al catálogo de catering</span>
             </button>
           </div>
         ) : (
@@ -244,18 +250,43 @@ export function CartDrawer() {
 
             <div className="order-totals">
               <div className="order-total-row grand">
-                <span>Total estimado</span>
+                <span>Total productos (estimado)</span>
                 <strong className="tabular-nums">{formatEuro(total)}</strong>
               </div>
-              <p className="order-total-note">Importe según carta de tortillas y croquetas. El local confirma disponibilidad e importe final respondiendo a tu WhatsApp. Pagas en el local al recoger.</p>
-            </div>
-
-            <div className="order-modality">
-              <strong>Recogida en local · Sin envío a domicilio</strong>
-              <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer">C/ Postas, 2 · San Agustín del Guadalix (Google Maps)</a>
+              <p className="order-total-note">
+                Importe calculado con los precios de carta de tortillas y croquetas.{' '}
+                {form.modality === 'local'
+                  ? 'Pagas en el local al recoger. El local confirma disponibilidad y hora por WhatsApp.'
+                  : 'No incluye posibles portes de envío, montaje o servicio de catering: te lo confirmamos todo por WhatsApp antes de cerrar el encargo.'}
+              </p>
             </div>
 
             <div className="order-form-fields">
+              <fieldset className="order-fieldset-reset order-modality-fieldset">
+                <legend className="order-fieldset-legend">Cómo lo quieres</legend>
+                <div className="order-modality-options">
+                  {MODALITY_OPTIONS.map((opt) => (
+                    <label key={opt.value} className={`order-modality-option ${form.modality === opt.value ? 'is-selected' : ''}`}>
+                      <input
+                        type="radio"
+                        name="order-modality"
+                        value={opt.value}
+                        checked={form.modality === opt.value}
+                        onChange={() => updateForm('modality', opt.value)}
+                      />
+                      <span className="order-modality-copy">
+                        <strong>{opt.title}</strong>
+                        <small>{opt.hint}</small>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                {form.modality === 'local' && (
+                  <p className="order-field-hint">
+                    Recogida en <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2</a> dentro de nuestro horario (mar–dom de 07:00 a 14:00).
+                  </p>
+                )}
+              </fieldset>
               <div className="order-field">
                 <label htmlFor="order-name">Nombre y apellidos</label>
                 <input
@@ -287,21 +318,48 @@ export function CartDrawer() {
                 {errors.phone && <p id="order-phone-err" className="order-field-error">{errors.phone}</p>}
               </div>
 
+              {form.modality !== 'local' && (
+                <div className="order-field">
+                  <label htmlFor="order-address">
+                    {form.modality === 'domicilio' ? 'Dirección de entrega' : 'Lugar y dirección del evento'}{' '}
+                    {form.modality === 'domicilio' ? null : <small>(opcional, si ya la sabes)</small>}
+                  </label>
+                  <input
+                    id="order-address"
+                    type="text"
+                    autoComplete="street-address"
+                    value={form.address}
+                    onChange={(e) => updateForm('address', e.target.value)}
+                    aria-invalid={errors.address ? true : undefined}
+                    aria-describedby={errors.address ? 'order-address-err' : 'order-address-hint'}
+                    placeholder="Calle, número, código postal y localidad"
+                  />
+                  {errors.address ? (
+                    <p id="order-address-err" className="order-field-error">{errors.address}</p>
+                  ) : (
+                    <p id="order-address-hint" className="order-field-hint">Confirmaremos contigo por WhatsApp que llegamos a esa zona y los portes aplicables.</p>
+                  )}
+                </div>
+              )}
+
               <div className="order-field">
-                <label htmlFor="order-when">Día y hora de recogida <small>(opcional)</small></label>
+                <label htmlFor="order-when">
+                  {form.modality === 'local' ? 'Día y hora de recogida' : form.modality === 'domicilio' ? 'Día y hora de entrega' : 'Fecha y hora del evento'}{' '}
+                  <small>(opcional)</small>
+                </label>
                 <div className="order-when-row">
                   <input
                     id="order-when"
                     type="text"
                     value={form.when}
                     onChange={(e) => updateForm('when', e.target.value)}
-                    placeholder="Ej.: mañana a las 11:00"
+                    placeholder="Ej.: sábado a las 11:00"
                   />
-                  <button type="button" className="order-chip-btn" onClick={() => updateForm('when', 'Lo antes posible')}>
-                    Lo antes posible
+                  <button type="button" className="order-chip-btn" onClick={() => updateForm('when', 'A convenir con el local')}>
+                    A convenir
                   </button>
                 </div>
-                <p className="order-field-hint">Abrimos de martes a domingo de 07:00 a 14:00. Recomendamos al menos 48 h de antelación para varias unidades o eventos.</p>
+                <p className="order-field-hint">Abrimos de martes a domingo de 07:00 a 14:00. Recomendamos al menos 48 h de antelación para grupos, eventos o varias unidades.</p>
               </div>
 
               <div className="order-field">
@@ -311,7 +369,7 @@ export function CartDrawer() {
                   rows={2}
                   value={form.notes}
                   onChange={(e) => updateForm('notes', e.target.value)}
-                  placeholder="Indicaciones para la cocina…"
+                  placeholder="Número de invitados, tipo de evento, indicaciones para la cocina…"
                 />
               </div>
 
@@ -338,7 +396,7 @@ export function CartDrawer() {
                 </button>
               </div>
               <button type="button" className="order-keep-adding" onClick={openCartKeepAdding}>
-                Seguir añadiendo de la carta
+                Seguir añadiendo del catálogo
               </button>
             </div>
           </>
@@ -350,7 +408,7 @@ export function CartDrawer() {
   function openCartKeepAdding() {
     closeCart()
     setTimeout(() => {
-      document.getElementById('carta')?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById('catalogo-catering')?.scrollIntoView({ behavior: 'smooth' })
     }, 120)
   }
 }

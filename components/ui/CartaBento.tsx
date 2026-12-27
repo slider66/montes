@@ -1,24 +1,24 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Sabor } from '@/lib/types'
 import { GOOGLE_MAPS_URL } from '@/lib/contacto'
-import { useCart, formatEuro, type OrderProduct } from '@/components/order/CartProvider'
 import { CloseIcon } from './Icons'
+import { formatEuro } from '@/components/order/format'
 
 type Filter = 'todas' | 'clasicas' | 'rellenas' | 'picar' | 'desayuno'
 
-interface ListProduct {
+interface MenuItem {
   id: string
   category: Exclude<Filter, 'todas'>
   title: string
   description: string
   image: string
-  alt: string
   tag?: string
-  variants: Array<{ label: string; price: number }>
+  variants: Array<{ label: string; shortLabel: string; price: number }>
   infoHref?: string
   infoLabel?: string
 }
@@ -33,8 +33,6 @@ const IMAGE_ALTS: Record<string, string> = {
   'atun': 'Tortilla artesanal dorada servida sobre madera, imagen de referencia para la variedad de atún.',
   'torrijas': 'Rebanadas de torrijas caseras doradas con canela y azúcar dispuestas en un plato blanco.',
 }
-
-const FALLBACK_ALT = 'Tortilla artesanal dorada por fuera y jugosa por dentro sobre tabla de madera.'
 
 function resolveImage(sabor: Sabor) {
   if (!sabor.imagenUrl || sabor.imagenUrl.endsWith('/atun.webp')) return '/tortilla-hero.webp'
@@ -58,47 +56,39 @@ const GROUP_META: Record<Exclude<Filter, 'todas'>, { title: string; note: string
 
 const GROUP_ORDER: Array<Exclude<Filter, 'todas'>> = ['clasicas', 'rellenas', 'picar', 'desayuno']
 
-function PlusIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  )
-}
-
 export function CartaBento({ sabores }: { sabores: Sabor[] }) {
   const [filter, setFilter] = useState<Filter>('todas')
   const [query, setQuery] = useState('')
   const reducedMotion = useReducedMotion()
-  const { openProduct, openCart } = useCart()
 
-  const products: ListProduct[] = useMemo(() => [
-    ...sabores.map((sabor) => ({
-      id: sabor.id,
-      category: (sabor.id === 'clasica-con' || sabor.id === 'clasica-sin' ? 'clasicas' : 'rellenas') as 'clasicas' | 'rellenas',
-      title: sabor.nombre,
-      description: sabor.descripcion,
-      image: resolveImage(sabor),
-      alt: IMAGE_ALTS[sabor.id] ?? FALLBACK_ALT,
-      tag: sabor.esTemporada ? 'Temporada' : sabor.id === 'clasica-con' || sabor.id === 'clasica-sin' ? undefined : 'Rellena',
-      variants: sabor.precioGrande
-        ? [
-            { label: 'Mediana · 6 huevos', price: sabor.precio },
-            { label: 'Grande · 12 huevos', price: sabor.precioGrande },
-          ]
-        : [{ label: 'Unidad', price: sabor.precio }],
-    })),
+  const products: MenuItem[] = useMemo(() => [
+    ...sabores.map((sabor) => {
+      const category: MenuItem['category'] = sabor.id === 'clasica-con' || sabor.id === 'clasica-sin' ? 'clasicas' : 'rellenas'
+      return {
+        id: sabor.id,
+        category,
+        title: sabor.nombre,
+        description: sabor.descripcion,
+        image: resolveImage(sabor),
+        tag: sabor.esTemporada ? 'Temporada' : category === 'rellenas' ? 'Rellena' : '6 y 12 huevos',
+        variants: sabor.precioGrande
+          ? [
+              { label: 'Mediana · 6 huevos', shortLabel: '6 huevos', price: sabor.precio },
+              { label: 'Grande · 12 huevos', shortLabel: '12 huevos', price: sabor.precioGrande },
+            ]
+          : [{ label: 'Unidad', shortLabel: 'Unidad', price: sabor.precio }],
+      }
+    }),
     {
       id: 'croquetas',
       category: 'picar' as const,
       title: 'Croquetas caseras de jamón',
       description: 'Elaboradas en casa, crujientes por fuera y cremosas por dentro.',
       image: '/carta/croquetas.webp',
-      alt: 'Croquetas caseras empanizadas en un plato, una rota en dos para mostrar su interior cremoso de jamón.',
       tag: 'Caseras',
       variants: [
-        { label: '6 unidades', price: 6 },
-        { label: '12 unidades', price: 12 },
+        { label: '6 unidades', shortLabel: '6 uds', price: 6 },
+        { label: '12 unidades', shortLabel: '12 uds', price: 12 },
       ],
     },
     {
@@ -107,7 +97,6 @@ export function CartaBento({ sabores }: { sabores: Sabor[] }) {
       title: 'Café recién servido',
       description: 'Café solo, cortado, con leche, cappuccino o descafeinado. Servido en barra en el local.',
       image: '/carta/cafe.webp',
-      alt: 'Taza blanca de café con leche sobre una mesa rústica de madera.',
       tag: 'En barra',
       variants: [],
       infoHref: '#desayunos',
@@ -117,9 +106,8 @@ export function CartaBento({ sabores }: { sabores: Sabor[] }) {
       id: 'desayunos-barra',
       category: 'desayuno' as const,
       title: 'Desayunos, pan y bollería',
-      description: 'Tostadas con tomate o mantequilla, bocadillos, bollería y zumo de naranja natural. Se sirven en el local o para llevar por teléfono.',
+      description: 'Tostadas con tomate o mantequilla, bocadillos, bollería y zumo de naranja natural. Se sirven en el local o para llevar.',
       image: '/carta/bolleria.webp',
-      alt: 'Piezas de bollería dorada —croissant y napolitanas— junto a una taza de café con leche sobre madera.',
       tag: 'En barra',
       variants: [],
       infoHref: '#desayunos',
@@ -145,31 +133,16 @@ export function CartaBento({ sabores }: { sabores: Sabor[] }) {
 
   const countByCategory = (id: Filter) => (id === 'todas' ? products.length : products.filter((p) => p.category === id).length)
 
-  const openProductSheet = (item: ListProduct) => {
-    if (item.variants.length === 0) return
-    const product: OrderProduct = {
-      id: item.id,
-      title: item.title,
-      description: item.description,
-      image: item.image,
-      alt: item.alt,
-      tag: item.tag,
-      variantLabel: item.category === 'picar' ? 'Elige formato' : 'Elige tamaño',
-      variants: item.variants,
-    }
-    openProduct(product)
-  }
-
   return (
     <section id="carta" className="section-block menu-section order-list-section" aria-labelledby="menu-heading">
       <div className="site-canvas">
         <div className="section-heading-grid">
           <div className="col-span-full lg:col-start-1 lg:col-span-7">
-            <h2 id="menu-heading">La carta de Montes, <em>lista para tu pedido.</em></h2>
+            <h2 id="menu-heading">La carta de Montes, <em>hecha cada mañana.</em></h2>
           </div>
           <div className="col-span-full lg:col-start-8 lg:col-span-5 section-heading-side">
             <p>
-              Añade tus productos al pedido y envíanos la solicitud desde la cesta. Te confirmamos disponibilidad, importe final y hora por WhatsApp; pagas al recoger en <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2</a>.
+              Tortillas de 6 y 12 huevos, croquetas caseras y desayunos de barra. Para tomar en nuestra mesa o para llevar desde <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2</a>.
             </p>
           </div>
         </div>
@@ -233,75 +206,48 @@ export function CartaBento({ sabores }: { sabores: Sabor[] }) {
 
                 <motion.div layout={!reducedMotion} className="list-j">
                   <AnimatePresence mode="popLayout">
-                    {group.items.map((item) => {
-                      const minPrice = item.variants.length > 0 ? Math.min(...item.variants.map((v) => v.price)) : null
-                      return (
-                        <motion.article
-                          key={item.id}
-                          layout={!reducedMotion}
-                          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.98 }}
-                          transition={{ duration: reducedMotion ? 0.1 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-                          className="card-j"
-                        >
-                          {item.variants.length > 0 ? (
-                            <button
-                              type="button"
-                              className="card-hit-j"
-                              onClick={() => openProductSheet(item)}
-                              aria-haspopup="dialog"
-                            >
-                              <span className="thumb-j">
-                                <Image src={item.image} alt="" width={84} height={84} />
-                              </span>
-                              <span className="card-info-j">
-                                <span className="card-name-j">{item.title}<span className="sr-only"> — elegir tamaño y añadir al pedido</span></span>
-                                <span className="card-desc-j">{item.description}</span>
-                                {item.tag && <span className="tag-row-j"><span className="pill-tag-j">{item.tag}</span></span>}
-                              </span>
-                            </button>
-                          ) : (
-                            <div className="card-hit-j card-hit-static">
-                              <span className="thumb-j">
-                                <Image src={item.image} alt="" width={84} height={84} />
-                              </span>
-                              <span className="card-info-j">
-                                <span className="card-name-j">{item.title}</span>
-                                <span className="card-desc-j">{item.description}</span>
-                                {item.tag && <span className="tag-row-j"><span className="pill-tag-j">{item.tag}</span></span>}
-                              </span>
-                            </div>
-                          )}
+                    {group.items.map((item) => (
+                      <motion.article
+                        key={item.id}
+                        layout={!reducedMotion}
+                        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: reducedMotion ? 0.1 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="card-j menu-card-static"
+                      >
+                        <div className="card-hit-j card-hit-static">
+                          <span className="thumb-j">
+                            <Image src={item.image} alt="" width={84} height={84} />
+                          </span>
+                          <span className="card-info-j">
+                            <span className="card-name-j">{item.title}</span>
+                            <span className="card-desc-j">{item.description}</span>
+                            {item.tag && <span className="tag-row-j"><span className="pill-tag-j">{item.tag}</span></span>}
+                          </span>
+                        </div>
 
-                          <div className="card-side-j">
-                            {minPrice !== null ? (
-                              <span className="card-price-j tabular-nums">
-                                {item.variants.length > 1 && <small>Desde</small>}
-                                {formatEuro(minPrice)}
-                              </span>
-                            ) : (
-                              <span className="card-price-j card-price-local">Precio en local</span>
-                            )}
-                            {item.variants.length > 0 ? (
-                              <button
-                                type="button"
-                                className="card-add-j"
-                                onClick={() => openProductSheet(item)}
-                                aria-haspopup="dialog"
-                                aria-label={`Añadir ${item.title} (elegir tamaño y cantidad)`}
-                              >
-                                <PlusIcon />
-                              </button>
-                            ) : (
-                              <a href={item.infoHref} className="card-info-link-j">
-                                <span>{item.infoLabel}</span>
-                              </a>
-                            )}
-                          </div>
-                        </motion.article>
-                      )
-                    })}
+                        <div className="card-side-j">
+                          {item.variants.length > 0 ? (
+                            <ul className={`menu-price-lines ${item.variants.length === 1 ? 'is-single' : ''}`}>
+                              {item.variants.map((v) => (
+                                <li key={v.label} className="menu-price-line">
+                                  {item.variants.length > 1 && <span className="menu-price-size">{v.shortLabel}</span>}
+                                  <span className="card-price-j tabular-nums">{formatEuro(v.price)}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <span className="card-price-local">Precio en local</span>
+                          )}
+                          {item.infoHref && item.infoLabel && (
+                            <Link href={item.infoHref} className="card-info-link-j">
+                              <span>{item.infoLabel}</span>
+                            </Link>
+                          )}
+                        </div>
+                      </motion.article>
+                    ))}
                   </AnimatePresence>
                 </motion.div>
               </section>
@@ -309,11 +255,21 @@ export function CartaBento({ sabores }: { sabores: Sabor[] }) {
           </div>
         )}
 
-        <div className="order-menu-foot-cta">
-          <button type="button" className="btn btn-primary btn-large" onClick={openCart} aria-haspopup="dialog">
-            <span>Revisar mi pedido</span>
-          </button>
-          <p>Se abrirá tu cesta para revisar cantidades y enviar la solicitud completa.</p>
+        <div className="menu-note-card">
+          <div className="menu-note-copy">
+            <h3>¿La quieres lista al pasar o para un grupo?</h3>
+            <p>
+              Para llevar, llámanos y te la reservamos a tu hora. Para celebraciones, reuniones de empresa o envíos a domicilio, monta tu encargo en nuestra carta de catering.
+            </p>
+          </div>
+          <div className="menu-note-actions">
+            <a href="tel:+34633771163" className="btn btn-secondary btn-large">
+              <span>Llamar para encargar</span>
+            </a>
+            <Link href="/catering" className="btn btn-primary btn-large">
+              <span>Catering y encargos</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

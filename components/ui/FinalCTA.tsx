@@ -1,6 +1,10 @@
 import Image from 'next/image'
 import { CtaLink } from './CtaLink'
-import { GOOGLE_MAPS_URL } from '@/lib/contacto'
+import { GOOGLE_MAPS_URL, whatsappUrl } from '@/lib/contacto'
+
+const RESERVA_WA_URL = whatsappUrl(
+  'Hola Montes, quiero reservar una tortilla para recoger en el local. ¿Me confirmáis variedades disponibles y hora de recogida?'
+)
 
 export function FinalCTA() {
   return (
@@ -9,11 +13,11 @@ export function FinalCTA() {
         <div className="final-cta-copy">
           <h2 id="final-cta-heading">La tortilla de mañana se prepara hoy.</h2>
           <p>
-            Elige sabores y tamaños en la carta y monta tu pedido con calma. Nos llega completo y te respondemos confirmando disponibilidad, importe final y hora de recogida. Pagas en el local.
+            Llámanos o escríbenos por WhatsApp y te la dejamos hecha a tu hora para recoger en C/ Postas, 2. Y si es para un grupo, una reunión o una celebración, te preparamos catering a medida.
           </p>
           <div className="final-cta-actions">
-            <CtaLink href="#carta" variant="dark" size="large">
-              Preparar mi pedido
+            <CtaLink href={RESERVA_WA_URL} variant="dark" size="large" external>
+              Reservar tortilla por WhatsApp
             </CtaLink>
             <CtaLink href="tel:+34633771163" variant="text" className="final-phone-link">
               Llamar al 633 77 11 63

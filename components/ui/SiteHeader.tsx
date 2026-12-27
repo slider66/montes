@@ -2,27 +2,29 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { CloseIcon, MenuIcon } from './Icons'
-import { useCart } from '@/components/order/CartProvider'
 import { GOOGLE_MAPS_URL } from '@/lib/contacto'
 
-const NAV_LINKS = [
-  { id: 'carta', href: '#carta', label: 'La carta' },
-  { id: 'desayunos', href: '#desayunos', label: 'Desayunos' },
-  { id: 'origen', href: '#origen', label: 'Nuestra historia' },
-  { id: 'opiniones', href: '#opiniones', label: 'Opiniones' },
-  { id: 'horario', href: '#horario', label: 'Horario y local' },
+const SECTION_LINKS = [
+  { id: 'carta', hash: '#carta', label: 'La carta' },
+  { id: 'desayunos', hash: '#desayunos', label: 'Desayunos' },
+  { id: 'catering', hash: '#catering', label: 'Catering' },
+  { id: 'origen', hash: '#origen', label: 'Nuestra historia' },
+  { id: 'horario', hash: '#horario', label: 'Horario y local' },
 ]
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
-  const { count, openCart } = useCart()
   const progressRef = useRef<HTMLSpanElement>(null)
   const reducedMotion = useReducedMotion()
+  const pathname = usePathname()
+  const onHome = pathname === '/'
+  const navLinks = SECTION_LINKS.map((l) => ({ ...l, href: onHome ? l.hash : `/${l.hash}` }))
 
   useEffect(() => {
     let ticking = false
@@ -40,7 +42,7 @@ export function SiteHeader() {
 
       const marker = y + window.innerHeight * 0.32
       let current: string | null = null
-      for (const link of NAV_LINKS) {
+      for (const link of SECTION_LINKS) {
         const section = document.getElementById(link.id)
         if (section && section.offsetTop <= marker) current = link.id
       }
@@ -61,7 +63,7 @@ export function SiteHeader() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -89,11 +91,11 @@ export function SiteHeader() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Navegación principal">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeId === link.id
+          {navLinks.map((link) => {
+            const isActive = onHome && activeId === link.id
             return (
               <Link
-                key={link.href}
+                key={link.id}
                 href={link.href}
                 className={`nav-link ${isActive ? 'is-active' : ''}`}
                 aria-current={isActive ? 'location' : undefined}
@@ -105,10 +107,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <button type="button" className="btn btn-primary btn-small header-cta header-cart-btn" onClick={() => { setMenuOpen(false); openCart() }} aria-haspopup="dialog">
-            <span className="sr-only">Abrir tu </span><span>Pedido</span>
-            <span className={`cart-count-badge ${count > 0 ? 'has-items' : ''}`} aria-hidden="true">{count}</span>
-          </button>
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-small header-cta"
+          >
+            <span>Cómo llegar</span>
+          </a>
           <button
             type="button"
             className="menu-toggle"
@@ -136,9 +142,9 @@ export function SiteHeader() {
             transition={{ duration: reducedMotion ? 0.1 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="site-canvas mobile-nav-inner">
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <Link
-                  key={link.href}
+                  key={link.id}
                   href={link.href}
                   className={`mobile-nav-link ${activeId === link.id ? 'is-active' : ''}`}
                   onClick={() => setMenuOpen(false)}
@@ -146,6 +152,9 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
+              <Link href="/catering" className="mobile-nav-link mobile-nav-catering-link" onClick={() => setMenuOpen(false)}>
+                Catálogo de catering y encargos
+              </Link>
               <div className="mobile-nav-meta">
                 <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="mobile-nav-address">
                   C/ Postas, 2 · San Agustín del Guadalix

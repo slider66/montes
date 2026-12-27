@@ -1,10 +1,9 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
-import { CtaLink } from './CtaLink'
-import { InstagramIcon } from './Icons'
-import { INSTAGRAM_URL, whatsappUrl } from '@/lib/contacto'
+import { INSTAGRAM_URL } from '@/lib/contacto'
 
 const CHAPTERS = [
   {
@@ -34,11 +33,18 @@ const CHAPTERS = [
     caption: 'Pan de barra para tostadas y bocadillos de cada día.',
     facts: ['Tostadas y bocadillos', 'Torrijas de Semana Santa'],
   },
+  {
+    step: 'Catering',
+    title: 'Cuando hay evento, que no falte tortilla.',
+    body: 'El cuarto oficio es nuestro catering: tortillas y croquetas caseras para celebraciones, comuniones, reuniones de empresa y grupos. Puedes montar tu encargo con precios de carta para recogida, envío a domicilio según zona o preparación para tu evento.',
+    image: '/carta/croquetas.webp',
+    alt: 'Croquetas caseras doradas servidas listas para compartir en una mesa de celebración.',
+    caption: 'Croquetas caseras y tortillas para compartir en grupo.',
+    facts: ['Eventos y reuniones', 'Recogida o envío a domicilio'],
+    linkHref: '/catering',
+    linkLabel: 'Ir al catálogo de catering y encargos',
+  },
 ]
-
-const CATERING_WA = whatsappUrl(
-  'Hola Montes, quiero pedir presupuesto de catering para un evento. Me gustaría contaros fecha, número de personas y qué tenéis disponible.'
-)
 
 export function OriginStory() {
   const reducedMotion = useReducedMotion()
@@ -86,34 +92,15 @@ export function OriginStory() {
                   <div className="origin-facts">
                     {chapter.facts.map((fact) => <span key={fact}>{fact}</span>)}
                   </div>
+                  {chapter.linkHref && chapter.linkLabel && (
+                    <Link href={chapter.linkHref} className="origin-chapter-link">
+                      {chapter.linkLabel}
+                    </Link>
+                  )}
                 </motion.div>
               </article>
             )
           })}
-        </div>
-
-        <div className="brand-credo-band catering-band">
-          <div className="credo-quote">
-            <span className="catering-pillar-label">Catering · Nuestro cuarto oficio</span>
-            <p>Cuando hay evento, que no falte tortilla.</p>
-            <p className="catering-subcopy">Preparamos encargos de catering para celebraciones y reuniones con nuestras tortillas artesanales y croquetas caseras. Cuéntanos la fecha, el número de personas y qué tienes en mente: te respondemos por WhatsApp sin compromiso.</p>
-            <div className="catering-tags">
-              <span>Eventos familiares</span>
-              <span>Reuniones</span>
-              <span>Celebraciones</span>
-            </div>
-          </div>
-          <div className="credo-catering">
-            <p className="credo-catering-title">Pide presupuesto sin formularios</p>
-            <p>Envíanos un WhatsApp directo o escríbenos a Instagram. Para grupos y fechas señaladas, cuanto antes nos avises mejor: recomendamos al menos 48 horas de antelación.</p>
-            <CtaLink href={CATERING_WA} external variant="primary" className="catering-cta-btn">
-              Pedir presupuesto
-            </CtaLink>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="catering-ig-link">
-              <InstagramIcon width={18} height={18} aria-hidden="true" />
-              <span>Ver preparaciones y eventos en Instagram</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>

@@ -83,7 +83,7 @@ export function HeroVideo({ estado }: HeroVideoProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
           >
-            Tortillas artesanales hechas cada mañana en San Agustín del Guadalix, con café recién servido y el punto exacto de huevo y patata. Prepara tu pedido aquí y te confirmamos disponibilidad y hora.
+            Tortillas artesanales hechas cada mañana en San Agustín del Guadalix, desayunos de barra desde las 07:00 y café recién servido. Sabor tradicional de barrio desde 2011.
           </motion.p>
 
           <motion.div
@@ -93,10 +93,10 @@ export function HeroVideo({ estado }: HeroVideoProps) {
             transition={{ duration: 0.8, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
           >
             <a href="#carta" className="btn btn-primary btn-large">
-              <span>Hacer un pedido</span>
+              <span>Ver carta y precios</span>
             </a>
-            <Link href="#carta" className="hero-text-link">
-              Ver carta y precios
+            <Link href="#catering" className="hero-text-link">
+              Catering y encargos
             </Link>
           </motion.div>
 

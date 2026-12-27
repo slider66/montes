@@ -5,6 +5,11 @@ import { WHATSAPP_PHONE } from '@/lib/contacto'
 import { CartDrawer } from './CartDrawer'
 import { ProductSheet } from './ProductSheet'
 import { OrderDock } from './OrderDock'
+import { formatEuro } from './format'
+
+export { formatEuro }
+
+export type OrderModality = 'local' | 'domicilio' | 'evento'
 
 export interface OrderVariant {
   label: string
@@ -40,6 +45,17 @@ export interface OrderForm {
   phone: string
   when: string
   notes: string
+  modality: OrderModality
+  address: string
+}
+
+export const DEFAULT_ORDER_FORM: OrderForm = {
+  name: '',
+  phone: '',
+  when: '',
+  notes: '',
+  modality: 'local',
+  address: '',
 }
 
 export interface SubmittedOrder {
@@ -57,7 +73,7 @@ interface CartContextValue {
   hydrated: boolean
   isOpen: boolean
   form: OrderForm
-  errors: { name?: string; phone?: string }
+  errors: { name?: string; phone?: string; address?: string }
   toast: string | null
   lastOrder: SubmittedOrder | null
   activeProduct: OrderProduct | null
@@ -80,12 +96,14 @@ const STORAGE_FORM = 'montes_order_form_v1'
 
 const CartContext = createContext<CartContextValue | null>(null)
 
-export function formatEuro(amount: number) {
-  return `${amount.toFixed(2).replace('.', ',')} €`
-}
-
 function buildLineKey(item: CartItemInput, note = '') {
   return `${item.productId}::${item.variantLabel}::${note.trim().toLowerCase()}`
+}
+
+export const MODALITY_LABELS: Record<OrderModality, string> = {
+  local: 'Recogida en local',
+  domicilio: 'Envío a domicilio',
+  evento: 'Catering / evento',
 }
 
 function buildMessage(ref: string, lines: CartLine[], total: number, form: OrderForm) {
@@ -95,22 +113,29 @@ function buildMessage(ref: string, lines: CartLine[], total: number, form: Order
     return rows
   })
 
+  const modalityLines =
+    form.modality === 'local'
+      ? ['Modalidad: Recogida en local (C/ Postas, 2 · San Agustín del Guadalix)']
+      : form.modality === 'domicilio'
+        ? ['Modalidad: Envío a domicilio (zona y portes a confirmar)', `Dirección de entrega: ${form.address.trim()}`]
+        : ['Modalidad: Catering / evento', form.address.trim() ? `Lugar del evento / entrega: ${form.address.trim()}` : 'Lugar del evento: pendiente de concretar']
+
   const rows = [
-    '*NUEVA SOLICITUD DE PEDIDO — Café & Tortilla Montes*',
+    '*NUEVO ENCARGO — CATERING Y PEDIDOS · Café & Tortilla Montes*',
     `Ref: ${ref}`,
-    'Modalidad: Recogida en local (C/ Postas, 2 · pago al recoger)',
+    ...modalityLines,
     '',
-    '*DETALLE DEL PEDIDO:*',
+    '*DETALLE DEL ENCARGO:*',
     ...itemRows,
     '',
-    `*TOTAL ESTIMADO: ${formatEuro(total)}*`,
+    `*TOTAL PRODUCTOS: ${formatEuro(total)}*`,
     '',
     `Cliente: ${form.name.trim()}`,
     `Teléfono: ${form.phone.trim()}`,
-    `Día y hora preferidos: ${form.when.trim() || 'Lo antes posible'}`,
+    `Día y hora preferidos: ${form.when.trim() || 'Por confirmar con el local'}`,
     form.notes.trim() ? `Comentarios: ${form.notes.trim()}` : '',
     '',
-    '_Solicitud pendiente de confirmación por parte del local. Disponibilidad, importe final y hora se confirman respondiendo en este chat._',
+    '_Solicitud pendiente de confirmación por parte del local. Disponibilidad, hora, portes de envío o condiciones de catering e importe final se confirman respondiendo en este chat._',
   ]
 
   return rows.join('\n').replace(/\n{3,}/g, '\n\n').trim()
@@ -118,16 +143,23 @@ function buildMessage(ref: string, lines: CartLine[], total: number, form: Order
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([])
-  const [form, setForm] = useState<OrderForm>({ name: '', phone: '', when: '', notes: '' })
+  const [form, setForm] = useState<OrderForm>(DEFAULT_ORDER_FORM)
   const [hydrated, setHydrated] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [activeProduct, setActiveProduct] = useState<OrderProduct | null>(null)
-  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({})
+  const [errors, setErrors] = useState<{ name?: string; phone?: string; address?: string }>({})
   const [toast, setToast] = useState<string | null>(null)
   const [lastOrder, setLastOrder] = useState<SubmittedOrder | null>(null)
   const openedAtRef = useRef(0)
   const sendingLockRef = useRef(false)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    document.body.classList.add('has-order-dock')
+    return () => {
+      document.body.classList.remove('has-order-dock')
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -155,6 +187,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
           phone: typeof parsed.phone === 'string' ? parsed.phone : '',
           when: typeof parsed.when === 'string' ? parsed.when : '',
           notes: typeof parsed.notes === 'string' ? parsed.notes : '',
+          modality: parsed.modality === 'domicilio' || parsed.modality === 'evento' ? parsed.modality : 'local',
+          address: typeof parsed.address === 'string' ? parsed.address : '',
         })
       }
     } catch {
@@ -224,7 +258,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const updateForm = useCallback((field: keyof OrderForm, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }))
-    if (field === 'name' || field === 'phone') setErrors((prev) => ({ ...prev, [field]: undefined }))
+    if (field === 'name' || field === 'phone' || field === 'address') setErrors((prev) => ({ ...prev, [field]: undefined }))
   }, [])
 
   const openCart = useCallback(() => {
@@ -243,14 +277,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (sendingLockRef.current) return false
     if (Date.now() - openedAtRef.current < 900) return false
 
-    const nextErrors: { name?: string; phone?: string } = {}
-    if (form.name.trim().length < 2) nextErrors.name = 'Indica tu nombre para que sepamos quién recoge el pedido.'
+    const nextErrors: { name?: string; phone?: string; address?: string } = {}
+    if (form.name.trim().length < 2) nextErrors.name = 'Indica tu nombre para que sepamos a quién atendemos.'
     if (form.phone.replace(/\D/g, '').length < 9) nextErrors.phone = 'Introduce un teléfono válido de al menos 9 dígitos.'
+    if (form.modality === 'domicilio' && form.address.trim().length < 5) {
+      nextErrors.address = 'Indica la dirección completa de entrega (calle, número y localidad).'
+    }
     setErrors(nextErrors)
 
-    if (nextErrors.name || nextErrors.phone || lines.length === 0) {
+    if (nextErrors.name || nextErrors.phone || nextErrors.address || lines.length === 0) {
       if (nextErrors.name) document.getElementById('order-name')?.focus()
       else if (nextErrors.phone) document.getElementById('order-phone')?.focus()
+      else if (nextErrors.address) document.getElementById('order-address')?.focus()
       return false
     }
 
@@ -268,7 +306,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const startNewOrder = useCallback(() => {
     clearCart()
-    setForm({ name: '', phone: '', when: '', notes: '' })
+    setForm(DEFAULT_ORDER_FORM)
     setLastOrder(null)
     setIsOpen(false)
   }, [clearCart])

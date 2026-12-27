@@ -1,6 +1,5 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
 import { useCart, formatEuro } from './CartProvider'
 import { GOOGLE_MAPS_URL } from '@/lib/contacto'
 
@@ -15,17 +14,15 @@ function BagSvg() {
 
 export function OrderDock() {
   const { count, total, openCart } = useCart()
-  const pathname = usePathname()
-  const cartaHref = pathname === '/' ? '#carta' : '/#carta'
 
   return (
-    <nav className="order-dock" aria-label="Acciones rápidas de pedido">
-      <a href={cartaHref} className="dock-i">
+    <nav className="order-dock" aria-label="Acciones de catering y encargos">
+      <a href="#catalogo-catering" className="dock-i">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 4h14v16H5z" />
           <path d="M8 8h8M8 12h8M8 16h5" />
         </svg>
-        <span>Carta</span>
+        <span>Catálogo</span>
       </a>
       <a href="tel:+34633771163" className="dock-i">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

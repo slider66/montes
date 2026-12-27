@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { CtaLink } from './CtaLink'
 import { CustomMap } from './CustomMap'
 import { ClockIcon, InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
@@ -90,8 +91,11 @@ export function LocationHours({ estado }: { estado: { abierto: boolean; mensaje:
             <CustomMap />
             <div className="map-overlay-card">
               <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="map-card-address-link">
-                <p className="map-card-title">Café &amp; Tortilla Montes</p>
-                <p className="map-card-sub">C/ Postas, 2 · San Agustín del Guadalix</p>
+                <Image src="/logo-montes.webp" alt="" width={48} height={48} className="map-card-logo" />
+                <div>
+                  <p className="map-card-title">Café &amp; Tortilla Montes</p>
+                  <p className="map-card-sub">C/ Postas, 2 · San Agustín del Guadalix</p>
+                </div>
               </a>
               <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-small">
                 <span>Cómo llegar</span>

@@ -160,28 +160,30 @@ La profundidad nace de la diferencia tonal entre maderas y de sombras oscuras co
 ## Components
 
 ### Buttons (`CtaLink` y clases `.btn`)
-Botones claros de conversión con texto sans en negrita y flecha opcional que avanza 4 px en hover.
+Botones claros de conversión con texto sans en negrita, sin flechas decorativas (ni `↗`).
 - **Primary:** fondo amarillo, texto espresso, alto 56 px y padding 16×32 px (64 px y 16×40 px en tamaño grande). Hover eleva −2 px y aclara a `#EBC067`; pressed baja a `translateY(1px) scale(0.98)`; foco visible exterior de 3 px en acento.
 - **Secondary:** fondo transparente u oscuro, borde acento al 38% y texto crema; hover rellena con acento al 12% y texto acento; pressed `scale(0.98)`.
 - **Dark y Text:** el CTA final usa botón espresso sobre campo amarillo; los enlaces de texto usan subrayado de 2 px cuya opacidad aumenta en hover.
 
 ### Sticky Header (`SiteHeader`)
-Barra de 88 px con escudo transparente `logo-montes.webp`, wordmark «Montes», cuatro enlaces y un único CTA «Encargar». Los enlaces dibujan un subrayado amarillo de izquierda a derecha en hover. El menú móvil se abre con botón de 48×48 px con `aria-expanded`, se cierra con Escape o al elegir enlace y bloquea el scroll de fondo.
+Barra de 88 px con escudo `logo-montes.webp`, wordmark «Montes», cinco enlaces (La carta, Desayunos, Catering, Nuestra historia, Horario y local) y un único CTA primario «Cómo llegar» a Google Maps con radio de 12 px como `.menu-toggle`. Sin botón de cesta en cabecera. Los enlaces dibujan un subrayado amarillo de izquierda a derecha en hover. El menú móvil se abre con botón de 48×48 px con `aria-expanded`, se cierra con Escape o al elegir enlace y bloquea el scroll de fondo.
 
 ### Video Hero (`HeroVideo`)
-Vídeo local en dos formatos (WebM VP9 de 388 KB primero y MP4 H.264 optimizado después), mudo, en bucle y con póster extraído del propio vídeo. Sirve dos flujos de espresso dorados a la derecha del texto en escritorio; en móvil `object-position: 37% center` y `transform: none` sitúan el hilo visible en torno al 67% del ancho. Incluye botón de pausa/reproducción con estado real y respeto automático de movimiento reducido. Junto al CTA aparecen nota 4,8 y «Más de 300 reseñas en Google» enlazados a la ficha.
+Vídeo local en dos formatos (WebM VP9 y MP4 H.264), mudo, en bucle y con póster extraído del propio vídeo. CTA primario «Ver carta y precios» y enlace secundario «Catering y encargos» hacia `#catering`. Incluye botón de pausa/reproducción con estado real y respeto automático de movimiento reducido. Junto al CTA aparecen nota 4,8 y «Más de 300 reseñas en Google» enlazados a la ficha.
 
-### Menu Bento (`CartaBento`)
-Listado estilo Jijonenca (`CartaBento`): buscador con limpiar, chips horizontales `.cat-chip` con contador, cabeceras de grupo con miniatura y título, y filas-tarjeta `.card-j` (miniatura 84px, nombre serif, descripción de 2 líneas, etiqueta pill, precio «Desde» en champán y botón circular `+` dorado). Cada tarjeta abre `ProductSheet` (tamaño con precio, unidades, nota y botón fijo Añadir con total). Menú inferior fijo `OrderDock` (Carta, Llamar, Cómo llegar + Pedido con contador e importe) copiado de Jijonenca: barra completa en móvil y píldora centrada en escritorio. Sin flechas decorativas ni `↗` en enlaces, direcciones o tarjetas.
+### Menu de carta y sistema de encargos (`CartaBento`, `/catering`)
+La carta de la home (`CartaBento`) es de consulta: buscador con limpiar, chips horizontales `.cat-chip` con contador, cabeceras de grupo y tarjetas `.card-j` sin botones de añadir, mostrando todos los precios de tamaño/formato en filas limpias (`.menu-price-lines`; en móvil se apilan bajo la foto para no comprimir el texto) y un bloque final con dos botones alineados («Llamar para encargar» y «Catering y encargos»). La home incluye además una sección propia de Catering (`CateringSection`, `#catering`) con tres tarjetas fotográficas y doble CTA.
+
+El carrito estilo Jijonenca (`components/order/`: `CartProvider`, `ProductSheet`, `CartDrawer`, `OrderDock`) **solo se monta en la ruta `/catering`** (`app/catering/page.tsx`), dedicada a catering y encargos. Su cajón permite elegir modalidad (recogida en local, envío a domicilio con dirección obligatoria, o catering/evento) y envía un único mensaje de WhatsApp con referencia `MT-XXXX`. El dock inferior (`OrderDock`) y el desplazamiento de los botones flotantes/cookies (`body.has-order-dock`) existen únicamente en esa ruta. Sin flechas decorativas ni `↗` en enlaces, direcciones o tarjetas.
 
 ### Origin Zigzag (`OriginStory`)
-Tres capítulos alternos en retícula de doce columnas: imagen en columnas 1–6 y texto en 8–12, luego texto en 1–5 e imagen en 7–12, y cierre. La foto se revela con `clip-path` desde `inset(12% 0 12% 0)` y el texto acompaña con una traslación vertical corta. Etiquetas de etapa («Primero», «Después», «Al final») sobre la foto y pies de foto honestos en imágenes de referencia. La banda de credo une el reclamo del cartel original con catering en la Comunidad de Madrid.
+Cuatro capítulos alternos (Cafetería, Tortillería, Panadería, Catering — las cuatro palabras de la bio de Instagram) en retícula de doce columnas: imagen en columnas 1–6 y texto en 8–12, luego texto en 1–5 e imagen en 7–12. La foto se revela con `clip-path` desde `inset(12% 0 12% 0)` y el texto acompaña con una traslación vertical corta. El cuarto capítulo enlaza al catálogo de `/catering`.
 
 ### Reviews Marquee (`ReviewsMarquee`)
 Tres grupos iguales (centro accesible con enlaces, laterales con `aria-hidden` y sin enlaces) dentro de un contenedor de scroll horizontal real (`overflow-x: auto`, sin scrollbar visible). Auto-scroll lento continuo (~32 px/s con `requestAnimationFrame` sobre `scrollLeft` y bucle sin costuras en el grupo central) que cede durante 4,5 s al arrastrar con ratón, deslizar táctil/trackpad, rueda, flechas «Anteriores/Siguientes» o foco de teclado, y no se congela solo por pasar el cursor por encima. Botón manual «Pausar/Reanudar reseñas» siempre disponible y auto-scroll desactivado por defecto con `prefers-reduced-motion` (manteniendo scroll manual y flechas). Cada tarjeta enlazada usa fuente y destino coherentes (Google a Google; Restaurant Guru a Restaurant Guru) y texto literal recortado sin cambiar el sentido.
 
 ### Map, Hours and Final CTA (`LocationHours`, `FinalCTA`)
-Mapa vectorial personalizado con MapLibre GL + OpenFreeMap y estilo propio en madera espresso/dorado (`lib/maplibre-style.json`), marcador circular con el logo de Montes y popup limpio con dirección (sin botón duplicado; CTA «Cómo llegar» a Google Maps en la tarjeta inferior del mapa), botones de zoom/centrar a la izquierda y atribución OpenFreeMap legible abajo. El horario resalta el día actual calculado en `Europe/Madrid`. La banda final invierte la jerarquía con fondo amarillo completo, texto espresso, botón oscuro y fotografía cálida de tortilla jugosa.
+Mapa vectorial personalizado con MapLibre GL + OpenFreeMap y estilo propio en madera espresso/dorado (`lib/maplibre-style.json`), marcador con el logo completo de Montes (`logo-montes.webp` sin recortar en insignia crema 84×84 sobre punta dorada) y popup limpio situado por encima del marcador sin tapar nunca el logo (en móvil se abre al pulsar el pin). La tarjeta inferior lleva miniatura del logo y CTA «Cómo llegar» a Google Maps. El horario resalta el día actual calculado en `Europe/Madrid`. La banda final invierte la jerarquía con fondo amarillo completo, texto espresso, botón oscuro y fotografía cálida de tortilla jugosa.
 
 ### Footer and Legal (`SiteFooter`, `/legal`)
 Cuatro bloques sobre retícula de 12 columnas (marca, contacto, navegación y social) con enlaces reales de Instagram, WhatsApp y teléfono, más Aviso legal, Privacidad y Cookies con destino en `/legal`. El pie conserva el crédito del desarrollador.
@@ -192,7 +194,7 @@ Cuatro bloques sobre retícula de 12 columnas (marca, contacto, navegación y so
 - **Do** mantener un solo acento (`#DDA94B`) y texto crema `#F5EBD8` o `#D1C0A4` sobre maderas oscuras.
 - **Do** conservar los tamaños de fuente fluidos con máximo de 6rem en display y tracking nunca inferior a −0,04em.
 - **Do** describir en `alt` el contenido real de cada foto (corte, ingredientes visibles, vajilla, luz y superficie) y declarar como ilustrativas las fotos de proceso de stock.
-- **Do** mantener todos los CTA de encargo dirigiendo a WhatsApp con mensaje pre-rellenado y pago en el local al recoger, y botón flotante de WhatsApp amarillo abajo a la derecha bajo la flecha de volver arriba.
+- **Do** mantener la home como carta de consulta del local (sin carrito ni dock de pedidos) y reservar el flujo de cesta exclusivamente a `/catering` (catering, recogida y envíos a domicilio confirmados por WhatsApp), y botón flotante de WhatsApp amarillo abajo a la derecha bajo la flecha de volver arriba.
 - **Do** ofrecer hover, pressed (`scale(0.94–0.98)` o desplazamiento leve) y foco `:focus-visible` exterior de 3 px en todo control interactivo.
 
 ### Don't:
