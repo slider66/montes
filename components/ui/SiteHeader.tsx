@@ -153,7 +153,7 @@ export function SiteHeader() {
                 </Link>
               ))}
               <Link href="/catering" className="mobile-nav-link mobile-nav-catering-link" onClick={() => setMenuOpen(false)}>
-                Catálogo de catering y encargos
+                Carta de catering y encargos
               </Link>
               <div className="mobile-nav-meta">
                 <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="mobile-nav-address">

@@ -42,7 +42,7 @@ const CHAPTERS = [
     caption: 'Croquetas caseras y tortillas para compartir en grupo.',
     facts: ['Eventos y reuniones', 'Recogida o envío a domicilio'],
     linkHref: '/catering',
-    linkLabel: 'Ir al catálogo de catering y encargos',
+    linkLabel: 'Ir a la carta de catering y encargos',
   },
 ]
 

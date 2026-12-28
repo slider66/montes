@@ -38,7 +38,7 @@ function resolveImage(sabor: Sabor) {
 }
 
 const CATEGORIES: Array<{ id: Filter; label: string }> = [
-  { id: 'todas', label: 'Todo el catálogo' },
+  { id: 'todas', label: 'Toda la carta' },
   { id: 'clasicas', label: 'Tortillas clásicas' },
   { id: 'rellenas', label: 'Tortillas rellenas' },
   { id: 'picar', label: 'Croquetas' },
@@ -138,7 +138,7 @@ export function CateringCatalog({ sabores }: { sabores: Sabor[] }) {
       <div className="site-canvas">
         <div className="section-heading-grid">
           <div className="col-span-full lg:col-start-1 lg:col-span-7">
-            <h2 id="catalog-heading">Catálogo de catering <em>y encargos.</em></h2>
+            <h2 id="catalog-heading">Carta de catering <em>y encargos.</em></h2>
           </div>
           <div className="col-span-full lg:col-start-8 lg:col-span-5 section-heading-side">
             <p>
@@ -158,7 +158,7 @@ export function CateringCatalog({ sabores }: { sabores: Sabor[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar tortillas o croquetas…"
-              aria-label="Buscar en el catálogo de catering"
+              aria-label="Buscar en la carta de catering"
               className="order-search-input"
             />
             {query && (
@@ -168,7 +168,7 @@ export function CateringCatalog({ sabores }: { sabores: Sabor[] }) {
             )}
           </div>
 
-          <div className="cats" role="group" aria-label="Filtrar catálogo por categoría">
+          <div className="cats" role="group" aria-label="Filtrar la carta por categoría">
             {CATEGORIES.map((c) => (
               <button
                 key={c.id}
@@ -188,7 +188,7 @@ export function CateringCatalog({ sabores }: { sabores: Sabor[] }) {
         {visibleGroups.length === 0 ? (
           <div className="order-empty-list">
             <p>No encontramos productos para «{query.trim()}» con este filtro.</p>
-            <button type="button" className="btn btn-secondary" onClick={() => { setQuery(''); setFilter('todas') }}><span>Ver todo el catálogo</span></button>
+            <button type="button" className="btn btn-secondary" onClick={() => { setQuery(''); setFilter('todas') }}><span>Ver toda la carta</span></button>
           </div>
         ) : (
           <div className="order-menu-groups">

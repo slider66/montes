@@ -76,7 +76,7 @@ export function CateringSection() {
           <div className="catering-cta-info">
             <h3>Monta tu encargo con precios de carta</h3>
             <p>
-              Elige tortillas y croquetas en el catálogo, escoge si lo recoges en <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2</a>, envío a domicilio o evento y te confirmamos disponibilidad e importe final por WhatsApp.
+              Elige tortillas y croquetas en la carta, escoge si lo recoges en <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-accent-link">C/ Postas, 2</a>, envío a domicilio o evento y te confirmamos disponibilidad e importe final por WhatsApp.
             </p>
             <ul className="catering-facts-list" aria-label="Condiciones de catering y encargos">
               <li>Recomendamos 48 h de antelación</li>
@@ -86,7 +86,7 @@ export function CateringSection() {
           </div>
           <div className="catering-cta-buttons">
             <Link href="/catering" className="btn btn-primary btn-large">
-              <span>Ver catálogo y montar encargo</span>
+              <span>Ver carta y montar encargo</span>
             </Link>
             <a href={CATERING_WA_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-large">
               <span>Pedir presupuesto por WhatsApp</span>

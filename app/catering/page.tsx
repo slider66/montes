@@ -133,7 +133,7 @@ export default async function CateringPage() {
               </p>
               <div className="catering-hero-actions">
                 <a href="#catalogo-catering" className="btn btn-primary btn-large">
-                  <span>Ver catálogo y precios</span>
+                  <span>Ver carta y precios</span>
                 </a>
                 <Link href="/" className="btn btn-secondary btn-large">
                   <span>Volver a la web</span>

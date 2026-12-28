@@ -218,9 +218,9 @@ export function CartDrawer() {
         ) : lines.length === 0 ? (
           <div className="order-empty">
             <p className="order-empty-title">Tu encargo está vacío</p>
-            <p className="order-empty-copy">Elige en el catálogo de catering el sabor y tamaño de las tortillas o las raciones de croquetas y añádelos aquí. Luego nos envías la solicitud completa de una sola vez.</p>
+            <p className="order-empty-copy">Elige en la carta de catering el sabor y tamaño de las tortillas o las raciones de croquetas y añádelos aquí. Luego nos envías la solicitud completa de una sola vez.</p>
             <button type="button" className="btn btn-primary btn-large order-full-btn" onClick={goToMenu}>
-              <span>Ir al catálogo de catering</span>
+              <span>Ir a la carta</span>
             </button>
           </div>
         ) : (
@@ -396,7 +396,7 @@ export function CartDrawer() {
                 </button>
               </div>
               <button type="button" className="order-keep-adding" onClick={openCartKeepAdding}>
-                Seguir añadiendo del catálogo
+                Seguir añadiendo de la carta
               </button>
             </div>
           </>
