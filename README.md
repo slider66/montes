@@ -1,6 +1,6 @@
 # Café & Tortilla Montes
 
-Web y sistema de encargos para **Café & Tortilla Montes**, cafetería especializada en tortillas artesanales en San Agustín del Guadalix. Landing editorial con vídeo de espresso, carta bento, origen de los granos, opiniones reales, mapa y horario, encargos online y catering.
+Web para **Café & Tortilla Montes**, cafetería especializada en tortillas artesanales en San Agustín del Guadalix. Landing principal de consulta (vídeo de espresso, carta con precios, desayunos, historia, opiniones, mapa y horario) y sección/página dedicada de **catering y encargos** (`/catering`) con carrito y envío de la solicitud por WhatsApp.
 
 ## Stack
 
@@ -198,17 +198,18 @@ Pegar en el editor de Edge Config del dashboard:
 
 ## Feature Flags
 
-### Canal de pedidos actual: WhatsApp (sin pasarela de pago)
+### Canales de contacto y encargos actuales (sin pasarela de pago)
 
-El flujo de pedido replica el sistema de **Jijonenca Marbella** adaptado a Montes: listado de carta con buscador y categorías, hoja de producto con tamaño/cantidad/nota, carrito persistente en `localStorage`, formulario con validación (nombre y teléfono) y referencia única (`MT-XXXX`). Solo al final se abre **un único WhatsApp** con el pedido completo estructurado y se muestra la pantalla «Tu solicitud está lista» con vista previa del mensaje. El local confirma siempre respondiendo en ese chat; se paga en el local al recoger. La ruta `/encargo` redirige a `/#carta`.
-
-El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación: `app/encargo/page.tsx` redirige a `/#carta`. Para reactivarlo en el futuro habría que restaurar los CTAs a `/encargo` y quitar esa redirección.
+- **Carta principal y reservas de local (home `/`)**: la web es principalmente de cafetería. `CartaBento` es una carta de consulta con buscador, filtros y todos los precios de tamaño visibles, **sin carrito ni botones de añadir**. Para llevar o reservar una tortilla se llama al `633 77 11 63` o se escribe por WhatsApp directo (CTA final con mensaje pre-rellenado de reserva).
+- **Catering y encargos (`/catering`)**: única ruta donde se monta el carrito estilo **Jijonenca** (`CartProvider` local a esa página, `ProductSheet`, `CartDrawer`, `OrderDock`) con el catálogo `CateringCatalog` (tortillas y croquetas con precios exactos de carta). La home presenta este servicio en la sección `#catering` (`CateringSection`).
+- **Modalidades en la cesta**: recogida en local (C/ Postas, 2), envío a domicilio (exige dirección; el local confirma zona y portes por WhatsApp) o catering/evento. Al confirmar se abre **un único WhatsApp** (`633 77 11 63`) con la solicitud completa y referencia `MT-XXXX`, y se muestra la pantalla «Tu solicitud está lista» con vista previa del mensaje. El local confirma siempre respondiendo en ese chat.
+- La ruta `/encargo` redirige a `/catering` (307). El wizard online anterior (`components/encargo/`, `/api/encargos`, `featureEncargos` en Edge Config) queda conservado en el código pero desconectado de la navegación.
 
 ---
 
 ## Sistema de encargos (wizard legacy desconectado)
 
-> La web pública usa el carrito propio (`components/order/`); `/encargo` redirige a `/#carta`. El siguiente flujo corresponde al wizard online conservado en el código por si se reactiva en el futuro:
+> La home no usa carrito y `/encargo` redirige a `/catering` (que usa su propio carrito de catering en `components/order/`). El siguiente flujo corresponde al wizard online conservado en el código por si se reactiva en el futuro:
 
 ```
 Stage 0 — Catálogo
@@ -310,7 +311,8 @@ Estos datos se sincronizaron en home, metadata, JSON-LD (`components/JsonLd.tsx`
 
 ```
 ├── app/
-│   ├── page.tsx                      # Home editorial: vídeo hero + bento + origen + reseñas + mapa + CTA final
+│   ├── page.tsx                      # Home cafetería: vídeo hero + carta consulta + desayunos + catering (presentación) + origen + reseñas + mapa + CTA final
+│   ├── catering/page.tsx             # Página dedicada de catering y encargos con carrito (CartProvider) y WhatsApp
 │   ├── layout.tsx                    # Metadata, OG, JSON-LD, fuentes locales (Fraunces + Manrope)
 │   ├── legal/page.tsx                # Aviso legal y condiciones (sin NIF/CIF inventado)
 │   ├── propuesta/page.tsx            # Página comercial de propuesta (solo dev o acceso directo)
@@ -424,15 +426,16 @@ Para abrir la indexación cuando se confirme el dominio definitivo:
 
 Sincronizados con la carta gráfica del negocio en Google Maps: clásicas (con/sin cebolla) 8,00 € mediana (6 huevos) y 14,50 € grande (12 huevos); rellenas (jamón york y queso, cebolla caramelizada, chorizo y morcilla) 10,00 € mediana y 18,50 € grande; croquetas caseras de jamón 6 uds 6,00 € y 12 uds 12,00 €. Café, bollería, pan y bebidas muestran «Precio en local» porque la carta de barra no publica tarifa en esa imagen.
 
-## Sistema de pedido (patrón Jijonenca)
+## Sistema de catering y encargos con carrito (solo en `/catering`, patrón Jijonenca)
 
-- `components/order/CartProvider.tsx`: estado global del carrito (`montes_cart_v1`) y formulario (`montes_order_form_v1`) persistidos en `localStorage`, líneas con `productId`, tamaño/variante, unidad y nota opcional; referencia `MT-XXXX`; mensaje único de WhatsApp con formato `*...*` y `_..._`.
-- `ProductSheet.tsx`: hoja nativa `<dialog>` con foto, radio de tamaño/precio, stepper de unidades, nota de línea y botón «Añadir al pedido · importe». En `CartaBento` (listado estilo Jijonenca) cada fila tiene miniatura, descripción, precio «Desde» y botón `+`.
-- `CartDrawer.tsx`: cesta con steppers, quitar, vaciar con doble confirmación de 3 s, modalidad fija de recogida en local, formulario validado (nombre ≥2 caracteres, teléfono ≥9 dígitos), honeypot anti-bot, bloqueo de doble envío y espera inicial de 900 ms tras abrir. Vista `sent` con reabrir/copiar/nuevo pedido y burbuja de vista previa de WhatsApp.
-- `OrderDock.tsx`: menú inferior fijo (Carta, Llamar, Cómo llegar + botón Pedido con contador e importe); barra completa en móvil (<700px) y píldora centrada en escritorio (≥700px). La pila de flecha/WhatsApp y el microbanner de cookies se elevan por encima del dock y el `body` tiene `padding-bottom` para que el footer no quede tapado.
+- **Ámbito**: `CartProvider` se monta únicamente en `app/catering/page.tsx` (ya no en `app/layout.tsx`). La home (`CartaBento`) no importa el carrito y muestra todos los precios en `.menu-price-lines`; `SiteHeader` tiene 5 enlaces y CTA «Cómo llegar» sin badge de cesta.
+- `components/order/CartProvider.tsx`: estado del carrito (`montes_cart_v1`) y formulario (`montes_order_form_v1` con `modality`: `local` | `domicilio` | `evento` y `address`) persistidos en `localStorage`; líneas con `productId`, tamaño/variante, unidad y nota opcional; referencia `MT-XXXX`; mensaje único de WhatsApp con formato `*...*` y `_..._`. Al montarse añade `document.body.classList.add('has-order-dock')` (y lo limpia al desmontar). `formatEuro` vive en `components/order/format.ts`.
+- `CateringCatalog.tsx` + `ProductSheet.tsx`: catálogo de catering con buscador/categorías y botón `+`; hoja `<dialog>` con foto, radio de tamaño/precio, stepper de unidades, nota de línea y botón «Añadir al encargo · importe».
+- `CartDrawer.tsx`: cesta con steppers, quitar, vaciar con doble confirmación de 3 s, selector de modalidad (recogida en local, envío a domicilio con dirección obligatoria o catering/evento), formulario validado (nombre ≥2 caracteres, teléfono ≥9 dígitos, dirección ≥5 si es domicilio), honeypot anti-bot, bloqueo de doble envío y espera inicial de 900 ms tras abrir. Vista `sent` con reabrir/copiar/nuevo pedido y burbuja de vista previa de WhatsApp.
+- `OrderDock.tsx`: menú inferior fijo (Catálogo `#catalogo-catering`, Llamar, Cómo llegar + botón Pedido con contador e importe); barra completa en móvil (<700px) y píldora centrada en escritorio (≥700px). Solo cuando existe `body.has-order-dock` se levantan la pila de flecha/WhatsApp, el microbanner de cookies y el `padding-bottom` del `body`.
 
 ## Mapa personalizado (MapLibre GL + OpenFreeMap)
 
 - La sección de local y horario usa `components/ui/CustomMap.tsx` con `maplibre-gl` (v6) y teselas vectoriales públicas de **OpenFreeMap** (sin API key ni cookies de Google Maps embebido).
-- Estilo vectorial propio en `lib/maplibre-style.json` (derivado de OpenMapTiles `liberty` con paleta madera espresso, bronce y champán), marcador con el logo de Montes (`/logo-montes.webp`) dentro de un pin circular dorado y controles propios de zoom/centrar (rueda sin secuestrar el scroll de página).
+- Estilo vectorial propio en `lib/maplibre-style.json` (derivado de OpenMapTiles `liberty` con paleta madera espresso, bronce y champán). Marcador con el logo completo de Montes (`/logo-montes.webp` sin recortar dentro de insignia crema 84×84 con borde dorado y punta) y popup limpio posicionado por encima del pin (`anchor: 'bottom'`, `offset: [0, -108]` en escritorio; `anchor: 'top'` en móvil) para que nunca tape el logo. La tarjeta inferior también muestra miniatura del logo. Controles propios de zoom/centrar y rueda sin secuestrar el scroll de página.
 - **Importante al actualizar `maplibre-gl`**: MapLibre v6 necesita worker externo y Next no resuelve su URL automáticamente. Se sirve desde `public/maplibre/maplibre-gl-worker.mjs` vía `maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs')`. Si se sube la versión del paquete, volver a copiar `node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs` a `public/maplibre/`.
